@@ -41,7 +41,6 @@
       height: 100dvh;
       overflow: hidden;
     }
-    /* Verberg bovenste balk en footer tijdens elk gevecht op elk scherm */
     body.in-battle header,
     body.in-battle footer {
       display: none !important;
@@ -169,9 +168,7 @@
       text-align: center;
       max-width: 92%;
     }
-    body.in-battle .toast {
-      top: 44px;
-    }
+    body.in-battle .toast { top: 44px; }
 
     /* Main Wrapper */
     .wrapper {
@@ -310,9 +307,7 @@
       box-shadow: none;
       display: none;
     }
-    body.in-battle .lobby-exit-battle-btn {
-      display: inline-block;
-    }
+    body.in-battle .lobby-exit-battle-btn { display: inline-block; }
 
     .active-buffs-bar {
       position: absolute;
@@ -838,7 +833,7 @@
         <div class="event-banner" id="event-banner">💎 NIEUW: EDELSTEEN JACHT • 8 EXTRA GROTE MAPS • VRIENDEN GROEP & LIVE CHAT!</div>
 
         <div class="lobby-columns">
-          <!-- Linker Kolom: Squad Podium, Krijgers, 8 Maps & Modi -->
+          <!-- Linker Kolom -->
           <div class="lobby-card">
             <div>
               <h2>
@@ -846,7 +841,7 @@
                 <span style="font-size:0.72rem; color:var(--green);" id="equipped-header">Equipped: NIGHTSTALKER</span>
               </h2>
 
-              <!-- Live Squad Podium (max 4 vrienden) -->
+              <!-- Live Squad Podium -->
               <div class="squad-podium-box">
                 <div class="squad-header">
                   <span id="squad-count-label">👥 Vrienden-Groep (1/4 Spelers)</span>
@@ -855,7 +850,7 @@
                 <canvas id="squad-preview" width="520" height="118"></canvas>
               </div>
 
-              <!-- Geselecteerde Krijger Info + Bereik (Range) + Upgrade -->
+              <!-- Geselecteerde Krijger Info -->
               <div class="selected-details">
                 <div>
                   <div style="font-size:0.86rem; font-weight:900;" id="sc-name">NIGHTSTALKER</div>
@@ -905,7 +900,7 @@
             <button type="button" class="play-btn" id="play-btn" onclick="toggleReadyOrStart()">START 3D ARENA POTJE</button>
           </div>
 
-          <!-- Rechter Kolom: Vrienden Uitnodigen, Vrienden-Groepschat & Sterrenpad -->
+          <!-- Rechter Kolom -->
           <div class="lobby-card">
             <div>
               <h2>
@@ -918,7 +913,7 @@
               </div>
               <div class="friend-list" id="friend-list"></div>
 
-              <!-- Live Groepschat met Meldingen -->
+              <!-- Live Groepschat -->
               <div class="chat-box">
                 <div style="display:flex; justify-content:space-between; align-items:center; font-size:0.7rem; font-weight:800; color:var(--cyan);">
                   <span id="chat-header-label">💬 Vrienden-Groepschat (1/4)</span>
@@ -1102,7 +1097,7 @@
   }
 
   // =========================================================================
-  // 🎵 WEB AUDIO SYNTHESIZER: LOBBY MUZIEK, BATTLE LIED & SOUND EFFECTS
+  // 🎵 WEB AUDIO SYNTHESIZER
   // =========================================================================
   let audioCtx = null;
   let audioEnabled = true;
@@ -1197,7 +1192,7 @@
   }, 240);
 
   // =========================================================================
-  // ⭐ UPDATE ZONE — 21 KRIJGERS MET UNIEKE SCHIETAFSTAND & UITERLIJK ⭐
+  // ⭐ UPDATE ZONE — 21 KRIJGERS MET STRAKKE 3D OPBOUW ⭐
   // =========================================================================
   const UPDATE_ZONE = {
     adminWachtwoord: "MAKER2026",
@@ -1215,14 +1210,14 @@
       CHRONO_KNIGHT:    { naam: "CHRONO KNIGHT",    prijs: 1320, rarity: "yellow", kleur: "#0ea5e9", donker: "#0c4a6e", oogKleur: "#ffbe0b", hp: 255, snelheid: 9.8,  range: 14, rangeLabel: "Kort Zwaard (14m)", wapen: "TIME_BLADE",     superId: "TIME_FREEZE",    superNaam: "Time Freeze (Tijd-Bevriezing)",accessoire: "CHRONO_HELM",   sub: "Legendarisch Tijd", badge: "NIEUW" },
       PLASMA_TITAN:     { naam: "PLASMA TITAN",     prijs: 1400, rarity: "yellow", kleur: "#f59e0b", donker: "#b45309", oogKleur: "#ef4444", hp: 315, snelheid: 7.4,  range: 15, rangeLabel: "Kort / Tank (15m)", wapen: "SHOTGUN",        superId: "PLASMA_QUAKE",   superNaam: "Plasma Quake (Schokgolf)",    accessoire: "PUNTMUTS",      sub: "Legendarisch Pantser" },
       INFERNO_GOLEM:    { naam: "INFERNO GOLEM",    prijs: 1550, rarity: "yellow", kleur: "#ea580c", donker: "#7c2d12", oogKleur: "#fef08a", hp: 340, snelheid: 7.2,  range: 16, rangeLabel: "Kort / Reus (16m)", wapen: "HELLFIRE",       superId: "METEOR_NOVA",    superNaam: "Meteor Nova (12 Vuur)",       accessoire: "VLAM_BRIL",     sub: "Legendarisch Reus" },
-      SHADOW_KING:      { naam: "SHADOW KING",      prijs: 1600, rarity: "red",    kleur: "#ff2a5f", donker: "#881337", oogKleur: "#ffffff", hp: 245, snelheid: 9.3,  range: 30, rangeLabel: "Ver (30m)",         wapen: "DUAL",           superId: "ROYAL_VOLLEY",   superNaam: "Royal Volley (12 Kroon)",     accessoire: "KROON_BRIL",    sub: "Mythisch OG", badge: "OG", isOG: true },
-      GALAXY_EMPEROR:   { naam: "GALAXY EMPEROR",   prijs: 1950, rarity: "red",    kleur: "#ec4899", donker: "#831843", oogKleur: "#38bdf8", hp: 255, snelheid: 9.5,  range: 38, rangeLabel: "Extra Ver (38m)",   wapen: "DUAL",           superId: "SUPERNOVA",      superNaam: "Supernova (Kosmische Golf)",  accessoire: "KROON_BRIL",    sub: "Mythisch Kosmos", badge: "STAR", isOG: true },
-      DRAGON_EMPEROR:   { naam: "DRAGON EMPEROR",   prijs: 2100, rarity: "red",    kleur: "#ef4444", donker: "#7f1d1d", oogKleur: "#fde047", hp: 280, snelheid: 9.6,  range: 27, rangeLabel: "Middel-Ver (27m)",   wapen: "DRAGON_BREATH",  superId: "DRAGON_METEOR",  superNaam: "Dragon Meteor (14 Vuurballen)",accessoire: "DRAGON_HORNS",  sub: "Mythisch Draak", badge: "DRAAK", isOG: true },
-      IRON_MAN:         { naam: "IRON MAN",         prijs: 2200, rarity: "red",    kleur: "#dc2626", donker: "#991b1b", oogKleur: "#38bdf8", hp: 270, snelheid: 9.8,  range: 42, rangeLabel: "Mega Laser (42m)",  wapen: "REPULSOR",       superId: "UNIBEAM",        superNaam: "Unibeam Overdrive Laser",     accessoire: "IRON_MAN",      sub: "Genius Avenger (Mark 85)", badge: "STARK", isOG: true },
+      SHADOW_KING:      { naam: "SHADOW_KING",      prijs: 1600, rarity: "red",    kleur: "#ff2a5f", donker: "#881337", oogKleur: "#ffffff", hp: 245, snelheid: 9.3,  range: 30, rangeLabel: "Ver (30m)",         wapen: "DUAL",           superId: "ROYAL_VOLLEY",   superNaam: "Royal Volley (12 Kroon)",     accessoire: "KROON_BRIL",    sub: "Mythisch OG", badge: "OG", isOG: true },
+      GALAXY_EMPEROR:   { naam: "GALAXY_EMPEROR",   prijs: 1950, rarity: "red",    kleur: "#ec4899", donker: "#831843", oogKleur: "#38bdf8", hp: 255, snelheid: 9.5,  range: 38, rangeLabel: "Extra Ver (38m)",   wapen: "DUAL",           superId: "SUPERNOVA",      superNaam: "Supernova (Kosmische Golf)",  accessoire: "KROON_BRIL",    sub: "Mythisch Kosmos", badge: "STAR", isOG: true },
+      DRAGON_EMPEROR:   { naam: "DRAGON_EMPEROR",   prijs: 2100, rarity: "red",    kleur: "#ef4444", donker: "#7f1d1d", oogKleur: "#fde047", hp: 280, snelheid: 9.6,  range: 27, rangeLabel: "Middel-Ver (27m)",   wapen: "DRAGON_BREATH",  superId: "DRAGON_METEOR",  superNaam: "Dragon Meteor (14 Vuurballen)",accessoire: "DRAGON_HORNS",  sub: "Mythisch Draak", badge: "DRAAK", isOG: true },
+      IRON_MAN:         { naam: "IRON_MAN",         prijs: 2200, rarity: "red",    kleur: "#dc2626", donker: "#991b1b", oogKleur: "#38bdf8", hp: 270, snelheid: 9.8,  range: 42, rangeLabel: "Mega Laser (42m)",  wapen: "REPULSOR",       superId: "UNIBEAM",        superNaam: "Unibeam Overdrive Laser",     accessoire: "IRON_MAN",      sub: "Genius Avenger (Mark 85)", badge: "STARK", isOG: true },
       SUKUNA:           { naam: "SUKUNA",           prijs: 2500, rarity: "red",    kleur: "#f8fafc", donker: "#18181b", oogKleur: "#ef4444", hp: 285, snelheid: 9.9,  range: 17, rangeLabel: "Kort Snijden (17m)",wapen: "DISMANTLE",      superId: "MALEVOLENT",     superNaam: "Malevolent Shrine (12 Sneden)",accessoire: "SUKUNA_JJK",    sub: "King of Curses (JJK)", badge: "JJK", isOG: true },
       GOJO:             { naam: "GOJO",             prijs: 2800, rarity: "red",    kleur: "#0f172a", donker: "#020617", oogKleur: "#38bdf8", hp: 285, snelheid: 9.9,  range: 43, rangeLabel: "Mega Paars (43m)",  wapen: "HOLLOW_PURPLE",  superId: "INFINITE_VOID",  superNaam: "Infinite Void (Stun + Dmg)",  accessoire: "GOJO_JJK",      sub: "The Honored One (JJK)", badge: "JJK", isOG: true },
-      DARK_SANTA:       { naam: "DARK SANTA",       prijs: 9999, rarity: "red",    kleur: "#dc2626", donker: "#450a0a", oogKleur: "#fef08a", hp: 265, snelheid: 9.3,  range: 32, rangeLabel: "Ver Kanon (32m)",   wapen: "SNOW_CANNON",    superId: "GIFT_BOMB",      superNaam: "Cadeaubom Explosie",          accessoire: "KERST",         sub: "Limited Geheime Code", badge: "LIMITED", isOG: true, promoOnly: true },
-      THE_PANCAKE:      { naam: "THE PANCAKE",      prijs: 9999, rarity: "red",    kleur: "#d97706", donker: "#78350f", oogKleur: "#fde047", hp: 280, snelheid: 9.6,  range: 26, rangeLabel: "Middel-Ver (26m)",   wapen: "SYRUP_BLASTER",  superId: "BUTTER_SPLASH",  superNaam: "Butter Splash (12 Stroop-Golven)", accessoire: "PANCAKE_HEAD", sub: "Geheim Pannenkoeken Hoofd", badge: "SECRET", isOG: true, promoOnly: true }
+      DARK_SANTA:       { naam: "DARK_SANTA",       prijs: 9999, rarity: "red",    kleur: "#dc2626", donker: "#450a0a", oogKleur: "#fef08a", hp: 265, snelheid: 9.3,  range: 32, rangeLabel: "Ver Kanon (32m)",   wapen: "SNOW_CANNON",    superId: "GIFT_BOMB",      superNaam: "Cadeaubom Explosie",          accessoire: "KERST",         sub: "Limited Geheime Code", badge: "LIMITED", isOG: true, promoOnly: true },
+      THE_PANCAKE:      { naam: "THE_PANCAKE",      prijs: 9999, rarity: "red",    kleur: "#d97706", donker: "#78350f", oogKleur: "#fde047", hp: 280, snelheid: 9.6,  range: 26, rangeLabel: "Middel-Ver (26m)",   wapen: "SYRUP_BLASTER",  superId: "BUTTER_SPLASH",  superNaam: "Butter Splash (12 Stroop-Golven)", accessoire: "PANCAKE_HEAD", sub: "Geheim Pannenkoeken Hoofd", badge: "SECRET", isOG: true, promoOnly: true }
     }
   };
   // =========================================================================
@@ -1232,7 +1227,6 @@
   const memFallback = {};
   const firstKey = Object.keys(UPDATE_ZONE.krijgers)[0];
 
-  // Dagelijkse reset om 09:00 uur
   function getNext9AMTimestamp(fromMs = Date.now()) {
     const d = new Date(fromMs);
     const next9 = new Date(d.getFullYear(), d.getMonth(), d.getDate(), 9, 0, 0, 0);
@@ -1361,7 +1355,7 @@
   }
 
   // ==========================================
-  // AUTHENTICATIE & CROSS-DEVICE LOGIN SYSTEEM
+  // AUTHENTICATIE & LOGIN SYSTEEM
   // ==========================================
   let authMode = 'register';
   let pendingCloudCheck = null;
@@ -1390,7 +1384,7 @@
     document.getElementById('auth-username').value = '';
     document.getElementById('auth-password').value = '';
     openAuthScreen();
-    showToast('🚪 Uitgelogd! Je kunt nu inloggen met een ander account.');
+    showToast('🚪 Uitgelogd!');
   }
 
   function submitAuthForm() {
@@ -1463,7 +1457,7 @@
           showToast(`☁️ Bestaand account gevonden! Welkom terug ${profile.name}!`);
           return;
         } else {
-          statusEl.innerText = '❌ Deze naam bestaat al met een ander wachtwoord! Kies een andere naam of klik op Inloggen.';
+          statusEl.innerText = '❌ Deze naam bestaat al met een ander wachtwoord!';
           statusEl.style.color = '#ff2a5f';
           statusEl.style.display = 'block';
           return;
@@ -1473,16 +1467,16 @@
       previewWarrior = profile.equippedWarrior;
       saveProfileToCloudAndLocal();
       enterLobbyAfterAuth();
-      showToast(`🎉 Account "${profile.name}" aangemaakt en opgeslagen!`);
+      showToast(`🎉 Account "${profile.name}" aangemaakt!`);
     } else {
       if (!existingData || !existingData.passHash) {
-        statusEl.innerText = '❌ Geen account gevonden met deze naam. Klik op "Nieuw Account" om te registreren!';
+        statusEl.innerText = '❌ Geen account gevonden. Klik op "Nieuw Account"!';
         statusEl.style.color = '#ff2a5f';
         statusEl.style.display = 'block';
         return;
       }
       if (existingData.passHash !== pHash) {
-        statusEl.innerText = '❌ Verkeerd wachtwoord voor dit account!';
+        statusEl.innerText = '❌ Verkeerd wachtwoord!';
         statusEl.style.color = '#ff2a5f';
         statusEl.style.display = 'block';
         return;
@@ -1519,7 +1513,6 @@
     syncLobbyPresence();
   }
 
-  // Geheime code controle (PANNEKOEK / PANNENKOEK / KERST)
   function checkPromoLive() {
     const rawCode = document.getElementById('promo-input').value.trim().toUpperCase();
     const h = hashPass(rawCode);
@@ -1546,7 +1539,7 @@
   }
 
   // ==========================================
-  // STERRENPAD (22 STAPPEN • RESET 09:00)
+  // STERRENPAD
   // ==========================================
   const STAR_TIERS = [
     { tier: 1,  dustReq: 80,   bitsReward: 40 },
@@ -1625,7 +1618,7 @@
   }
 
   // ==========================================
-  // 8 MAPS & SPELMODI
+  // MAPS & SPELMODI
   // ==========================================
   let selectedMap = 'GRAS';
   let gameMode = 'SOLO';
@@ -1633,9 +1626,7 @@
   const ALL_MAPS = ['GRAS', 'KERST', 'WOESTIJN', 'VULKAAN', 'IJS', 'CYBER', 'RUINES', 'SNOEP'];
   const ALL_GAME_MODES = ['SOLO', 'EDELSTEEN', 'KROON', '1V1', '1V1V1', '2V1', '3V3'];
 
-  function isCoopTeamMode(m) {
-    return m === '2V1' || m === '3V3';
-  }
+  function isCoopTeamMode(m) { return m === '2V1' || m === '3V3'; }
 
   function selectMap(m) {
     selectedMap = m;
@@ -1658,7 +1649,7 @@
   }
 
   // ==========================================
-  // VRIENDEN-GROEP, GROEPSCHAT & MULTIPLAYER SYNC
+  // MULTIPLAYER & VRIENDEN
   // ==========================================
   const myId = 'u_' + Math.random().toString(36).substr(2, 7);
   let squadId = 'sq_' + myId;
@@ -1766,7 +1757,7 @@
           pendingInvite = msg;
           document.getElementById('invite-text').innerText = `🔥 Vriend ${msg.fromName} nodigt je uit voor de groep!`;
           document.getElementById('invite-modal').style.display = 'flex';
-          sendDeviceNotification('📩 Groepsuitnodiging in Shadow Brawl 3D!', `${msg.fromName} nodigt je uit om samen te spelen!`);
+          sendDeviceNotification('📩 Groepsuitnodiging in Shadow Brawl 3D!', `${msg.fromName} nodigt je uit!`);
         }
         else if (topic === `shadowbrawl3d_v18/squad/${squadId}`) {
           if (msg.type === 'GROUP_CHAT') {
@@ -2003,7 +1994,7 @@
     const sameMode = members.every(m => m.mode === gameMode);
     const sameMap = members.every(m => m.map === selectedMap);
     if (!sameMode || !sameMap) {
-      showToast('⚠️ Kies met je vrienden dezelfde Map én Spelmodus om te starten!');
+      showToast('⚠️ Kies met je vrienden dezelfde Map én Spelmodus!');
       return;
     }
 
@@ -2014,16 +2005,16 @@
 
   function inviteFriend(friendName) {
     if (!profile.friends.some(f => f.toLowerCase() === friendName.toLowerCase())) {
-      showToast('⚠️ Je kunt alleen mensen uitnodigen die in je vriendenlijst staan!');
+      showToast('⚠️ Alleen vrienden uit je lijst kunnen worden uitgenodigd!');
       return;
     }
     const info = onlineDirectory[friendName.toLowerCase()];
     if (!info) {
-      showToast(`${friendName} is momenteel niet online.`);
+      showToast(`${friendName} is offline.`);
       return;
     }
     if (Object.keys(squadMembers).length >= 4) {
-      showToast('Je vriendengroep zit vol (max. 4 spelers)!');
+      showToast('Groep zit vol (max 4)!');
       return;
     }
     if (client && client.connected) {
@@ -2032,7 +2023,7 @@
         fromName: profile.name,
         squadId: squadId
       }));
-      showToast(`📩 Uitnodiging + melding verstuurd naar ${friendName}!`);
+      showToast(`📩 Uitnodiging verstuurd naar ${friendName}!`);
     }
   }
 
@@ -2042,9 +2033,9 @@
     squadMembers = {};
     isReady = false;
     document.getElementById('invite-modal').style.display = 'none';
-    appendChatMessage('', `✅ Je bent toegetreden tot de vriendengroep van ${pendingInvite.fromName}!`, 'sys');
+    appendChatMessage('', `✅ Je zit nu in de groep van ${pendingInvite.fromName}!`, 'sys');
     syncLobbyPresence();
-    showToast(`✅ Je zit nu in de groep van ${pendingInvite.fromName}!`);
+    showToast(`✅ Groep van ${pendingInvite.fromName} gejoined!`);
     pendingInvite = null;
   }
 
@@ -2057,15 +2048,15 @@
     squadId = 'sq_' + myId;
     squadMembers = {};
     isReady = false;
-    appendChatMessage('', 'Je bent terug in je eigen solo-groep.', 'sys');
+    appendChatMessage('', 'Je bent terug in je eigen groep.', 'sys');
     syncLobbyPresence();
-    showToast('Je hebt de groep verlaten.');
+    showToast('Groep verlaten.');
   }
 
   setInterval(syncLobbyPresence, 1500);
 
   // ==========================================
-  // KRIJGERS & UPGRADE LOGICA (INCL. SCHIETAFSTAND)
+  // KRIJGERS & UPGRADES
   // ==========================================
   function getWarriorLevel(key) { return profile.upgrades[key] || 1; }
   function getWarriorCurrentHp(key) {
@@ -2086,7 +2077,7 @@
     updateLobbyShowcase();
     renderWarriorCards();
     syncLobbyPresence();
-    showToast(`⚡ ${previewWarrior} geüpgraded naar Lvl ${lvl + 1} (+35 HP & sterkere AI)!`);
+    showToast(`⚡ ${previewWarrior} geüpgraded naar Lvl ${lvl + 1}!`);
   }
 
   function updateLobbyShowcase() {
@@ -2128,11 +2119,11 @@
     if (!w) return;
     if (!profile.ownedWarriors.includes(previewWarrior)) {
       if (w.promoOnly) {
-        showToast('Deze krijger kan alleen worden vrijgespeeld met een geheime code!');
+        showToast('Alleen te ontgrendelen met een geheime code!');
         return;
       }
       if (profile.bits < w.prijs) {
-        showToast(`Niet genoeg Bits! Je hebt 🪙 ${w.prijs} Bits nodig.`);
+        showToast(`Niet genoeg Bits! Nodig: 🪙 ${w.prijs}`);
         return;
       }
       profile.bits -= w.prijs;
@@ -2195,7 +2186,6 @@
     const now = Date.now();
     Object.keys(squadMembers).forEach(id => {
       if (id !== myId && now - squadMembers[id].lastSeen > 8000) {
-        appendChatMessage('', `👋 ${squadMembers[id].name} heeft de groep verlaten.`, 'sys');
         delete squadMembers[id];
       }
     });
@@ -2236,9 +2226,7 @@
     });
   }
 
-  // ==========================================
-  // VRIENDEN LIJST MET ECHTE ACCOUNT-CONTROLE
-  // ==========================================
+  // Vriendenverificatie
   function verifyAccountExists(nameToVerify, callback) {
     const lower = nameToVerify.toLowerCase();
     if (onlineDirectory[lower]) {
@@ -2287,9 +2275,9 @@
     const btnEl = document.getElementById('add-friend-btn');
     const clean = inputEl.value.trim();
 
-    if (!clean) { showToast('⚠️ Typ eerst de exacte naam van het account.'); return; }
-    if (clean.toLowerCase() === profile.name.toLowerCase()) { showToast('⚠️ Je kunt jezelf niet als vriend toevoegen.'); return; }
-    if (profile.friends.some(f => f.toLowerCase() === clean.toLowerCase())) { showToast(`ℹ️ ${clean} staat al in je vriendenlijst.`); return; }
+    if (!clean) { showToast('⚠️ Typ de exacte accountnaam.'); return; }
+    if (clean.toLowerCase() === profile.name.toLowerCase()) { showToast('⚠️ Je kunt jezelf niet toevoegen.'); return; }
+    if (profile.friends.some(f => f.toLowerCase() === clean.toLowerCase())) { showToast(`ℹ️ ${clean} staat al in je lijst.`); return; }
 
     btnEl.disabled = true;
     btnEl.innerText = '🔍...';
@@ -2298,14 +2286,14 @@
       btnEl.disabled = false;
       btnEl.innerText = '+ Vriend';
       if (!exists) {
-        showToast(`❌ Account "${clean}" bestaat niet! Vraag je vriend om eerst een account aan te maken.`);
+        showToast(`❌ Account "${clean}" niet gevonden!`);
         return;
       }
       profile.friends.push(exactName);
       saveProfileToCloudAndLocal();
       inputEl.value = '';
       renderFriendsHub();
-      showToast(`✅ Vriend "${exactName}" toegevoegd! Je kunt hem nu in je groep uitnodigen.`);
+      showToast(`✅ Vriend "${exactName}" toegevoegd!`);
     });
   }
 
@@ -2323,7 +2311,7 @@
     document.getElementById('online-total').innerText = (onlineList.length + 1) + ' online';
 
     if (profile.friends.length === 0) {
-      listEl.innerHTML = `<div style="color:var(--muted); font-size:0.72rem; padding:6px; text-align:center;">Voeg een vriend toe om een groep te maken en te chatten!</div>`;
+      listEl.innerHTML = `<div style="color:var(--muted); font-size:0.72rem; padding:6px; text-align:center;">Voeg vrienden toe om samen te spelen!</div>`;
       return;
     }
 
@@ -2347,7 +2335,6 @@
     });
   }
 
-  // Admin
   function openAdminLogin() { document.getElementById('admin-login-modal').style.display = 'flex'; }
   function loginAdmin() {
     if (document.getElementById('admin-pass').value === UPDATE_ZONE.adminWachtwoord) {
@@ -2367,7 +2354,7 @@
     const tbody = document.getElementById('admin-tbody');
     tbody.innerHTML = '';
     Object.values(remotePlayers).forEach(rp => {
-      tbody.innerHTML += `<tr><td>${rp.name} (Vriend)</td><td>${rp.warriorKey || '-'}</td><td>${Math.round(rp.hp)} HP</td><td>${rp.team}</td></tr>`;
+      tbody.innerHTML += `<tr><td>${rp.name}</td><td>${rp.warriorKey || '-'}</td><td>${Math.round(rp.hp)} HP</td><td>${rp.team}</td></tr>`;
     });
     aiBots.forEach(b => {
       tbody.innerHTML += `<tr><td>${b.name}</td><td>${b.warriorKey}</td><td>${Math.round(b.hp)} HP</td><td>${b.team}</td></tr>`;
@@ -2375,7 +2362,7 @@
   }
 
   // ==========================================
-  // EXTRA GROTE 3D ARENA (110x110), 8 MAPS, EDELSTEEN JACHT & VERSTOP-BOSJES!
+  // ARENA & 3D RENDERING MET STRAKKE POSITIE
   // ==========================================
   const canvas = document.getElementById('arena3d');
   const ctx = canvas.getContext('2d');
@@ -2422,13 +2409,8 @@
   ];
 
   let objectiveState = {
-    x: 0,
-    z: 7,
-    gems: [],
-    gemSpawnTimer: 2.5,
-    crownHolderId: null,
-    crownHolderName: '',
-    crownScores: {}
+    x: 0, z: 7, gems: [], gemSpawnTimer: 2.5,
+    crownHolderId: null, crownHolderName: '', crownScores: {}
   };
 
   function spawnArenaGem(gx = null, gz = null) {
@@ -2454,22 +2436,14 @@
   }
 
   const mapBushes = [
-    { x: -9,  z: -9,  r: 3.6 },
-    { x: 9,   z: -9,  r: 3.6 },
-    { x: -9,  z: 9,   r: 3.6 },
-    { x: 9,   z: 9,   r: 3.6 },
-    { x: -25, z: -10, r: 4.0 },
-    { x: -25, z: 10,  r: 4.0 },
-    { x: 25,  z: -10, r: 4.0 },
-    { x: 25,  z: 10,  r: 4.0 },
-    { x: -10, z: -25, r: 4.0 },
-    { x: 10,  z: -25, r: 4.0 },
-    { x: -10, z: 25,  r: 4.0 },
-    { x: 10,  z: 25,  r: 4.0 },
-    { x: -42, z: -18, r: 3.8 },
-    { x: 42,  z: 18,  r: 3.8 },
-    { x: -18, z: 42,  r: 3.8 },
-    { x: 18,  z: -42, r: 3.8 }
+    { x: -9,  z: -9,  r: 3.6 }, { x: 9,   z: -9,  r: 3.6 },
+    { x: -9,  z: 9,   r: 3.6 }, { x: 9,   z: 9,   r: 3.6 },
+    { x: -25, z: -10, r: 4.0 }, { x: -25, z: 10,  r: 4.0 },
+    { x: 25,  z: -10, r: 4.0 }, { x: 25,  z: 10,  r: 4.0 },
+    { x: -10, z: -25, r: 4.0 }, { x: 10,  z: -25, r: 4.0 },
+    { x: -10, z: 25,  r: 4.0 }, { x: 10,  z: 25,  r: 4.0 },
+    { x: -42, z: -18, r: 3.8 }, { x: 42,  z: 18,  r: 3.8 },
+    { x: -18, z: 42,  r: 3.8 }, { x: 18,  z: -42, r: 3.8 }
   ];
 
   function isInsideBush(x, z) {
@@ -2533,14 +2507,8 @@
     { type: 'SHIELD', icon: '🛡️', label: 'SCHILD 6s',    color: '#ffbe0b' }
   ];
   const POWERUP_SPOTS = [
-    { x: -13, z: 0 },
-    { x: 13,  z: 0 },
-    { x: 0,   z: -13 },
-    { x: 0,   z: 13 },
-    { x: -30, z: -30 },
-    { x: 30,  z: 30 },
-    { x: -30, z: 30 },
-    { x: 30,  z: -30 }
+    { x: -13, z: 0 }, { x: 13,  z: 0 }, { x: 0,   z: -13 }, { x: 0,   z: 13 },
+    { x: -30, z: -30 }, { x: 30,  z: 30 }, { x: -30, z: 30 }, { x: 30,  z: -30 }
   ];
   let arenaPowerups = [];
 
@@ -2548,12 +2516,8 @@
     arenaPowerups = POWERUP_SPOTS.map((spot, idx) => {
       const pType = POWERUP_TYPES[idx % POWERUP_TYPES.length];
       return {
-        x: spot.x,
-        z: spot.z,
-        ...pType,
-        active: true,
-        respawnTimer: 0,
-        bobPhase: idx * 1.1
+        x: spot.x, z: spot.z, ...pType,
+        active: true, respawnTimer: 0, bobPhase: idx * 1.1
       };
     });
   }
@@ -2599,7 +2563,7 @@
   }
 
   // =========================================================================
-  // ALLE 21 ORIGINELE KRIJGER-UITERLIJKEN
+  // 🌟 ALLE 21 KRIJGERS MET STRAKKE, SCHONE POSITIE (ALS 2DE AFBEELDING)
   // =========================================================================
   function renderWarriorModel(targetCtx, projFn, w, showLabel, alpha = 1.0) {
     targetCtx.save();
@@ -2608,7 +2572,7 @@
     const base = projFn(w.x, 0, w.z);
     const bob = Math.abs(Math.sin(w.walkAnim || 0)) * 0.14;
     const bodyP = projFn(w.x, 0.85 + bob, w.z);
-    const headP = projFn(w.x, 1.65 + bob, w.z);
+    const headP = projFn(w.x, 1.62 + bob, w.z);
     const s = base.scale;
     const acc = w.accessoire || 'HAAR_BRIL';
     const hasCrown = gameMode === 'KROON' && w.id && objectiveState.crownHolderId === w.id;
@@ -2626,28 +2590,19 @@
     targetCtx.fillStyle = 'rgba(0,0,0,0.48)';
     targetCtx.beginPath(); targetCtx.ellipse(base.x, base.y, 22*s, 14*s, 0, 0, Math.PI*2); targetCtx.fill();
 
-    // Gouden Kroon-ring
     if (hasCrown) {
       targetCtx.strokeStyle = '#ffbe0b';
       targetCtx.lineWidth = 4.5;
       targetCtx.beginPath(); targetCtx.ellipse(base.x, base.y, 33*s, 20*s, 0, 0, Math.PI*2); targetCtx.stroke();
     }
 
-    // Super Ready ring
     if ((w.superCharge || 0) >= 100) {
       targetCtx.strokeStyle = '#fde047';
       targetCtx.lineWidth = 4;
       targetCtx.beginPath(); targetCtx.ellipse(base.x, base.y, 29*s, 18*s, 0, 0, Math.PI*2); targetCtx.stroke();
     }
 
-    // Team / Krijger ring
-    targetCtx.strokeStyle = (w.team && w.team !== 'SOLO')
-      ? teamInfo.color
-      : (acc === 'SUKUNA_JJK' ? '#f43f5e'
-      : (acc === 'GOJO_JJK' ? '#38bdf8'
-      : (acc === 'IRON_MAN' ? '#ffbe0b'
-      : (acc === 'PANCAKE_HEAD' ? '#f59e0b'
-      : (w.color || '#9d4edd')))));
+    targetCtx.strokeStyle = (w.team && w.team !== 'SOLO') ? teamInfo.color : (w.color || '#9d4edd');
     targetCtx.lineWidth = 3;
     targetCtx.beginPath(); targetCtx.ellipse(base.x, base.y, 25*s, 16*s, 0, 0, Math.PI*2); targetCtx.stroke();
 
@@ -2677,7 +2632,7 @@
       : (w.color || '#9d4edd'))));
     targetCtx.beginPath(); targetCtx.arc(bodyP.x, bodyP.y, 17*s, 0, Math.PI*2); targetCtx.fill();
 
-    // Lichaam-details per krijger
+    // Lichaam-details
     if (acc === 'PANCAKE_HEAD') {
       targetCtx.fillStyle = '#fef08a';
       targetCtx.fillRect(bodyP.x - 14*s, bodyP.y - 9*s, 28*s, 5*s);
@@ -2704,135 +2659,127 @@
       targetCtx.beginPath(); targetCtx.arc(bodyP.x, bodyP.y, 13*s, 0, Math.PI*2); targetCtx.stroke();
     }
 
-    // Hoofd & Accessoires
+    // Hoofd / Gezicht (Losgekoppeld van de muts/kroon zodat het nooit door elkaar loopt)
     if (acc === 'PANCAKE_HEAD') {
       targetCtx.fillStyle = '#d97706';
-      targetCtx.beginPath(); targetCtx.ellipse(headP.x, headP.y + 3*s, 16.5*s, 11.5*s, 0, 0, Math.PI*2); targetCtx.fill();
+      targetCtx.beginPath(); targetCtx.ellipse(headP.x, headP.y + 2*s, 16.5*s, 11*s, 0, 0, Math.PI*2); targetCtx.fill();
       targetCtx.fillStyle = '#f59e0b';
-      targetCtx.beginPath(); targetCtx.ellipse(headP.x, headP.y - 1*s, 16*s, 11*s, 0, 0, Math.PI*2); targetCtx.fill();
-      targetCtx.strokeStyle = '#92400e'; targetCtx.lineWidth = 2 * s; targetCtx.stroke();
-      targetCtx.fillStyle = '#78350f';
-      targetCtx.beginPath(); targetCtx.ellipse(headP.x, headP.y - 5*s, 11.5*s, 6.5*s, 0, 0, Math.PI*2); targetCtx.fill();
-      targetCtx.fillRect(headP.x - 10*s, headP.y - 5*s, 3.2*s, 8*s);
-      targetCtx.fillRect(headP.x + 7*s, headP.y - 5*s, 3.2*s, 9*s);
+      targetCtx.beginPath(); targetCtx.ellipse(headP.x, headP.y - 2*s, 16*s, 10.5*s, 0, 0, Math.PI*2); targetCtx.fill();
       targetCtx.fillStyle = '#fef08a';
-      targetCtx.fillRect(headP.x - 4.5*s, headP.y - 11.5*s, 9*s, 5.5*s);
-      targetCtx.fillStyle = '#18181b';
-      targetCtx.beginPath(); targetCtx.arc(headP.x - 4.5*s, headP.y + 1*s, 2.2*s, 0, Math.PI*2); targetCtx.fill();
-      targetCtx.beginPath(); targetCtx.arc(headP.x + 4.5*s, headP.y + 1*s, 2.2*s, 0, Math.PI*2); targetCtx.fill();
+      targetCtx.fillRect(headP.x - 4.5*s, headP.y - 11*s, 9*s, 5.5*s);
     } else {
       targetCtx.fillStyle = acc === 'SUKUNA_JJK' ? '#fde2e4' : (acc === 'GOJO_JJK' ? '#ffedd5' : (acc === 'IRON_MAN' ? '#b91c1c' : '#120f24'));
-      targetCtx.beginPath(); targetCtx.arc(headP.x, headP.y, 12.5*s, 0, Math.PI*2); targetCtx.fill();
+      targetCtx.beginPath(); targetCtx.arc(headP.x, headP.y, 12*s, 0, Math.PI*2); targetCtx.fill();
 
+      // Ogen en accessoires netjes erbovenop
       if (acc === 'IRON_MAN') {
         targetCtx.fillStyle = '#ffbe0b';
-        targetCtx.fillRect(headP.x - 7*s, headP.y - 7*s, 14*s, 14*s);
+        targetCtx.fillRect(headP.x - 7*s, headP.y - 6*s, 14*s, 12*s);
         targetCtx.fillStyle = '#00f2fe';
-        targetCtx.fillRect(headP.x - 6*s, headP.y - 3*s, 4.5*s, 2.5*s);
-        targetCtx.fillRect(headP.x + 1.5*s, headP.y - 3*s, 4.5*s, 2.5*s);
+        targetCtx.fillRect(headP.x - 5.5*s, headP.y - 2*s, 4*s, 2.5*s);
+        targetCtx.fillRect(headP.x + 1.5*s, headP.y - 2*s, 4*s, 2.5*s);
       } else if (acc === 'KROON_BRIL') {
         targetCtx.fillStyle = '#ffbe0b';
-        targetCtx.fillRect(headP.x - 8*s, headP.y - 3*s, 6.5*s, 4*s);
-        targetCtx.fillRect(headP.x + 1.5*s, headP.y - 3*s, 6.5*s, 4*s);
-        targetCtx.beginPath(); targetCtx.moveTo(headP.x - 9*s, headP.y - 10*s); targetCtx.lineTo(headP.x - 4*s, headP.y - 17*s); targetCtx.lineTo(headP.x, headP.y - 11*s); targetCtx.lineTo(headP.x + 4*s, headP.y - 17*s); targetCtx.lineTo(headP.x + 9*s, headP.y - 10*s); targetCtx.fill();
+        targetCtx.fillRect(headP.x - 7*s, headP.y - 2*s, 5.5*s, 3.5*s);
+        targetCtx.fillRect(headP.x + 1.5*s, headP.y - 2*s, 5.5*s, 3.5*s);
+        // Kroon netjes op het hoofd
+        targetCtx.beginPath(); targetCtx.moveTo(headP.x - 9*s, headP.y - 11*s); targetCtx.lineTo(headP.x - 4*s, headP.y - 19*s); targetCtx.lineTo(headP.x, headP.y - 13*s); targetCtx.lineTo(headP.x + 4*s, headP.y - 19*s); targetCtx.lineTo(headP.x + 9*s, headP.y - 11*s); targetCtx.fill();
       } else if (acc === 'KERST') {
         targetCtx.fillStyle = '#dc2626';
-        targetCtx.beginPath(); targetCtx.moveTo(headP.x - 10*s, headP.y - 7*s); targetCtx.lineTo(headP.x + 10*s, headP.y - 7*s); targetCtx.lineTo(headP.x + 4*s, headP.y - 21*s); targetCtx.closePath(); targetCtx.fill();
+        targetCtx.beginPath(); targetCtx.moveTo(headP.x - 10*s, headP.y - 6*s); targetCtx.lineTo(headP.x + 10*s, headP.y - 6*s); targetCtx.lineTo(headP.x + 4*s, headP.y - 22*s); targetCtx.closePath(); targetCtx.fill();
         targetCtx.fillStyle = '#ffffff';
-        targetCtx.fillRect(headP.x - 10*s, headP.y - 9*s, 20*s, 3.5*s);
+        targetCtx.fillRect(headP.x - 10*s, headP.y - 8*s, 20*s, 3.5*s);
         targetCtx.fillStyle = w.eyeColor || '#fef08a';
-        targetCtx.fillRect(headP.x - 7*s, headP.y - 2*s, 5*s, 3.5*s);
-        targetCtx.fillRect(headP.x + 2*s, headP.y - 2*s, 5*s, 3.5*s);
+        targetCtx.fillRect(headP.x - 6*s, headP.y - 2*s, 4.5*s, 3.5*s);
+        targetCtx.fillRect(headP.x + 1.5*s, headP.y - 2*s, 4.5*s, 3.5*s);
       } else if (acc === 'SUKUNA_JJK') {
         targetCtx.fillStyle = '#fb7185';
-        targetCtx.beginPath(); targetCtx.moveTo(headP.x - 12*s, headP.y - 5*s); targetCtx.lineTo(headP.x, headP.y - 21*s); targetCtx.lineTo(headP.x + 12*s, headP.y - 5*s); targetCtx.fill();
+        targetCtx.beginPath(); targetCtx.moveTo(headP.x - 11*s, headP.y - 6*s); targetCtx.lineTo(headP.x, headP.y - 21*s); targetCtx.lineTo(headP.x + 11*s, headP.y - 6*s); targetCtx.fill();
         targetCtx.fillStyle = '#ef4444';
-        targetCtx.fillRect(headP.x - 7*s, headP.y - 3*s, 4.5*s, 2.5*s);
-        targetCtx.fillRect(headP.x + 2.5*s, headP.y - 3*s, 4.5*s, 2.5*s);
+        targetCtx.fillRect(headP.x - 6*s, headP.y - 2*s, 4*s, 2.5*s);
+        targetCtx.fillRect(headP.x + 2*s, headP.y - 2*s, 4*s, 2.5*s);
       } else if (acc === 'GOJO_JJK') {
         targetCtx.fillStyle = '#090d16';
-        targetCtx.fillRect(headP.x - 12*s, headP.y - 5*s, 24*s, 6.5*s);
+        targetCtx.fillRect(headP.x - 11*s, headP.y - 5*s, 22*s, 6*s);
         targetCtx.fillStyle = '#ffffff';
-        targetCtx.beginPath(); targetCtx.moveTo(headP.x - 12*s, headP.y - 5*s); targetCtx.lineTo(headP.x, headP.y - 23*s); targetCtx.lineTo(headP.x + 12*s, headP.y - 5*s); targetCtx.fill();
+        targetCtx.beginPath(); targetCtx.moveTo(headP.x - 11*s, headP.y - 5*s); targetCtx.lineTo(headP.x, headP.y - 22*s); targetCtx.lineTo(headP.x + 11*s, headP.y - 5*s); targetCtx.fill();
       } else if (acc === 'HELM_VIZIER') {
         targetCtx.fillStyle = w.darkColor || '#065f46';
-        targetCtx.beginPath(); targetCtx.arc(headP.x, headP.y - 2*s, 13.5*s, Math.PI, 0); targetCtx.fill();
+        targetCtx.beginPath(); targetCtx.arc(headP.x, headP.y - 2*s, 12.5*s, Math.PI, 0); targetCtx.fill();
         targetCtx.fillStyle = w.eyeColor || '#00f2fe';
-        targetCtx.fillRect(headP.x - 10*s, headP.y - 4*s, 20*s, 4.5*s);
+        targetCtx.fillRect(headP.x - 9*s, headP.y - 4*s, 18*s, 4*s);
       } else if (acc === 'PUNTMUTS') {
         targetCtx.fillStyle = w.darkColor || '#3c096c';
-        targetCtx.beginPath(); targetCtx.moveTo(headP.x - 12*s, headP.y - 6*s); targetCtx.lineTo(headP.x + 12*s, headP.y - 6*s); targetCtx.lineTo(headP.x, headP.y - 23*s); targetCtx.closePath(); targetCtx.fill();
+        targetCtx.beginPath(); targetCtx.moveTo(headP.x - 11*s, headP.y - 5*s); targetCtx.lineTo(headP.x + 11*s, headP.y - 5*s); targetCtx.lineTo(headP.x, headP.y - 23*s); targetCtx.closePath(); targetCtx.fill();
         targetCtx.fillStyle = w.eyeColor || '#ffbe0b';
-        targetCtx.fillRect(headP.x - 7*s, headP.y - 2*s, 5.5*s, 4*s);
-        targetCtx.fillRect(headP.x + 1.5*s, headP.y - 2*s, 5.5*s, 4*s);
+        targetCtx.fillRect(headP.x - 6*s, headP.y - 2*s, 5*s, 3.5*s);
+        targetCtx.fillRect(headP.x + 1*s, headP.y - 2*s, 5*s, 3.5*s);
       } else if (acc === 'VLAM_BRIL') {
         targetCtx.fillStyle = '#f97316';
         targetCtx.beginPath();
-        targetCtx.moveTo(headP.x - 11*s, headP.y - 7*s);
-        targetCtx.lineTo(headP.x - 6*s, headP.y - 20*s);
+        targetCtx.moveTo(headP.x - 10*s, headP.y - 6*s);
+        targetCtx.lineTo(headP.x - 5*s, headP.y - 20*s);
         targetCtx.lineTo(headP.x, headP.y - 12*s);
-        targetCtx.lineTo(headP.x + 6*s, headP.y - 21*s);
-        targetCtx.lineTo(headP.x + 11*s, headP.y - 7*s);
+        targetCtx.lineTo(headP.x + 5*s, headP.y - 20*s);
+        targetCtx.lineTo(headP.x + 10*s, headP.y - 6*s);
         targetCtx.fill();
         targetCtx.fillStyle = w.eyeColor || '#ff2a5f';
-        targetCtx.fillRect(headP.x - 8*s, headP.y - 3*s, 6*s, 4*s);
-        targetCtx.fillRect(headP.x + 2*s, headP.y - 3*s, 6*s, 4*s);
+        targetCtx.fillRect(headP.x - 7*s, headP.y - 2*s, 5.5*s, 3.5*s);
+        targetCtx.fillRect(headP.x + 1.5*s, headP.y - 2*s, 5.5*s, 3.5*s);
       } else if (acc === 'SJAAL_VIZIER') {
         targetCtx.fillStyle = w.darkColor || '#064e3b';
-        targetCtx.beginPath(); targetCtx.arc(headP.x, headP.y, 13*s, 0, Math.PI*2); targetCtx.fill();
+        targetCtx.beginPath(); targetCtx.arc(headP.x, headP.y, 12*s, 0, Math.PI*2); targetCtx.fill();
         targetCtx.fillStyle = w.eyeColor || '#34d399';
-        targetCtx.fillRect(headP.x - 9*s, headP.y - 4*s, 18*s, 4*s);
+        targetCtx.fillRect(headP.x - 8*s, headP.y - 3*s, 16*s, 3.5*s);
       } else if (acc === 'VIPER_MASK') {
         targetCtx.fillStyle = '#365314';
-        targetCtx.fillRect(headP.x - 10*s, headP.y + 1*s, 20*s, 9*s);
+        targetCtx.fillRect(headP.x - 9*s, headP.y, 18*s, 8*s);
         targetCtx.fillStyle = '#fde047';
-        targetCtx.beginPath(); targetCtx.moveTo(headP.x - 8*s, headP.y - 4*s); targetCtx.lineTo(headP.x - 2*s, headP.y - 1*s); targetCtx.lineTo(headP.x - 8*s, headP.y); targetCtx.fill();
-        targetCtx.beginPath(); targetCtx.moveTo(headP.x + 8*s, headP.y - 4*s); targetCtx.lineTo(headP.x + 2*s, headP.y - 1*s); targetCtx.lineTo(headP.x + 8*s, headP.y); targetCtx.fill();
+        targetCtx.fillRect(headP.x - 6*s, headP.y - 3*s, 4*s, 3*s);
+        targetCtx.fillRect(headP.x + 2*s, headP.y - 3*s, 4*s, 3*s);
       } else if (acc === 'CHRONO_HELM') {
         targetCtx.fillStyle = '#0c4a6e';
-        targetCtx.beginPath(); targetCtx.arc(headP.x, headP.y - 2*s, 13.5*s, Math.PI, 0); targetCtx.fill();
+        targetCtx.beginPath(); targetCtx.arc(headP.x, headP.y - 2*s, 12.5*s, Math.PI, 0); targetCtx.fill();
         targetCtx.fillStyle = '#ffbe0b';
-        targetCtx.fillRect(headP.x - 2*s, headP.y - 18*s, 4*s, 8*s);
-        targetCtx.fillRect(headP.x - 9*s, headP.y - 3*s, 18*s, 4*s);
+        targetCtx.fillRect(headP.x - 2*s, headP.y - 18*s, 4*s, 7*s);
+        targetCtx.fillRect(headP.x - 8*s, headP.y - 3*s, 16*s, 3.5*s);
       } else if (acc === 'DRAGON_HORNS') {
         targetCtx.fillStyle = '#ffbe0b';
-        targetCtx.beginPath(); targetCtx.moveTo(headP.x - 10*s, headP.y - 6*s); targetCtx.lineTo(headP.x - 16*s, headP.y - 20*s); targetCtx.lineTo(headP.x - 5*s, headP.y - 9*s); targetCtx.fill();
-        targetCtx.beginPath(); targetCtx.moveTo(headP.x + 10*s, headP.y - 6*s); targetCtx.lineTo(headP.x + 16*s, headP.y - 20*s); targetCtx.lineTo(headP.x + 5*s, headP.y - 9*s); targetCtx.fill();
+        targetCtx.beginPath(); targetCtx.moveTo(headP.x - 9*s, headP.y - 5*s); targetCtx.lineTo(headP.x - 15*s, headP.y - 19*s); targetCtx.lineTo(headP.x - 4*s, headP.y - 8*s); targetCtx.fill();
+        targetCtx.beginPath(); targetCtx.moveTo(headP.x + 9*s, headP.y - 5*s); targetCtx.lineTo(headP.x + 15*s, headP.y - 19*s); targetCtx.lineTo(headP.x + 4*s, headP.y - 8*s); targetCtx.fill();
         targetCtx.fillStyle = w.eyeColor || '#fde047';
-        targetCtx.fillRect(headP.x - 8*s, headP.y - 3*s, 6*s, 4*s);
-        targetCtx.fillRect(headP.x + 2*s, headP.y - 3*s, 6*s, 4*s);
+        targetCtx.fillRect(headP.x - 6*s, headP.y - 2*s, 5*s, 3.5*s);
+        targetCtx.fillRect(headP.x + 1*s, headP.y - 2*s, 5*s, 3.5*s);
       } else {
         targetCtx.fillStyle = w.color || '#38bdf8';
         targetCtx.beginPath();
-        targetCtx.moveTo(headP.x - 11*s, headP.y - 6*s);
-        targetCtx.lineTo(headP.x - 5*s, headP.y - 17*s);
-        targetCtx.lineTo(headP.x, headP.y - 11*s);
-        targetCtx.lineTo(headP.x + 5*s, headP.y - 17*s);
-        targetCtx.lineTo(headP.x + 11*s, headP.y - 6*s);
+        targetCtx.moveTo(headP.x - 10*s, headP.y - 5*s);
+        targetCtx.lineTo(headP.x - 4*s, headP.y - 16*s);
+        targetCtx.lineTo(headP.x, headP.y - 10*s);
+        targetCtx.lineTo(headP.x + 4*s, headP.y - 16*s);
+        targetCtx.lineTo(headP.x + 10*s, headP.y - 5*s);
         targetCtx.fill();
         targetCtx.fillStyle = w.eyeColor || '#00f2fe';
-        targetCtx.fillRect(headP.x - 8*s, headP.y - 3*s, 6*s, 4*s);
-        targetCtx.fillRect(headP.x + 2*s, headP.y - 3*s, 6*s, 4*s);
+        targetCtx.fillRect(headP.x - 6*s, headP.y - 2*s, 5*s, 3.5*s);
+        targetCtx.fillRect(headP.x + 1*s, headP.y - 2*s, 5*s, 3.5*s);
       }
     }
 
-    // Gouden Kroon boven het hoofd in Kroon Jacht
     if (hasCrown) {
       targetCtx.fillStyle = '#ffbe0b';
       targetCtx.strokeStyle = '#78350f';
       targetCtx.lineWidth = 1.5 * s;
       targetCtx.beginPath();
-      targetCtx.moveTo(headP.x - 10*s, headP.y - 15*s);
-      targetCtx.lineTo(headP.x - 6*s, headP.y - 25*s);
-      targetCtx.lineTo(headP.x, headP.y - 19*s);
-      targetCtx.lineTo(headP.x + 6*s, headP.y - 25*s);
-      targetCtx.lineTo(headP.x + 10*s, headP.y - 15*s);
+      targetCtx.moveTo(headP.x - 10*s, headP.y - 16*s);
+      targetCtx.lineTo(headP.x - 6*s, headP.y - 26*s);
+      targetCtx.lineTo(headP.x, headP.y - 20*s);
+      targetCtx.lineTo(headP.x + 6*s, headP.y - 26*s);
+      targetCtx.lineTo(headP.x + 10*s, headP.y - 16*s);
       targetCtx.closePath();
       targetCtx.fill();
       targetCtx.stroke();
     }
 
-    // Naam & HP-balk boven krijger
     if (showLabel) {
       const labelP = projFn(w.x, 2.75, w.z);
       const barW = 46 * Math.max(0.7, s);
@@ -2915,31 +2862,18 @@
     } else if (selectedMap === 'IJS') {
       ctx.fillStyle = '#38bdf8';
       ctx.beginPath(); ctx.moveTo(base.x - rad*0.9, base.y); ctx.lineTo(base.x + rad*0.9, base.y); ctx.lineTo(base.x + rad*0.3, top.y); ctx.lineTo(base.x - rad*0.3, top.y); ctx.closePath(); ctx.fill();
-      ctx.fillStyle = '#e0f2fe';
-      ctx.fillRect(base.x - rad*0.3, top.y, rad*0.6, 8*s);
     } else if (selectedMap === 'CYBER') {
       ctx.fillStyle = '#1e1b4b';
       ctx.fillRect(base.x - rad*0.8, top.y, rad*1.6, base.y - top.y);
-      ctx.strokeStyle = '#00f2fe';
-      ctx.lineWidth = 2.5;
-      ctx.strokeRect(base.x - rad*0.8, top.y, rad*1.6, base.y - top.y);
+      ctx.strokeStyle = '#00f2fe'; ctx.lineWidth = 2.5; ctx.strokeRect(base.x - rad*0.8, top.y, rad*1.6, base.y - top.y);
     } else if (selectedMap === 'RUINES') {
       ctx.fillStyle = '#a8a29e';
       ctx.fillRect(base.x - rad*0.75, top.y, rad*1.5, base.y - top.y);
-      ctx.fillStyle = '#d6d3d1';
-      ctx.fillRect(base.x - rad*0.95, top.y, rad*1.9, 6*s);
     } else if (selectedMap === 'SNOEP') {
       ctx.fillStyle = '#fef3c7';
       ctx.fillRect(base.x - rad*0.4, top.y + 8*s, rad*0.8, base.y - top.y - 8*s);
       ctx.fillStyle = '#ec4899';
       ctx.beginPath(); ctx.arc(base.x, top.y + 8*s, rad*1.1, Math.PI, 0); ctx.fill();
-    } else if (selectedMap === 'WOESTIJN') {
-      ctx.fillStyle = '#d97706';
-      ctx.beginPath(); ctx.moveTo(base.x - rad*1.1, base.y); ctx.lineTo(base.x + rad*1.1, base.y); ctx.lineTo(base.x, top.y); ctx.closePath(); ctx.fill();
-    } else if (selectedMap === 'VULKAAN') {
-      ctx.fillStyle = '#1e1b18';
-      ctx.fillRect(base.x - rad*0.8, top.y, rad*1.6, base.y - top.y);
-      ctx.strokeStyle = '#f97316'; ctx.lineWidth = 2.5; ctx.strokeRect(base.x - rad*0.8, top.y, rad*1.6, base.y - top.y);
     } else {
       ctx.fillStyle = '#5c4033';
       ctx.fillRect(base.x - rad*0.45, top.y + 10*s, rad*0.9, base.y - top.y - 10*s);
@@ -2970,9 +2904,7 @@
     ctx.textBaseline = 'alphabetic';
   }
 
-  // =========================================================================
-  // 🎮 CONTROLLER ONDERSTEUNING (GAMEPAD API)
-  // =========================================================================
+  // Controller & Besturing
   let gamepadConnected = false;
   let gpPrevButtons = {};
 
@@ -2980,7 +2912,7 @@
     gamepadConnected = true;
     const pill = document.getElementById('gamepad-pill');
     if (pill) pill.style.display = 'inline-block';
-    showToast(`🎮 Controller verbonden: ${e.gamepad.id.slice(0, 26)}!`);
+    showToast(`🎮 Controller verbonden!`);
   });
 
   window.addEventListener('gamepaddisconnected', () => {
@@ -2997,12 +2929,6 @@
       if (pads[i] && pads[i].connected) { gp = pads[i]; break; }
     }
     if (!gp) return null;
-
-    if (!gamepadConnected) {
-      gamepadConnected = true;
-      const pill = document.getElementById('gamepad-pill');
-      if (pill) pill.style.display = 'inline-block';
-    }
 
     const deadzone = 0.22;
     let lx = Math.abs(gp.axes[0] || 0) > deadzone ? gp.axes[0] : 0;
@@ -3024,8 +2950,7 @@
       const authModal = document.getElementById('auth-modal');
       const endModal = document.getElementById('match-end-modal');
       if (endModal && endModal.style.display === 'flex') {
-        closeModals();
-        openLobby();
+        closeModals(); openLobby();
       } else if ((!authModal || authModal.style.display !== 'flex') && profile.loggedIn) {
         toggleReadyOrStart();
       }
@@ -3047,20 +2972,17 @@
     return { lx, ly };
   }
 
-  // Multi-Touch & Toetsenbord Besturing
   let keys = {};
   let joy = { active: false, pointerId: null, dx: 0, dy: 0 };
 
   window.addEventListener('keydown', e => {
     const tag = document.activeElement ? document.activeElement.tagName : '';
     const isTyping = tag === 'INPUT' || tag === 'TEXTAREA';
-
     if (!isTyping && ['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Space'].includes(e.code)) {
       e.preventDefault();
     }
     keys[e.key.toLowerCase()] = true;
     keys[e.code] = true;
-
     if (!isTyping) {
       if (e.code === 'Space' && inGame) fireShot();
       if (e.key.toLowerCase() === 'f' && inGame) triggerSuper();
@@ -3090,24 +3012,17 @@
   }
 
   joyBase.addEventListener('pointerdown', e => {
-    e.preventDefault();
-    unlockAudioContext();
-    joy.active = true;
-    joy.pointerId = e.pointerId;
+    e.preventDefault(); unlockAudioContext();
+    joy.active = true; joy.pointerId = e.pointerId;
     try { joyBase.setPointerCapture(e.pointerId); } catch (err) {}
     updateJoy(e.clientX, e.clientY);
   });
-
   joyBase.addEventListener('pointermove', e => {
     if (joy.active && e.pointerId === joy.pointerId) updateJoy(e.clientX, e.clientY);
   });
-
   function resetJoyIfMatch(e) {
     if (joy.active && e.pointerId === joy.pointerId) {
-      joy.active = false;
-      joy.pointerId = null;
-      joy.dx = 0;
-      joy.dy = 0;
+      joy.active = false; joy.pointerId = null; joy.dx = 0; joy.dy = 0;
       joyKnob.style.transform = 'translate(0,0)';
     }
   }
@@ -3117,7 +3032,6 @@
   document.getElementById('shoot-btn').addEventListener('pointerdown', e => {
     e.preventDefault(); e.stopPropagation(); unlockAudioContext(); fireShot();
   });
-
   document.getElementById('super-btn').addEventListener('pointerdown', e => {
     e.preventDefault(); e.stopPropagation(); unlockAudioContext(); triggerSuper();
   });
@@ -3191,42 +3105,25 @@
   function resetPlayerPositionForRound() {
     const sortedIds = Object.keys(squadMembers).sort();
     const myIdx = Math.max(0, sortedIds.indexOf(myId));
-    const spawns = [
-      { x: -32, z: 32 },
-      { x: 32,  z: -32 },
-      { x: 32,  z: 32 },
-      { x: -32, z: -32 }
-    ];
+    const spawns = [{ x: -32, z: 32 }, { x: 32,  z: -32 }, { x: 32,  z: 32 }, { x: -32, z: -32 }];
     const sp = spawns[myIdx % 4];
-    player.x = sp.x;
-    player.z = sp.z;
-    player.vx = 0;
-    player.vz = 0;
-    player.hp = player.maxHp;
-    player.stunTimer = 0;
-    player.revealTimer = 0;
-    player.speedBuff = 0;
-    player.dmgBuff = 0;
-    player.shieldBuff = 0;
-    player.gems = 0;
-    bullets = [];
-    roundTransitionLock = false;
+    player.x = sp.x; player.z = sp.z; player.vx = 0; player.vz = 0;
+    player.hp = player.maxHp; player.stunTimer = 0; player.revealTimer = 0;
+    player.speedBuff = 0; player.dmgBuff = 0; player.shieldBuff = 0; player.gems = 0;
+    bullets = []; roundTransitionLock = false;
     broadcastArenaState(true);
   }
 
   function handle1v1RoundEnd(iWonRound) {
     if (currentRound < TOTAL_1V1_ROUNDS) {
-      showToast(`⚔️ Ronde ${currentRound}/${TOTAL_1V1_ROUNDS} ${iWonRound ? 'gewonnen' : 'verloren'}! Stand: ${myRoundWins} - ${oppRoundWins}.`);
+      showToast(`⚔️ Ronde ${currentRound}/${TOTAL_1V1_ROUNDS} ${iWonRound ? 'gewonnen' : 'verloren'}! Stand: ${myRoundWins} - ${oppRoundWins}`);
       currentRound++;
       matchTimer = 55;
       resetArenaPowerups();
       resetPlayerPositionForRound();
       if (aiBots.length > 0) {
-        aiBots[0].hp = aiBots[0].maxHp;
-        aiBots[0].x = 32;
-        aiBots[0].z = -32;
-        aiBots[0].stunTimer = 0;
-        aiBots[0].revealTimer = 0;
+        aiBots[0].hp = aiBots[0].maxHp; aiBots[0].x = 32; aiBots[0].z = -32;
+        aiBots[0].stunTimer = 0; aiBots[0].revealTimer = 0;
       }
       updateHud();
     } else {
@@ -3234,9 +3131,6 @@
     }
   }
 
-  // ==========================================
-  // UNIEKE KRIJGERS KIEZEN VOOR TEAMGENOTEN & TEGENSTANDERS
-  // ==========================================
   function pickUniqueWarriorKeys(count, excludeKeys = []) {
     const used = new Set(excludeKeys);
     const pool = Object.keys(UPDATE_ZONE.krijgers).filter(k => !used.has(k));
@@ -3250,31 +3144,13 @@
   function createBotFromWarriorKey(botId, warriorKey, team, spawnX, spawnZ, scaledHp, scaledDmgMult, scaledSpeedBonus) {
     const w = UPDATE_ZONE.krijgers[warriorKey] || UPDATE_ZONE.krijgers[firstKey];
     return {
-      id: botId,
-      warriorKey: warriorKey,
-      name: `${w.naam}_AI`,
-      team: team,
-      x: spawnX,
-      z: spawnZ,
-      hp: scaledHp,
-      maxHp: scaledHp,
-      color: w.kleur,
-      darkColor: w.donker,
-      eyeColor: w.oogKleur,
-      speed: w.snelheid + scaledSpeedBonus,
-      range: w.range || 24,
-      dmgMult: scaledDmgMult,
-      fireCd: 0.85,
-      weapon: w.wapen,
-      superId: w.superId || 'SHADOW_NOVA',
-      superCharge: 0,
-      walkAnim: 0,
-      accessoire: w.accessoire,
-      strafeDir: Math.random() > 0.5 ? 1 : -1,
-      aiThinkTimer: 0,
-      stunTimer: 0,
-      revealTimer: 0,
-      gems: 0
+      id: botId, warriorKey: warriorKey, name: `${w.naam}_AI`, team: team,
+      x: spawnX, z: spawnZ, hp: scaledHp, maxHp: scaledHp,
+      color: w.kleur, darkColor: w.donker, eyeColor: w.oogKleur,
+      speed: w.snelheid + scaledSpeedBonus, range: w.range || 24, dmgMult: scaledDmgMult,
+      fireCd: 0.85, weapon: w.wapen, superId: w.superId || 'SHADOW_NOVA', superCharge: 0,
+      walkAnim: 0, accessoire: w.accessoire, strafeDir: Math.random() > 0.5 ? 1 : -1,
+      aiThinkTimer: 0, stunTimer: 0, revealTimer: 0, gems: 0
     };
   }
 
@@ -3298,53 +3174,27 @@
       if (m.warriorKey && !usedWarriors.includes(m.warriorKey)) usedWarriors.push(m.warriorKey);
     });
 
-    currentRound = 1;
-    myRoundWins = 0;
-    oppRoundWins = 0;
-    roundTransitionLock = false;
+    currentRound = 1; myRoundWins = 0; oppRoundWins = 0; roundTransitionLock = false;
 
     if (isCoopTeamMode(gameMode)) {
       myTeam = 'TEAM_A';
-      player.x = -34 + myIdx * 3.5;
-      player.z = 34 - myIdx * 2.5;
+      player.x = -34 + myIdx * 3.5; player.z = 34 - myIdx * 2.5;
     } else {
       const pvpTeams = ['TEAM_A', 'TEAM_B', 'TEAM_C', 'TEAM_D'];
-      const spawns = [
-        { x: -34, z: 34 },
-        { x: 34,  z: -34 },
-        { x: 34,  z: 34 },
-        { x: -34, z: -34 }
-      ];
+      const spawns = [{ x: -34, z: 34 }, { x: 34,  z: -34 }, { x: 34,  z: 34 }, { x: -34, z: -34 }];
       myTeam = squadSize > 1 ? pvpTeams[myIdx % 4] : 'SOLO';
       const sp = spawns[myIdx % 4];
-      player.x = sp.x;
-      player.z = sp.z;
+      player.x = sp.x; player.z = sp.z;
     }
 
-    player.vx = 0;
-    player.vz = 0;
-    player.maxHp = maxHp;
-    player.hp = maxHp;
-    player.speed = w.snelheid;
-    player.range = w.range || 25;
-    player.color = w.kleur;
-    player.weapon = w.wapen;
-    player.superId = w.superId || 'SHADOW_NOVA';
-    player.superCharge = 0;
-    player.score = 0;
-    player.stunTimer = 0;
-    player.revealTimer = 0;
-    player.speedBuff = 0;
-    player.dmgBuff = 0;
-    player.shieldBuff = 0;
-    player.gems = 0;
+    player.vx = 0; player.vz = 0; player.maxHp = maxHp; player.hp = maxHp;
+    player.speed = w.snelheid; player.range = w.range || 25; player.color = w.kleur;
+    player.weapon = w.wapen; player.superId = w.superId || 'SHADOW_NOVA'; player.superCharge = 0;
+    player.score = 0; player.stunTimer = 0; player.revealTimer = 0;
+    player.speedBuff = 0; player.dmgBuff = 0; player.shieldBuff = 0; player.gems = 0;
     matchTimer = gameMode === '1V1' ? 55 : 95;
-    matchElims = 0;
-    bullets = [];
-    floatingTexts = [];
-    superShockwaves = [];
-    resetArenaPowerups();
-    resetObjectiveModeState();
+    matchElims = 0; bullets = []; floatingTexts = []; superShockwaves = [];
+    resetArenaPowerups(); resetObjectiveModeState();
 
     const botHp = Math.round(230 + (myLvl - 1) * 48 + Math.min(120, profile.starDust * 0.2));
     const botDmgMult = 1 + (myLvl - 1) * 0.14;
@@ -3357,25 +3207,21 @@
         const [wk1] = pickUniqueWarriorKeys(1, usedWarriors);
         aiBots.push(createBotFromWarriorKey('b1', wk1, 'TEAM_B', 34, -34, botHp, botDmgMult, botSpeedBonus));
       }
-      showToast(`⚔️ 1v1 Duel (Lvl ${myLvl} AI) gestart!`);
+      showToast(`⚔️ 1v1 Duel gestart!`);
     } else if (gameMode === 'EDELSTEEN') {
       const botKeys = pickUniqueWarriorKeys(5, usedWarriors);
-      const spawns = [
-        { x: 34, z: -34 }, { x: -34, z: -34 }, { x: 34, z: 34 }, { x: 0, z: -42 }, { x: 42, z: 0 }
-      ];
+      const spawns = [{ x: 34, z: -34 }, { x: -34, z: -34 }, { x: 34, z: 34 }, { x: 0, z: -42 }, { x: 42, z: 0 }];
       botKeys.forEach((wk, i) => {
         aiBots.push(createBotFromWarriorKey('g' + i, wk, 'SOLO', spawns[i].x, spawns[i].z, botHp, botDmgMult, botSpeedBonus));
       });
-      showToast('💎 EDELSTEEN JACHT: Verzamel 10 edelstenen en overleef!');
+      showToast('💎 EDELSTEEN JACHT: Verzamel 10 edelstenen!');
     } else if (gameMode === 'KROON') {
       const botKeys = pickUniqueWarriorKeys(5, usedWarriors);
-      const spawns = [
-        { x: 34, z: -34 }, { x: -34, z: -34 }, { x: 34, z: 34 }, { x: 0, z: -42 }, { x: -42, z: 0 }
-      ];
+      const spawns = [{ x: 34, z: -34 }, { x: -34, z: -34 }, { x: 34, z: 34 }, { x: 0, z: -42 }, { x: -42, z: 0 }];
       botKeys.forEach((wk, i) => {
         aiBots.push(createBotFromWarriorKey('k' + i, wk, 'SOLO', spawns[i].x, spawns[i].z, botHp, botDmgMult, botSpeedBonus));
       });
-      showToast('👑 KROON JACHT: Pak de Gouden Kroon en houd hem vast tot 100%!');
+      showToast('👑 KROON JACHT: Pak de Gouden Kroon!');
     } else if (gameMode === '1V1V1') {
       const needed = Math.max(0, 3 - squadSize);
       const botKeys = pickUniqueWarriorKeys(needed, usedWarriors);
@@ -3444,20 +3290,11 @@
         name: profile.name,
         team: myTeam,
         warriorKey: profile.equippedWarrior,
-        x: player.x,
-        z: player.z,
-        vx: player.vx,
-        vz: player.vz,
-        hp: player.hp,
-        maxHp: player.maxHp,
-        color: player.color,
-        accessoire: wObj.accessoire,
-        walkAnim: player.walkAnim,
-        dmgBuff: player.dmgBuff,
-        shieldBuff: player.shieldBuff,
-        stunTimer: player.stunTimer,
-        revealTimer: player.revealTimer,
-        gems: player.gems
+        x: player.x, z: player.z, vx: player.vx, vz: player.vz,
+        hp: player.hp, maxHp: player.maxHp, color: player.color,
+        accessoire: wObj.accessoire, walkAnim: player.walkAnim,
+        dmgBuff: player.dmgBuff, shieldBuff: player.shieldBuff,
+        stunTimer: player.stunTimer, revealTimer: player.revealTimer, gems: player.gems
       }));
     } catch (e) {}
   }
@@ -3465,19 +3302,12 @@
   function spawnProjectilesFrom(ownerId, team, startX, startZ, list) {
     list.forEach(item => {
       bullets.push({
-        ownerId,
-        team,
+        ownerId, team,
         x: item.x !== undefined ? item.x : startX,
         z: item.z !== undefined ? item.z : startZ,
-        vx: item.vx,
-        vz: item.vz,
-        dmg: item.dmg,
-        color: item.color,
-        life: item.life || 1.0,
-        isSlash: !!item.isSlash,
-        isPurple: !!item.isPurple,
-        isBeam: !!item.isBeam,
-        stunTime: item.stunTime || 0
+        vx: item.vx, vz: item.vz, dmg: item.dmg, color: item.color,
+        life: item.life || 1.0, isSlash: !!item.isSlash,
+        isPurple: !!item.isPurple, isBeam: !!item.isBeam, stunTime: item.stunTime || 0
       });
       if (ownerId === myId && client && client.connected) {
         try {
@@ -3486,25 +3316,16 @@
             sender: myId,
             x: item.x !== undefined ? item.x : startX,
             z: item.z !== undefined ? item.z : startZ,
-            vx: item.vx,
-            vz: item.vz,
-            dmg: item.dmg,
-            color: item.color,
-            life: item.life || 1.0,
-            team,
-            isSlash: !!item.isSlash,
-            isPurple: !!item.isPurple,
-            isBeam: !!item.isBeam,
-            stunTime: item.stunTime || 0
+            vx: item.vx, vz: item.vz, dmg: item.dmg, color: item.color,
+            life: item.life || 1.0, team, isSlash: !!item.isSlash,
+            isPurple: !!item.isPurple, isBeam: !!item.isBeam, stunTime: item.stunTime || 0
           }));
         } catch (e) {}
       }
     });
   }
 
-  // ==========================================
-  // BRAWL SUPERS UITVOEREN
-  // ==========================================
+  // Supers
   function executeWarriorSuper(userObj, isMe) {
     userObj.revealTimer = 1.8;
     const sId = userObj.superId || 'SHADOW_NOVA';
@@ -3531,15 +3352,13 @@
       if (isMe) {
         aiBots.forEach(b => {
           if (!isFriendly(team, b.team) && Math.hypot(b.x - userObj.x, b.z - userObj.z) < 11.5) {
-            b.stunTimer = 2.5;
-            b.revealTimer = 2.5;
+            b.stunTimer = 2.5; b.revealTimer = 2.5;
             b.hp -= baseDmg * 1.35;
             spawnDamagePopup(b.x, b.z, `STUN -${Math.round(baseDmg * 1.35)}`, isTime ? '#38bdf8' : '#a855f7');
           }
         });
       } else if (!isFriendly(team, myTeam) && Math.hypot(player.x - userObj.x, player.z - userObj.z) < 11.5) {
-        player.stunTimer = 2.0;
-        player.revealTimer = 2.0;
+        player.stunTimer = 2.0; player.revealTimer = 2.0;
         takeDamage(baseDmg * 1.15, ownerId);
       }
     } else if (sId === 'BUTTER_SPLASH') {
@@ -3560,12 +3379,8 @@
         shots.push({
           x: userObj.x + Math.sin(userObj.angle) * (1.2 + k * 0.7),
           z: userObj.z + Math.cos(userObj.angle) * (1.2 + k * 0.7),
-          vx: Math.sin(userObj.angle) * 42,
-          vz: Math.cos(userObj.angle) * 42,
-          dmg: baseDmg * 0.55,
-          color: sId === 'UNIBEAM' ? '#00f2fe' : '#c084fc',
-          life: 1.15,
-          isBeam: true
+          vx: Math.sin(userObj.angle) * 42, vz: Math.cos(userObj.angle) * 42,
+          dmg: baseDmg * 0.55, color: sId === 'UNIBEAM' ? '#00f2fe' : '#c084fc', life: 1.15, isBeam: true
         });
       }
       spawnProjectilesFrom(ownerId, team, userObj.x, userObj.z, shots);
@@ -3578,12 +3393,8 @@
       userObj.x = Math.max(-ARENA_HALF+1.5, Math.min(ARENA_HALF-1.5, userObj.x));
       userObj.z = Math.max(-ARENA_HALF+1.5, Math.min(ARENA_HALF-1.5, userObj.z));
       const shots = [-0.25, 0, 0.25].map(sp => ({
-        vx: Math.sin(userObj.angle + sp) * 34,
-        vz: Math.cos(userObj.angle + sp) * 34,
-        dmg: baseDmg * 0.9,
-        color: userObj.color,
-        life: 0.65,
-        isSlash: true
+        vx: Math.sin(userObj.angle + sp) * 34, vz: Math.cos(userObj.angle + sp) * 34,
+        dmg: baseDmg * 0.9, color: userObj.color, life: 0.65, isSlash: true
       }));
       spawnProjectilesFrom(ownerId, team, userObj.x, userObj.z, shots);
     } else {
@@ -3593,13 +3404,7 @@
       const shots = [];
       for (let i = 0; i < 12; i++) {
         const ang = (Math.PI * 2 * i) / 12;
-        shots.push({
-          vx: Math.sin(ang) * 30,
-          vz: Math.cos(ang) * 30,
-          dmg: baseDmg * 0.85,
-          color: userObj.color,
-          life: 0.95
-        });
+        shots.push({ vx: Math.sin(ang) * 30, vz: Math.cos(ang) * 30, dmg: baseDmg * 0.85, color: userObj.color, life: 0.95 });
       }
       spawnProjectilesFrom(ownerId, team, userObj.x, userObj.z, shots);
     }
@@ -3616,12 +3421,8 @@
     executeWarriorSuper(player, true);
   }
 
-  // ==========================================
-  // SCHIETEN MET UNIEKE AFSTAND (RANGE) PER KRIJGER!
-  // ==========================================
   function fireShot() {
     if (!inGame || player.fireCd > 0 || player.stunTimer > 0) return;
-
     player.revealTimer = 1.5;
     const maxRange = player.range || 25;
 
@@ -3639,49 +3440,40 @@
     }
 
     player.fireCd = 0.22;
-
     const lvlBonus = (getWarriorLevel(profile.equippedWarrior) - 1) * 5;
     const dmgMult = player.dmgBuff > 0 ? 1.5 : 1.0;
 
     if (player.weapon === 'SHOTGUN') {
       playSFX('SHOOT_GUN');
-      const spd = 28;
-      const life = maxRange / spd;
+      const spd = 28, life = maxRange / spd;
       const shots = [-0.26, -0.13, 0, 0.13, 0.26].map(sp => ({
-        vx: Math.sin(player.angle + sp) * spd,
-        vz: Math.cos(player.angle + sp) * spd,
-        dmg: (16 + lvlBonus * 0.4) * dmgMult,
-        color: player.color,
-        life
+        vx: Math.sin(player.angle + sp) * spd, vz: Math.cos(player.angle + sp) * spd,
+        dmg: (16 + lvlBonus * 0.4) * dmgMult, color: player.color, life
       }));
       spawnProjectilesFrom(myId, myTeam, player.x, player.z, shots);
     } else if (player.weapon === 'BLADE' || player.weapon === 'TIME_BLADE') {
       playSFX('SHOOT_SLASH');
-      const spd = 30;
-      const life = maxRange / spd;
+      const spd = 30, life = maxRange / spd;
       const col = player.weapon === 'TIME_BLADE' ? '#38bdf8' : player.color;
       spawnProjectilesFrom(myId, myTeam, player.x, player.z, [
         { vx: Math.sin(player.angle)*spd, vz: Math.cos(player.angle)*spd, dmg: (52 + lvlBonus) * dmgMult, color: col, life, isSlash: true }
       ]);
     } else if (player.weapon === 'SNIPER') {
       playSFX('SHOOT_LASER');
-      const spd = 42;
-      const life = maxRange / spd;
+      const spd = 42, life = maxRange / spd;
       spawnProjectilesFrom(myId, myTeam, player.x, player.z, [
         { vx: Math.sin(player.angle)*spd, vz: Math.cos(player.angle)*spd, dmg: (48 + lvlBonus) * dmgMult, color: '#c084fc', life, isBeam: true }
       ]);
     } else if (player.weapon === 'SYRUP_BLASTER') {
       playSFX('SHOOT_LASER');
-      const spd = 31;
-      const life = maxRange / spd;
+      const spd = 31, life = maxRange / spd;
       spawnProjectilesFrom(myId, myTeam, player.x, player.z, [
         { vx: Math.sin(player.angle - 0.09)*spd, vz: Math.cos(player.angle - 0.09)*spd, dmg: (27 + lvlBonus) * dmgMult, color: '#f59e0b', life },
         { vx: Math.sin(player.angle + 0.09)*spd, vz: Math.cos(player.angle + 0.09)*spd, dmg: (27 + lvlBonus) * dmgMult, color: '#fef08a', life }
       ]);
     } else if (player.weapon === 'REPULSOR' || player.weapon === 'DRAGON_BREATH') {
       playSFX('SHOOT_LASER');
-      const spd = 34;
-      const life = maxRange / spd;
+      const spd = 34, life = maxRange / spd;
       const c1 = player.weapon === 'DRAGON_BREATH' ? '#ef4444' : '#00f2fe';
       const c2 = '#ffbe0b';
       spawnProjectilesFrom(myId, myTeam, player.x, player.z, [
@@ -3690,15 +3482,13 @@
       ]);
     } else if (player.weapon === 'HOLLOW_PURPLE') {
       playSFX('SHOOT_LASER');
-      const spd = 33;
-      const life = maxRange / spd;
+      const spd = 33, life = maxRange / spd;
       spawnProjectilesFrom(myId, myTeam, player.x, player.z, [
         { vx: Math.sin(player.angle)*spd, vz: Math.cos(player.angle)*spd, dmg: (48 + lvlBonus) * dmgMult, color: '#a855f7', life, isPurple: true }
       ]);
     } else if (player.weapon === 'DISMANTLE') {
       playSFX('SHOOT_SLASH');
-      const spd = 30;
-      const life = maxRange / spd;
+      const spd = 30, life = maxRange / spd;
       const list = [-0.22, 0, 0.22].map(spread => {
         const ang = player.angle + spread;
         return { vx: Math.sin(ang)*spd, vz: Math.cos(ang)*spd, dmg: (28 + lvlBonus) * dmgMult, color: '#f43f5e', life, isSlash: true };
@@ -3706,8 +3496,7 @@
       spawnProjectilesFrom(myId, myTeam, player.x, player.z, list);
     } else {
       playSFX('SHOOT_GUN');
-      const spd = 30;
-      const life = maxRange / spd;
+      const spd = 30, life = maxRange / spd;
       spawnProjectilesFrom(myId, myTeam, player.x, player.z, [
         { vx: Math.sin(player.angle)*spd, vz: Math.cos(player.angle)*spd, dmg: (36 + lvlBonus) * dmgMult, color: player.color, life }
       ]);
@@ -3727,8 +3516,7 @@
       if (gameMode === 'KROON' && objectiveState.crownHolderId === myId) {
         objectiveState.crownHolderId = null;
         objectiveState.crownHolderName = '';
-        objectiveState.x = player.x;
-        objectiveState.z = player.z;
+        objectiveState.x = player.x; objectiveState.z = player.z;
       }
       if (gameMode === 'EDELSTEEN' && player.gems > 0) {
         for (let g = 0; g < player.gems; g++) {
@@ -3776,7 +3564,7 @@
     document.getElementById('me-title').innerText = won ? 'OVERWINNING!' : 'VERSLAGEN!';
     document.getElementById('me-sub').innerText = gameMode === '1V1'
       ? `Eindstand 4 Rondes: ${myRoundWins} - ${oppRoundWins}`
-      : (won ? 'Je hebt de overwinning binnengesleept!' : 'Je bent verslagen en teruggestuurd naar de lobby.');
+      : (won ? 'Overwinning binnengesleept!' : 'Verslagen en teruggestuurd naar de lobby.');
     document.getElementById('me-dust').innerText = `+${earnedDust} ✨ Sterrenstof`;
     document.getElementById('me-bits').innerText = `+${earnedBits} 🪙 Bits opgeslagen!`;
     document.getElementById('match-end-modal').style.display = 'flex';
@@ -3815,18 +3603,18 @@
       html += `<span class="buff-pill" style="border-color:#c084fc; color:#e9d5ff;">💎 JOUW EDELSTENEN: ${player.gems}/10</span>`;
     } else if (gameMode === 'KROON') {
       if (objectiveState.crownHolderId === myId) {
-        html += `<span class="buff-pill" style="border-color:#ffbe0b; color:#fde047;">👑 JIJ HEBT DE GOUDEN KROON!</span>`;
+        html += `<span class="buff-pill" style="border-color:#ffbe0b; color:#fde047;">👑 JIJ HEBT DE KROON!</span>`;
       } else if (objectiveState.crownHolderId) {
         html += `<span class="buff-pill" style="border-color:#ff2a5f; color:#fda4af;">👑 Kroondrager: ${objectiveState.crownHolderName}</span>`;
       } else {
-        html += `<span class="buff-pill" style="border-color:#ffbe0b; color:#fde047;">👑 Pak de Gouden Kroon!</span>`;
+        html += `<span class="buff-pill" style="border-color:#ffbe0b; color:#fde047;">👑 Pak de Kroon!</span>`;
       }
     }
     if (inBushNow) html += `<span class="buff-pill" style="border-color:#06d6a0; color:#6ee7b7;">🌿 VERSTOPT</span>`;
     if (player.stunTimer > 0) html += `<span class="buff-pill" style="border-color:#a855f7;">💫 VERLAMD ${player.stunTimer.toFixed(1)}s</span>`;
-    if (player.speedBuff > 0) html += `<span class="buff-pill" style="border-color:#38bdf8;">⚡ Snelheid ${player.speedBuff.toFixed(1)}s</span>`;
-    if (player.dmgBuff > 0) html += `<span class="buff-pill" style="border-color:#ff2a5f;">🔥 Kracht ${player.dmgBuff.toFixed(1)}s</span>`;
-    if (player.shieldBuff > 0) html += `<span class="buff-pill" style="border-color:#ffbe0b;">🛡️ Schild ${player.shieldBuff.toFixed(1)}s</span>`;
+    if (player.speedBuff > 0) html += `<span class="buff-pill" style="border-color:#38bdf8;">⚡ Snelheid</span>`;
+    if (player.dmgBuff > 0) html += `<span class="buff-pill" style="border-color:#ff2a5f;">🔥 Kracht</span>`;
+    if (player.shieldBuff > 0) html += `<span class="buff-pill" style="border-color:#ffbe0b;">🛡️ Schild</span>`;
     buffsEl.innerHTML = html;
   }
 
@@ -3836,7 +3624,6 @@
     lastT = now;
 
     const gpMove = pollGamepadInput();
-
     if (!inGame) drawSquadLobbyPodium(dt);
     else updateGame(dt, gpMove);
 
@@ -3889,16 +3676,11 @@
         const g = objectiveState.gems[i];
         g.bob += dt * 4;
         if (Math.hypot(player.x - g.x, player.z - g.z) < 1.8) {
-          player.gems++;
-          player.score += 50;
+          player.gems++; player.score += 50;
           objectiveState.gems.splice(i, 1);
           playSFX('POWERUP');
           spawnDamagePopup(player.x, player.z, `+1 💎 (${player.gems}/10)`, '#c084fc');
-          if (player.gems >= 10) {
-            showToast('💎 Je hebt 10 Edelstenen verzameld!');
-            finishMatch(true);
-            return;
-          }
+          if (player.gems >= 10) { finishMatch(true); return; }
           continue;
         }
         for (let j = 0; j < aiBots.length; j++) {
@@ -3906,11 +3688,7 @@
           if (Math.hypot(b.x - g.x, b.z - g.z) < 1.8) {
             b.gems = (b.gems || 0) + 1;
             objectiveState.gems.splice(i, 1);
-            if (b.gems >= 10) {
-              showToast(`💀 ${b.name} heeft 10 Edelstenen verzameld!`);
-              finishMatch(false);
-              return;
-            }
+            if (b.gems >= 10) { finishMatch(false); return; }
             break;
           }
         }
@@ -3938,23 +3716,16 @@
         objectiveState.crownScores[holderId] = (objectiveState.crownScores[holderId] || 0) + dt * 5.0;
         if (holderId === myId) {
           player.score = Math.round((objectiveState.crownScores[myId] || 0) * 10);
-          if (objectiveState.crownScores[myId] >= 100) {
-            finishMatch(true);
-            return;
-          }
+          if (objectiveState.crownScores[myId] >= 100) { finishMatch(true); return; }
         } else {
           const holderBot = aiBots.find(b => b.id === holderId);
           if (!holderBot) objectiveState.crownHolderId = null;
-          else if (objectiveState.crownScores[holderId] >= 100) {
-            finishMatch(false);
-            return;
-          }
+          else if (objectiveState.crownScores[holderId] >= 100) { finishMatch(false); return; }
         }
       }
     }
 
     updateHud();
-
     if (player.fireCd > 0) player.fireCd -= dt;
 
     let sx = joy.dx, sy = joy.dy;
@@ -4013,31 +3784,24 @@
         return;
       }
       if (Math.hypot(player.x - pu.x, player.z - pu.z) < 1.65) {
-        pu.active = false;
-        pu.respawnTimer = 10;
+        pu.active = false; pu.respawnTimer = 10;
         playSFX('POWERUP');
         if (pu.type === 'HEAL') {
           player.hp = Math.min(player.maxHp, player.hp + 65);
           spawnDamagePopup(player.x, player.z, '+65 HP ❤️', '#06d6a0');
         } else if (pu.type === 'SPEED') {
-          player.speedBuff = 6.0;
-          spawnDamagePopup(player.x, player.z, '⚡ SNELHEID!', '#38bdf8');
+          player.speedBuff = 6.0; spawnDamagePopup(player.x, player.z, '⚡ SNELHEID!', '#38bdf8');
         } else if (pu.type === 'DAMAGE') {
-          player.dmgBuff = 6.0;
-          spawnDamagePopup(player.x, player.z, '🔥 KRACHT +50%!', '#ff2a5f');
+          player.dmgBuff = 6.0; spawnDamagePopup(player.x, player.z, '🔥 KRACHT!', '#ff2a5f');
         } else if (pu.type === 'SHIELD') {
-          player.shieldBuff = 6.0;
-          spawnDamagePopup(player.x, player.z, '🛡️ SCHILD!', '#ffbe0b');
+          player.shieldBuff = 6.0; spawnDamagePopup(player.x, player.z, '🛡️ SCHILD!', '#ffbe0b');
         }
       }
     });
 
     aiBots.forEach(b => {
       if (b.revealTimer > 0) b.revealTimer = Math.max(0, b.revealTimer - dt);
-      if (b.stunTimer > 0) {
-        b.stunTimer = Math.max(0, b.stunTimer - dt);
-        return;
-      }
+      if (b.stunTimer > 0) { b.stunTimer = Math.max(0, b.stunTimer - dt); return; }
       if (b.fireCd > 0) b.fireCd -= dt;
       b.superCharge = Math.min(100, (b.superCharge || 0) + 6.5 * dt);
 
@@ -4052,28 +3816,21 @@
       let bestDist = Infinity;
 
       if (!isFriendly(myTeam, b.team) && isEntityVisibleTo({ id: myId, x: player.x, z: player.z, team: myTeam, revealTimer: player.revealTimer, gems: player.gems }, b.x, b.z, b.team)) {
-        const dPlayer = Math.hypot(player.x - b.x, player.z - b.z);
-        bestDist = dPlayer;
+        bestDist = Math.hypot(player.x - b.x, player.z - b.z);
         target = { x: player.x, z: player.z, vx: player.vx, vz: player.vz };
       }
 
       Object.values(remotePlayers).forEach(rp => {
         if (!isFriendly(b.team, rp.team) && isEntityVisibleTo(rp, b.x, b.z, b.team)) {
           const dRp = Math.hypot(rp.x - b.x, rp.z - b.z);
-          if (dRp < bestDist) {
-            bestDist = dRp;
-            target = { x: rp.x, z: rp.z, vx: rp.vx || 0, vz: rp.vz || 0 };
-          }
+          if (dRp < bestDist) { bestDist = dRp; target = { x: rp.x, z: rp.z, vx: rp.vx || 0, vz: rp.vz || 0 }; }
         }
       });
 
       aiBots.forEach(other => {
         if (other.id !== b.id && !isFriendly(b.team, other.team) && isEntityVisibleTo(other, b.x, b.z, b.team)) {
           const dOther = Math.hypot(other.x - b.x, other.z - b.z);
-          if (dOther < bestDist) {
-            bestDist = dOther;
-            target = { x: other.x, z: other.z, vx: 0, vz: 0 };
-          }
+          if (dOther < bestDist) { bestDist = dOther; target = { x: other.x, z: other.z, vx: 0, vz: 0 }; }
         }
       });
 
@@ -4081,24 +3838,20 @@
       const clearSight = target ? hasClearLineOfSight(b.x, b.z, target.x, target.z) : false;
 
       if (b.superCharge >= 100 && target && bestDist < Math.min(15, botRange) && clearSight) {
-        b.superCharge = 0;
-        executeWarriorSuper(b, false);
+        b.superCharge = 0; executeWarriorSuper(b, false);
       }
 
       let dodgeX = 0, dodgeZ = 0;
       bullets.forEach(bl => {
         if (!isFriendly(b.team, bl.team)) {
-          const toBotX = b.x - bl.x;
-          const toBotZ = b.z - bl.z;
+          const toBotX = b.x - bl.x, toBotZ = b.z - bl.z;
           const distToBullet = Math.hypot(toBotX, toBotZ);
           if (distToBullet < 8.5) {
             const dot = toBotX * bl.vx + toBotZ * bl.vz;
             if (dot > 0) {
-              const perpX = -bl.vz;
-              const perpZ = bl.vx;
+              const perpX = -bl.vz, perpZ = bl.vx;
               const side = (toBotX * perpX + toBotZ * perpZ) >= 0 ? 1 : -1;
-              dodgeX += perpX * 0.55 * side;
-              dodgeZ += perpZ * 0.55 * side;
+              dodgeX += perpX * 0.55 * side; dodgeZ += perpZ * 0.55 * side;
             }
           }
         }
@@ -4106,8 +3859,7 @@
 
       let avoidObsX = 0, avoidObsZ = 0;
       mapObstacles.forEach(obs => {
-        const ox = b.x - obs.x;
-        const oz = b.z - obs.z;
+        const ox = b.x - obs.x, oz = b.z - obs.z;
         const od = Math.hypot(ox, oz);
         const safeDist = obs.r + 1.85;
         if (od < safeDist && od > 0.01) {
@@ -4118,43 +3870,35 @@
       });
 
       if (gameMode === 'KROON' && !objectiveState.crownHolderId) {
-        const kx = objectiveState.x - b.x;
-        const kz = objectiveState.z - b.z;
+        const kx = objectiveState.x - b.x, kz = objectiveState.z - b.z;
         const kd = Math.max(0.1, Math.hypot(kx, kz));
         const mx = (kx / kd) * b.speed + dodgeX * 0.5 + avoidObsX;
         const mz = (kz / kd) * b.speed + dodgeZ * 0.5 + avoidObsZ;
         const ml = Math.max(0.1, Math.hypot(mx, mz));
-        b.x += (mx / ml) * b.speed * dt;
-        b.z += (mz / ml) * b.speed * dt;
+        b.x += (mx / ml) * b.speed * dt; b.z += (mz / ml) * b.speed * dt;
         b.walkAnim += dt * 11;
       } else if (gameMode === 'EDELSTEEN' && objectiveState.gems.length > 0 && (!target || bestDist > 16)) {
         const g0 = objectiveState.gems[0];
-        const gx = g0.x - b.x;
-        const gz = g0.z - b.z;
+        const gx = g0.x - b.x, gz = g0.z - b.z;
         const gd = Math.max(0.1, Math.hypot(gx, gz));
         const mx = (gx / gd) * b.speed + dodgeX * 0.5 + avoidObsX;
         const mz = (gz / gd) * b.speed + dodgeZ * 0.5 + avoidObsZ;
         const ml = Math.max(0.1, Math.hypot(mx, mz));
-        b.x += (mx / ml) * b.speed * dt;
-        b.z += (mz / ml) * b.speed * dt;
+        b.x += (mx / ml) * b.speed * dt; b.z += (mz / ml) * b.speed * dt;
         b.walkAnim += dt * 11;
       } else if (target) {
-        const dx = target.x - b.x;
-        const dz = target.z - b.z;
+        const dx = target.x - b.x, dz = target.z - b.z;
         const dist = Math.max(0.1, Math.hypot(dx, dz));
         const ang = Math.atan2(dx, dz);
 
         const preferredDist = Math.max(5.0, botRange * 0.68);
         let moveX = 0, moveZ = 0;
         if (b.hp < b.maxHp * 0.28 && dist < 14) {
-          moveX = -(dx / dist) * b.speed * 0.95;
-          moveZ = -(dz / dist) * b.speed * 0.95;
+          moveX = -(dx / dist) * b.speed * 0.95; moveZ = -(dz / dist) * b.speed * 0.95;
         } else if (!clearSight || dist > preferredDist) {
-          moveX = (dx / dist) * b.speed;
-          moveZ = (dz / dist) * b.speed;
+          moveX = (dx / dist) * b.speed; moveZ = (dz / dist) * b.speed;
         } else if (dist < preferredDist * 0.55) {
-          moveX = -(dx / dist) * b.speed * 0.8;
-          moveZ = -(dz / dist) * b.speed * 0.8;
+          moveX = -(dx / dist) * b.speed * 0.8; moveZ = -(dz / dist) * b.speed * 0.8;
         }
 
         moveX += Math.cos(ang) * b.speed * 0.78 * (b.strafeDir || 1) + dodgeX + avoidObsX;
@@ -4170,8 +3914,7 @@
         if (b.fireCd <= 0 && dist <= botRange && clearSight) {
           b.revealTimer = 1.5;
           b.fireCd = 0.85 + Math.random() * 0.3;
-          const bulletSpd = 28;
-          const bLife = botRange / bulletSpd;
+          const bulletSpd = 28, bLife = botRange / bulletSpd;
           const travelTime = dist / bulletSpd;
           const leadX = target.x + (target.vx || 0) * travelTime * 0.88;
           const leadZ = target.z + (target.vz || 0) * travelTime * 0.88;
@@ -4186,30 +3929,6 @@
                 vx: Math.sin(sAng)*bulletSpd, vz: Math.cos(sAng)*bulletSpd,
                 dmg: 12 * dMult, color: b.color, life: bLife, team: b.team
               });
-            });
-          } else if (b.weapon === 'REPULSOR' || b.weapon === 'DRAGON_BREATH') {
-            [-0.08, 0.08].forEach(sp => {
-              const sAng = shootAng + sp;
-              bullets.push({
-                ownerId: b.id, x: b.x + Math.sin(sAng)*0.9, z: b.z + Math.cos(sAng)*0.9,
-                vx: Math.sin(sAng)*(bulletSpd+4), vz: Math.cos(sAng)*(bulletSpd+4),
-                dmg: 14 * dMult, color: b.weapon === 'DRAGON_BREATH' ? '#ef4444' : '#00f2fe', life: bLife, team: b.team, isBeam: true
-              });
-            });
-          } else if (b.weapon === 'DISMANTLE') {
-            [-0.18, 0.18].forEach(sp => {
-              const sAng = shootAng + sp;
-              bullets.push({
-                ownerId: b.id, x: b.x + Math.sin(sAng)*0.9, z: b.z + Math.cos(sAng)*0.9,
-                vx: Math.sin(sAng)*bulletSpd, vz: Math.cos(sAng)*bulletSpd,
-                dmg: 15 * dMult, color: '#f43f5e', life: bLife, team: b.team, isSlash: true
-              });
-            });
-          } else if (b.weapon === 'HOLLOW_PURPLE') {
-            bullets.push({
-              ownerId: b.id, x: b.x + Math.sin(shootAng)*0.9, z: b.z + Math.cos(shootAng)*0.9,
-              vx: Math.sin(shootAng)*(bulletSpd + 3), vz: Math.cos(shootAng)*(bulletSpd + 3),
-              dmg: 22 * dMult, color: '#a855f7', life: bLife, team: b.team, isPurple: true
             });
           } else {
             bullets.push({
@@ -4238,19 +3957,14 @@
 
     for (let i = bullets.length - 1; i >= 0; i--) {
       const b = bullets[i];
-      b.x += b.vx * dt;
-      b.z += b.vz * dt;
-      b.life -= dt;
+      b.x += b.vx * dt; b.z += b.vz * dt; b.life -= dt;
 
       let remove = b.life <= 0 || Math.abs(b.x) > ARENA_HALF || Math.abs(b.z) > ARENA_HALF;
-
       if (!remove && bulletHitsObstacle(b.x, b.z)) remove = true;
 
       if (!remove && b.ownerId !== myId && !isFriendly(b.team, myTeam)) {
         if (Math.hypot(b.x - player.x, b.z - player.z) < 1.35) {
-          if (b.ownerId.startsWith('b') || b.ownerId.startsWith('s') || b.ownerId.startsWith('g') || b.ownerId.startsWith('k')) {
-            takeDamage(b.dmg, b.ownerId);
-          }
+          takeDamage(b.dmg, b.ownerId);
           remove = true;
         }
       }
@@ -4264,11 +3978,7 @@
             if (client && client.connected) {
               try {
                 client.publish(`shadowbrawl3d_v18/squad/${squadId}`, JSON.stringify({
-                  type: 'HIT_PLAYER',
-                  sender: myId,
-                  targetId: rp.id,
-                  dmg: b.dmg,
-                  stunTime: b.stunTime || 0
+                  type: 'HIT_PLAYER', sender: myId, targetId: rp.id, dmg: b.dmg, stunTime: b.stunTime || 0
                 }));
               } catch (e) {}
             }
@@ -4282,8 +3992,7 @@
         for (let j = aiBots.length - 1; j >= 0; j--) {
           const bot = aiBots[j];
           if (b.ownerId !== bot.id && !isFriendly(b.team, bot.team) && Math.hypot(b.x - bot.x, b.z - bot.z) < 2.1) {
-            bot.hp -= b.dmg;
-            bot.revealTimer = 1.4;
+            bot.hp -= b.dmg; bot.revealTimer = 1.4;
             if (b.ownerId === myId) {
               player.superCharge = Math.min(100, player.superCharge + 22);
               playSFX('HIT');
@@ -4292,11 +4001,9 @@
             remove = true;
             if (bot.hp <= 0) {
               if (gameMode === 'KROON' && objectiveState.crownHolderId === bot.id) {
-                objectiveState.crownHolderId = null;
-                objectiveState.crownHolderName = '';
-                objectiveState.x = bot.x;
-                objectiveState.z = bot.z;
-                showToast('👑 De Gouden Kroon is gevallen!');
+                objectiveState.crownHolderId = null; objectiveState.crownHolderName = '';
+                objectiveState.x = bot.x; objectiveState.z = bot.z;
+                showToast('👑 De Kroon is gevallen!');
               }
               if (gameMode === 'EDELSTEEN' && (bot.gems || 0) > 0) {
                 for (let g = 0; g < bot.gems; g++) {
@@ -4304,16 +4011,12 @@
                 }
               }
               if (gameMode === '1V1' && !roundTransitionLock) {
-                roundTransitionLock = true;
-                myRoundWins++;
-                player.score += 150;
-                matchElims++;
+                roundTransitionLock = true; myRoundWins++; player.score += 150; matchElims++;
                 handle1v1RoundEnd(true);
                 return;
               }
               if (b.ownerId === myId) {
-                player.score += 150;
-                matchElims++;
+                player.score += 150; matchElims++;
                 spawnDamagePopup(player.x, player.z, '+150 ELIM!', '#06d6a0');
               }
               aiBots.splice(j, 1);
@@ -4328,14 +4031,12 @@
 
     for (let i = superShockwaves.length - 1; i >= 0; i--) {
       const sw = superShockwaves[i];
-      sw.r += (sw.maxR / 0.55) * dt;
-      sw.life -= dt;
+      sw.r += (sw.maxR / 0.55) * dt; sw.life -= dt;
       if (sw.life <= 0) superShockwaves.splice(i, 1);
     }
 
     for (let i = floatingTexts.length - 1; i >= 0; i--) {
-      floatingTexts[i].y += 1.6 * dt;
-      floatingTexts[i].life -= dt;
+      floatingTexts[i].y += 1.6 * dt; floatingTexts[i].life -= dt;
       if (floatingTexts[i].life <= 0) floatingTexts.splice(i, 1);
     }
   }
@@ -4442,8 +4143,7 @@
       const s = p.scale;
       ctx.save();
       ctx.globalAlpha = Math.max(0, sw.life / 0.55);
-      ctx.strokeStyle = sw.color;
-      ctx.lineWidth = 5;
+      ctx.strokeStyle = sw.color; ctx.lineWidth = 5;
       ctx.beginPath(); ctx.ellipse(p.x, p.y, sw.r * 22 * s, sw.r * 13 * s, 0, 0, Math.PI * 2); ctx.stroke();
       ctx.restore();
     });
@@ -4463,8 +4163,7 @@
 
     if (inGame) {
       const playerObj = {
-        id: myId,
-        x: player.x, z: player.z, angle: player.angle,
+        id: myId, x: player.x, z: player.z, angle: player.angle,
         color: wObj.kleur, darkColor: wObj.donker, eyeColor: wObj.oogKleur,
         hp: player.hp, maxHp: player.maxHp, name: profile.name,
         walkAnim: player.walkAnim, team: myTeam, accessoire: wObj.accessoire,
@@ -4486,9 +4185,7 @@
       renderables.push({
         rz: project3D(rp.x, 0, rp.z).rz,
         draw: () => renderWarriorModel(ctx, project3D, {
-          ...rp,
-          darkColor: wRemote.donker,
-          eyeColor: wRemote.oogKleur,
+          ...rp, darkColor: wRemote.donker, eyeColor: wRemote.oogKleur,
           accessoire: rp.accessoire || wRemote.accessoire
         }, true, inBush ? 0.45 : 1.0)
       });
