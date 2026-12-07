@@ -1192,7 +1192,7 @@
   }, 240);
 
   // =========================================================================
-  // ⭐ UPDATE ZONE — 21 KRIJGERS MET STRAKKE 3D OPBOUW ⭐
+  // ⭐ UPDATE ZONE — 21 KRIJGERS ⭐
   // =========================================================================
   const UPDATE_ZONE = {
     adminWachtwoord: "MAKER2026",
@@ -2362,7 +2362,7 @@
   }
 
   // ==========================================
-  // ARENA & 3D RENDERING MET STRAKKE POSITIE
+  // ARENA & 3D RENDERING MET DE ORIGINELE KRIJGER DETAILS
   // ==========================================
   const canvas = document.getElementById('arena3d');
   const ctx = canvas.getContext('2d');
@@ -2563,7 +2563,7 @@
   }
 
   // =========================================================================
-  // 🌟 ALLE 21 KRIJGERS MET STRAKKE, SCHONE POSITIE (ALS 2DE AFBEELDING)
+  // 🌟 ORIGINELE KRIJGER RENDERING MET ALLE GEDETAILLEERDE ACCESSOIRES
   // =========================================================================
   function renderWarriorModel(targetCtx, projFn, w, showLabel, alpha = 1.0) {
     targetCtx.save();
@@ -2571,8 +2571,7 @@
 
     const base = projFn(w.x, 0, w.z);
     const bob = Math.abs(Math.sin(w.walkAnim || 0)) * 0.14;
-    const bodyP = projFn(w.x, 0.85 + bob, w.z);
-    const headP = projFn(w.x, 1.62 + bob, w.z);
+    const p = projFn(w.x, 0.9 + bob, w.z);
     const s = base.scale;
     const acc = w.accessoire || 'HAAR_BRIL';
     const hasCrown = gameMode === 'KROON' && w.id && objectiveState.crownHolderId === w.id;
@@ -2610,159 +2609,137 @@
     if (w.stunTimer > 0) {
       targetCtx.strokeStyle = '#a855f7';
       targetCtx.lineWidth = 3.5;
-      targetCtx.beginPath(); targetCtx.arc(headP.x, headP.y - 8*s, 15*s, 0, Math.PI*2); targetCtx.stroke();
+      targetCtx.beginPath(); targetCtx.arc(p.x, p.y - 12*s, 16*s, 0, Math.PI*2); targetCtx.stroke();
     }
     if (w.dmgBuff > 0) {
       targetCtx.strokeStyle = 'rgba(255, 42, 95, 0.85)';
       targetCtx.lineWidth = 3;
-      targetCtx.beginPath(); targetCtx.arc(bodyP.x, bodyP.y, 23*s, 0, Math.PI*2); targetCtx.stroke();
+      targetCtx.beginPath(); targetCtx.arc(p.x, p.y, 23*s, 0, Math.PI*2); targetCtx.stroke();
     }
     if (w.shieldBuff > 0) {
       targetCtx.fillStyle = 'rgba(56, 189, 248, 0.25)';
       targetCtx.strokeStyle = '#38bdf8';
       targetCtx.lineWidth = 2.5;
-      targetCtx.beginPath(); targetCtx.arc(bodyP.x, bodyP.y - 4*s, 26*s, 0, Math.PI*2); targetCtx.fill(); targetCtx.stroke();
+      targetCtx.beginPath(); targetCtx.arc(p.x, p.y - 4*s, 26*s, 0, Math.PI*2); targetCtx.fill(); targetCtx.stroke();
     }
 
-    // Lichaam
+    // Onderlichaam / Torso
     targetCtx.fillStyle = acc === 'SUKUNA_JJK' ? '#f8fafc'
       : (acc === 'GOJO_JJK' ? '#0f172a'
       : (acc === 'IRON_MAN' ? '#dc2626'
       : (acc === 'PANCAKE_HEAD' ? '#b45309'
       : (w.color || '#9d4edd'))));
-    targetCtx.beginPath(); targetCtx.arc(bodyP.x, bodyP.y, 17*s, 0, Math.PI*2); targetCtx.fill();
+    targetCtx.beginPath(); targetCtx.arc(p.x, p.y + 6*s, 14*s, 0, Math.PI*2); targetCtx.fill();
 
-    // Lichaam-details
-    if (acc === 'PANCAKE_HEAD') {
-      targetCtx.fillStyle = '#fef08a';
-      targetCtx.fillRect(bodyP.x - 14*s, bodyP.y - 9*s, 28*s, 5*s);
-    } else if (acc === 'IRON_MAN') {
-      targetCtx.fillStyle = '#ffbe0b';
-      targetCtx.fillRect(bodyP.x - 16*s, bodyP.y - 9*s, 6*s, 8*s);
-      targetCtx.fillRect(bodyP.x + 10*s, bodyP.y - 9*s, 6*s, 8*s);
-      targetCtx.fillStyle = '#e0f2fe';
-      targetCtx.beginPath(); targetCtx.arc(bodyP.x, bodyP.y - 2*s, 5.5*s, 0, Math.PI*2); targetCtx.fill();
-    } else if (acc === 'DRAGON_HORNS') {
-      targetCtx.fillStyle = '#ffbe0b';
-      targetCtx.beginPath(); targetCtx.moveTo(bodyP.x - 16*s, bodyP.y - 4*s); targetCtx.lineTo(bodyP.x - 25*s, bodyP.y - 16*s); targetCtx.lineTo(bodyP.x - 12*s, bodyP.y + 4*s); targetCtx.fill();
-      targetCtx.beginPath(); targetCtx.moveTo(bodyP.x + 16*s, bodyP.y - 4*s); targetCtx.lineTo(bodyP.x + 25*s, bodyP.y - 16*s); targetCtx.lineTo(bodyP.x + 12*s, bodyP.y + 4*s); targetCtx.fill();
-    } else if (acc === 'SUKUNA_JJK') {
-      targetCtx.strokeStyle = '#18181b';
-      targetCtx.lineWidth = 4 * s;
-      targetCtx.beginPath(); targetCtx.moveTo(bodyP.x - 11*s, bodyP.y - 12*s); targetCtx.lineTo(bodyP.x + 2*s, bodyP.y + 4*s); targetCtx.lineTo(bodyP.x + 11*s, bodyP.y - 12*s); targetCtx.stroke();
-    } else if (acc === 'SJAAL_BRIL' || acc === 'SJAAL_VIZIER') {
-      targetCtx.fillStyle = w.darkColor || '#064e3b';
-      targetCtx.fillRect(bodyP.x - 15*s, bodyP.y - 11*s, 30*s, 6*s);
-    } else if (acc === 'CHRONO_HELM') {
-      targetCtx.strokeStyle = '#ffbe0b';
-      targetCtx.lineWidth = 2.5 * s;
-      targetCtx.beginPath(); targetCtx.arc(bodyP.x, bodyP.y, 13*s, 0, Math.PI*2); targetCtx.stroke();
-    }
+    // Hoofd / Romp opbouw
+    targetCtx.fillStyle = '#ffffff';
+    targetCtx.beginPath(); targetCtx.arc(p.x, p.y - 5*s, 12*s, 0, Math.PI*2); targetCtx.fill();
 
-    // Hoofd / Gezicht (Losgekoppeld van de muts/kroon zodat het nooit door elkaar loopt)
     if (acc === 'PANCAKE_HEAD') {
       targetCtx.fillStyle = '#d97706';
-      targetCtx.beginPath(); targetCtx.ellipse(headP.x, headP.y + 2*s, 16.5*s, 11*s, 0, 0, Math.PI*2); targetCtx.fill();
+      targetCtx.beginPath(); targetCtx.ellipse(p.x, p.y - 6*s, 15*s, 10*s, 0, 0, Math.PI*2); targetCtx.fill();
       targetCtx.fillStyle = '#f59e0b';
-      targetCtx.beginPath(); targetCtx.ellipse(headP.x, headP.y - 2*s, 16*s, 10.5*s, 0, 0, Math.PI*2); targetCtx.fill();
+      targetCtx.beginPath(); targetCtx.ellipse(p.x, p.y - 10*s, 14*s, 9*s, 0, 0, Math.PI*2); targetCtx.fill();
       targetCtx.fillStyle = '#fef08a';
-      targetCtx.fillRect(headP.x - 4.5*s, headP.y - 11*s, 9*s, 5.5*s);
+      targetCtx.fillRect(p.x - 4*s, p.y - 18*s, 8*s, 5*s);
+    } else if (acc === 'IRON_MAN') {
+      targetCtx.fillStyle = '#dc2626';
+      targetCtx.beginPath(); targetCtx.arc(p.x, p.y - 6*s, 12*s, 0, Math.PI*2); targetCtx.fill();
+      targetCtx.fillStyle = '#ffbe0b';
+      targetCtx.fillRect(p.x - 7*s, p.y - 12*s, 14*s, 10*s);
+      targetCtx.fillStyle = '#00f2fe';
+      targetCtx.fillRect(p.x - 5*s, p.y - 9*s, 3.5*s, 3*s);
+      targetCtx.fillRect(p.x + 1.5*s, p.y - 9*s, 3.5*s, 3*s);
+    } else if (acc === 'KROON_BRIL') {
+      targetCtx.fillStyle = '#ffbe0b';
+      targetCtx.beginPath();
+      targetCtx.moveTo(p.x - 10*s, p.y - 14*s);
+      targetCtx.lineTo(p.x - 5*s, p.y - 23*s);
+      targetCtx.lineTo(p.x, p.y - 16*s);
+      targetCtx.lineTo(p.x + 5*s, p.y - 23*s);
+      targetCtx.lineTo(p.x + 10*s, p.y - 14*s);
+      targetCtx.fill();
+      targetCtx.fillStyle = w.eyeColor || '#ff2a5f';
+      targetCtx.fillRect(p.x - 6*s, p.y - 8*s, 5*s, 3.5*s);
+      targetCtx.fillRect(p.x + 1*s, p.y - 8*s, 5*s, 3.5*s);
+    } else if (acc === 'KERST') {
+      targetCtx.fillStyle = '#dc2626';
+      targetCtx.beginPath(); targetCtx.moveTo(p.x - 11*s, p.y - 12*s); targetCtx.lineTo(p.x + 11*s, targetCtx.y - 12*s); targetCtx.lineTo(p.x + 4*s, targetCtx.y - 26*s); targetCtx.closePath(); targetCtx.fill();
+      targetCtx.fillStyle = '#ffffff';
+      targetCtx.fillRect(p.x - 11*s, p.y - 14*s, 22*s, 4*s);
+      targetCtx.fillStyle = w.eyeColor || '#fef08a';
+      targetCtx.fillRect(p.x - 6*s, p.y - 8*s, 4.5*s, 3.5*s);
+      targetCtx.fillRect(p.x + 1.5*s, p.y - 8*s, 4.5*s, 3.5*s);
+    } else if (acc === 'SUKUNA_JJK') {
+      targetCtx.fillStyle = '#fb7185';
+      targetCtx.beginPath(); targetCtx.moveTo(p.x - 11*s, p.y - 12*s); targetCtx.lineTo(p.x, targetCtx.y - 27*s); targetCtx.lineTo(p.x + 11*s, targetCtx.y - 12*s); targetCtx.fill();
+      targetCtx.fillStyle = '#ef4444';
+      targetCtx.fillRect(p.x - 6*s, p.y - 8*s, 4*s, 3*s);
+      targetCtx.fillRect(p.x + 2*s, p.y - 8*s, 4*s, 3*s);
+    } else if (acc === 'GOJO_JJK') {
+      targetCtx.fillStyle = '#090d16';
+      targetCtx.fillRect(p.x - 11*s, p.y - 11*s, 22*s, 6*s);
+      targetCtx.fillStyle = '#ffffff';
+      targetCtx.beginPath(); targetCtx.moveTo(p.x - 11*s, p.y - 11*s); targetCtx.lineTo(p.x, targetCtx.y - 27*s); targetCtx.lineTo(p.x + 11*s, targetCtx.y - 11*s); targetCtx.fill();
+    } else if (acc === 'HELM_VIZIER') {
+      targetCtx.fillStyle = w.darkColor || '#065f46';
+      targetCtx.beginPath(); targetCtx.arc(p.x, p.y - 6*s, 12.5*s, Math.PI, 0); targetCtx.fill();
+      targetCtx.fillStyle = w.eyeColor || '#00f2fe';
+      targetCtx.fillRect(p.x - 9*s, p.y - 10*s, 18*s, 4*s);
+    } else if (acc === 'PUNTMUTS') {
+      targetCtx.fillStyle = w.darkColor || '#3c096c';
+      targetCtx.beginPath(); targetCtx.moveTo(p.x - 11*s, p.y - 11*s); targetCtx.lineTo(p.x + 11*s, targetCtx.y - 11*s); targetCtx.lineTo(p.x, targetCtx.y - 28*s); targetCtx.closePath(); targetCtx.fill();
+      targetCtx.fillStyle = w.eyeColor || '#ffbe0b';
+      targetCtx.fillRect(p.x - 6*s, p.y - 8*s, 5*s, 3.5*s);
+      targetCtx.fillRect(p.x + 1*s, p.y - 8*s, 5*s, 3.5*s);
+    } else if (acc === 'VLAM_BRIL') {
+      targetCtx.fillStyle = '#f97316';
+      targetCtx.beginPath();
+      targetCtx.moveTo(p.x - 10*s, p.y - 12*s);
+      targetCtx.lineTo(p.x - 5*s, p.y - 25*s);
+      targetCtx.lineTo(p.x, targetCtx.y - 17*s);
+      targetCtx.lineTo(p.x + 5*s, p.y - 25*s);
+      targetCtx.lineTo(p.x + 10*s, p.y - 12*s);
+      targetCtx.fill();
+      targetCtx.fillStyle = w.eyeColor || '#ff2a5f';
+      targetCtx.fillRect(p.x - 7*s, p.y - 8*s, 5.5*s, 3.5*s);
+      targetCtx.fillRect(p.x + 1.5*s, p.y - 8*s, 5.5*s, 3.5*s);
+    } else if (acc === 'SJAAL_VIZIER') {
+      targetCtx.fillStyle = w.darkColor || '#064e3b';
+      targetCtx.beginPath(); targetCtx.arc(p.x, p.y - 5*s, 12*s, 0, Math.PI*2); targetCtx.fill();
+      targetCtx.fillStyle = w.eyeColor || '#34d399';
+      targetCtx.fillRect(p.x - 8*s, p.y - 9*s, 16*s, 3.5*s);
+    } else if (acc === 'VIPER_MASK') {
+      targetCtx.fillStyle = '#365314';
+      targetCtx.fillRect(p.x - 9*s, p.y - 6*s, 18*s, 8*s);
+      targetCtx.fillStyle = '#fde047';
+      targetCtx.fillRect(p.x - 6*s, p.y - 9*s, 4*s, 3*s);
+      targetCtx.fillRect(p.x + 2*s, p.y - 9*s, 4*s, 3*s);
+    } else if (acc === 'CHRONO_HELM') {
+      targetCtx.fillStyle = '#0c4a6e';
+      targetCtx.beginPath(); targetCtx.arc(p.x, p.y - 6*s, 12.5*s, Math.PI, 0); targetCtx.fill();
+      targetCtx.fillStyle = '#ffbe0b';
+      targetCtx.fillRect(p.x - 2*s, p.y - 23*s, 4*s, 8*s);
+      targetCtx.fillRect(p.x - 8*s, p.y - 9*s, 16*s, 3.5*s);
+    } else if (acc === 'DRAGON_HORNS') {
+      targetCtx.fillStyle = '#ffbe0b';
+      targetCtx.beginPath(); targetCtx.moveTo(p.x - 9*s, p.y - 11*s); targetCtx.lineTo(p.x - 16*s, p.y - 24*s); targetCtx.lineTo(p.x - 4*s, p.y - 14*s); targetCtx.fill();
+      targetCtx.beginPath(); targetCtx.moveTo(p.x + 9*s, p.y - 11*s); targetCtx.lineTo(p.x + 16*s, p.y - 24*s); targetCtx.lineTo(p.x + 4*s, p.y - 14*s); targetCtx.fill();
+      targetCtx.fillStyle = w.eyeColor || '#fde047';
+      targetCtx.fillRect(p.x - 6*s, p.y - 8*s, 5*s, 3.5*s);
+      targetCtx.fillRect(p.x + 1*s, p.y - 8*s, 5*s, 3.5*s);
     } else {
-      targetCtx.fillStyle = acc === 'SUKUNA_JJK' ? '#fde2e4' : (acc === 'GOJO_JJK' ? '#ffedd5' : (acc === 'IRON_MAN' ? '#b91c1c' : '#120f24'));
-      targetCtx.beginPath(); targetCtx.arc(headP.x, headP.y, 12*s, 0, Math.PI*2); targetCtx.fill();
-
-      // Ogen en accessoires netjes erbovenop
-      if (acc === 'IRON_MAN') {
-        targetCtx.fillStyle = '#ffbe0b';
-        targetCtx.fillRect(headP.x - 7*s, headP.y - 6*s, 14*s, 12*s);
-        targetCtx.fillStyle = '#00f2fe';
-        targetCtx.fillRect(headP.x - 5.5*s, headP.y - 2*s, 4*s, 2.5*s);
-        targetCtx.fillRect(headP.x + 1.5*s, headP.y - 2*s, 4*s, 2.5*s);
-      } else if (acc === 'KROON_BRIL') {
-        targetCtx.fillStyle = '#ffbe0b';
-        targetCtx.fillRect(headP.x - 7*s, headP.y - 2*s, 5.5*s, 3.5*s);
-        targetCtx.fillRect(headP.x + 1.5*s, headP.y - 2*s, 5.5*s, 3.5*s);
-        // Kroon netjes op het hoofd
-        targetCtx.beginPath(); targetCtx.moveTo(headP.x - 9*s, headP.y - 11*s); targetCtx.lineTo(headP.x - 4*s, headP.y - 19*s); targetCtx.lineTo(headP.x, headP.y - 13*s); targetCtx.lineTo(headP.x + 4*s, headP.y - 19*s); targetCtx.lineTo(headP.x + 9*s, headP.y - 11*s); targetCtx.fill();
-      } else if (acc === 'KERST') {
-        targetCtx.fillStyle = '#dc2626';
-        targetCtx.beginPath(); targetCtx.moveTo(headP.x - 10*s, headP.y - 6*s); targetCtx.lineTo(headP.x + 10*s, headP.y - 6*s); targetCtx.lineTo(headP.x + 4*s, headP.y - 22*s); targetCtx.closePath(); targetCtx.fill();
-        targetCtx.fillStyle = '#ffffff';
-        targetCtx.fillRect(headP.x - 10*s, headP.y - 8*s, 20*s, 3.5*s);
-        targetCtx.fillStyle = w.eyeColor || '#fef08a';
-        targetCtx.fillRect(headP.x - 6*s, headP.y - 2*s, 4.5*s, 3.5*s);
-        targetCtx.fillRect(headP.x + 1.5*s, headP.y - 2*s, 4.5*s, 3.5*s);
-      } else if (acc === 'SUKUNA_JJK') {
-        targetCtx.fillStyle = '#fb7185';
-        targetCtx.beginPath(); targetCtx.moveTo(headP.x - 11*s, headP.y - 6*s); targetCtx.lineTo(headP.x, headP.y - 21*s); targetCtx.lineTo(headP.x + 11*s, headP.y - 6*s); targetCtx.fill();
-        targetCtx.fillStyle = '#ef4444';
-        targetCtx.fillRect(headP.x - 6*s, headP.y - 2*s, 4*s, 2.5*s);
-        targetCtx.fillRect(headP.x + 2*s, headP.y - 2*s, 4*s, 2.5*s);
-      } else if (acc === 'GOJO_JJK') {
-        targetCtx.fillStyle = '#090d16';
-        targetCtx.fillRect(headP.x - 11*s, headP.y - 5*s, 22*s, 6*s);
-        targetCtx.fillStyle = '#ffffff';
-        targetCtx.beginPath(); targetCtx.moveTo(headP.x - 11*s, headP.y - 5*s); targetCtx.lineTo(headP.x, headP.y - 22*s); targetCtx.lineTo(headP.x + 11*s, headP.y - 5*s); targetCtx.fill();
-      } else if (acc === 'HELM_VIZIER') {
-        targetCtx.fillStyle = w.darkColor || '#065f46';
-        targetCtx.beginPath(); targetCtx.arc(headP.x, headP.y - 2*s, 12.5*s, Math.PI, 0); targetCtx.fill();
-        targetCtx.fillStyle = w.eyeColor || '#00f2fe';
-        targetCtx.fillRect(headP.x - 9*s, headP.y - 4*s, 18*s, 4*s);
-      } else if (acc === 'PUNTMUTS') {
-        targetCtx.fillStyle = w.darkColor || '#3c096c';
-        targetCtx.beginPath(); targetCtx.moveTo(headP.x - 11*s, headP.y - 5*s); targetCtx.lineTo(headP.x + 11*s, headP.y - 5*s); targetCtx.lineTo(headP.x, headP.y - 23*s); targetCtx.closePath(); targetCtx.fill();
-        targetCtx.fillStyle = w.eyeColor || '#ffbe0b';
-        targetCtx.fillRect(headP.x - 6*s, headP.y - 2*s, 5*s, 3.5*s);
-        targetCtx.fillRect(headP.x + 1*s, headP.y - 2*s, 5*s, 3.5*s);
-      } else if (acc === 'VLAM_BRIL') {
-        targetCtx.fillStyle = '#f97316';
-        targetCtx.beginPath();
-        targetCtx.moveTo(headP.x - 10*s, headP.y - 6*s);
-        targetCtx.lineTo(headP.x - 5*s, headP.y - 20*s);
-        targetCtx.lineTo(headP.x, headP.y - 12*s);
-        targetCtx.lineTo(headP.x + 5*s, headP.y - 20*s);
-        targetCtx.lineTo(headP.x + 10*s, headP.y - 6*s);
-        targetCtx.fill();
-        targetCtx.fillStyle = w.eyeColor || '#ff2a5f';
-        targetCtx.fillRect(headP.x - 7*s, headP.y - 2*s, 5.5*s, 3.5*s);
-        targetCtx.fillRect(headP.x + 1.5*s, headP.y - 2*s, 5.5*s, 3.5*s);
-      } else if (acc === 'SJAAL_VIZIER') {
-        targetCtx.fillStyle = w.darkColor || '#064e3b';
-        targetCtx.beginPath(); targetCtx.arc(headP.x, headP.y, 12*s, 0, Math.PI*2); targetCtx.fill();
-        targetCtx.fillStyle = w.eyeColor || '#34d399';
-        targetCtx.fillRect(headP.x - 8*s, headP.y - 3*s, 16*s, 3.5*s);
-      } else if (acc === 'VIPER_MASK') {
-        targetCtx.fillStyle = '#365314';
-        targetCtx.fillRect(headP.x - 9*s, headP.y, 18*s, 8*s);
-        targetCtx.fillStyle = '#fde047';
-        targetCtx.fillRect(headP.x - 6*s, headP.y - 3*s, 4*s, 3*s);
-        targetCtx.fillRect(headP.x + 2*s, headP.y - 3*s, 4*s, 3*s);
-      } else if (acc === 'CHRONO_HELM') {
-        targetCtx.fillStyle = '#0c4a6e';
-        targetCtx.beginPath(); targetCtx.arc(headP.x, headP.y - 2*s, 12.5*s, Math.PI, 0); targetCtx.fill();
-        targetCtx.fillStyle = '#ffbe0b';
-        targetCtx.fillRect(headP.x - 2*s, headP.y - 18*s, 4*s, 7*s);
-        targetCtx.fillRect(headP.x - 8*s, headP.y - 3*s, 16*s, 3.5*s);
-      } else if (acc === 'DRAGON_HORNS') {
-        targetCtx.fillStyle = '#ffbe0b';
-        targetCtx.beginPath(); targetCtx.moveTo(headP.x - 9*s, headP.y - 5*s); targetCtx.lineTo(headP.x - 15*s, headP.y - 19*s); targetCtx.lineTo(headP.x - 4*s, headP.y - 8*s); targetCtx.fill();
-        targetCtx.beginPath(); targetCtx.moveTo(headP.x + 9*s, headP.y - 5*s); targetCtx.lineTo(headP.x + 15*s, headP.y - 19*s); targetCtx.lineTo(headP.x + 4*s, headP.y - 8*s); targetCtx.fill();
-        targetCtx.fillStyle = w.eyeColor || '#fde047';
-        targetCtx.fillRect(headP.x - 6*s, headP.y - 2*s, 5*s, 3.5*s);
-        targetCtx.fillRect(headP.x + 1*s, headP.y - 2*s, 5*s, 3.5*s);
-      } else {
-        targetCtx.fillStyle = w.color || '#38bdf8';
-        targetCtx.beginPath();
-        targetCtx.moveTo(headP.x - 10*s, headP.y - 5*s);
-        targetCtx.lineTo(headP.x - 4*s, headP.y - 16*s);
-        targetCtx.lineTo(headP.x, headP.y - 10*s);
-        targetCtx.lineTo(headP.x + 4*s, headP.y - 16*s);
-        targetCtx.lineTo(headP.x + 10*s, headP.y - 5*s);
-        targetCtx.fill();
-        targetCtx.fillStyle = w.eyeColor || '#00f2fe';
-        targetCtx.fillRect(headP.x - 6*s, headP.y - 2*s, 5*s, 3.5*s);
-        targetCtx.fillRect(headP.x + 1*s, headP.y - 2*s, 5*s, 3.5*s);
-      }
+      targetCtx.fillStyle = w.color || '#38bdf8';
+      targetCtx.beginPath();
+      targetCtx.moveTo(p.x - 10*s, p.y - 11*s);
+      targetCtx.lineTo(p.x - 4*s, targetCtx.y - 22*s);
+      targetCtx.lineTo(p.x, targetCtx.y - 16*s);
+      targetCtx.lineTo(p.x + 4*s, targetCtx.y - 22*s);
+      targetCtx.lineTo(p.x + 10*s, p.y - 11*s);
+      targetCtx.fill();
+      targetCtx.fillStyle = w.eyeColor || '#00f2fe';
+      targetCtx.fillRect(p.x - 6*s, p.y - 8*s, 5*s, 3.5*s);
+      targetCtx.fillRect(p.x + 1*s, p.y - 8*s, 5*s, 3.5*s);
     }
 
     if (hasCrown) {
@@ -2770,11 +2747,11 @@
       targetCtx.strokeStyle = '#78350f';
       targetCtx.lineWidth = 1.5 * s;
       targetCtx.beginPath();
-      targetCtx.moveTo(headP.x - 10*s, headP.y - 16*s);
-      targetCtx.lineTo(headP.x - 6*s, headP.y - 26*s);
-      targetCtx.lineTo(headP.x, headP.y - 20*s);
-      targetCtx.lineTo(headP.x + 6*s, headP.y - 26*s);
-      targetCtx.lineTo(headP.x + 10*s, headP.y - 16*s);
+      targetCtx.moveTo(p.x - 10*s, p.y - 22*s);
+      targetCtx.lineTo(p.x - 6*s, p.y - 32*s);
+      targetCtx.lineTo(p.x, p.y - 26*s);
+      targetCtx.lineTo(p.x + 6*s, p.y - 32*s);
+      targetCtx.lineTo(p.x + 10*s, p.y - 22*s);
       targetCtx.closePath();
       targetCtx.fill();
       targetCtx.stroke();
