@@ -1075,7 +1075,7 @@
   }, 240);
 
   // =========================================================================
-  // ⭐ ALLE 21 KRIJGERS MET HUN EIGEN GEPERSONALISEERDE UITERLIJK & SJAALTJES ⭐
+  // ⭐ ALLE 21 KRIJGERS MET HUN OORSPRONKELIJKE PRIJZEN & UNIEKE KLEDINGSTUKKEN ⭐
   // =========================================================================
   const UPDATE_ZONE = {
     adminWachtwoord: "MAKER2026",
@@ -1104,6 +1104,8 @@
     }
   };
 
+  // Behoud dezelfde sessiesleutels zodat spelers hun eerder vrijgespeelde krijgers houden!
+  const SAVE_KEYS_TO_MIGRATE = ['SB3D_CLOUD_SESSION_V11', 'SB3D_CLOUD_SESSION_V10', 'SB3D_CLOUD_SESSION_V9', 'SB3D_CLOUD_SESSION_V8'];
   const SAVE_KEY = 'SB3D_CLOUD_SESSION_V11';
   const ACCOUNTS_VAULT_KEY = 'SB3D_LOCAL_ACCOUNTS_VAULT';
   const memFallback = {};
@@ -1164,7 +1166,8 @@
   }
 
   function createDefaultProfile(username = '', passHash = '') {
-    const freeIds = Object.entries(UPDATE_ZONE.krijgers).filter(([, w]) => !w.prijs || w.prijs <= 0).map(([k]) => k);
+    // Alleen krijgers met prijs 0 (NIGHTSTALKER) starten vrijgespeeld; de rest koop je met Bits
+    const freeIds = Object.entries(UPDATE_ZONE.krijgers).filter(([, w]) => w.prijs === 0).map(([k]) => k);
     return {
       name: username,
       passHash: passHash,
@@ -1185,17 +1188,27 @@
 
   function loadLocalSession() {
     let raw = null;
-    try { raw = localStorage.getItem(SAVE_KEY); } catch (e) { raw = memFallback[SAVE_KEY]; }
+    for (const k of SAVE_KEYS_TO_MIGRATE) {
+      try {
+        const val = localStorage.getItem(k);
+        if (val) { raw = val; break; }
+      } catch (e) {}
+    }
+    if (!raw) raw = memFallback[SAVE_KEY];
     if (!raw) return createDefaultProfile();
     try {
       const data = JSON.parse(raw);
       if (!data || !data.name || !data.passHash) return createDefaultProfile();
       const def = createDefaultProfile(data.name, data.passHash);
+      // Behoud alle krijgers die de speler al had gekocht of vrijgespeeld!
+      const mergedOwned = Array.isArray(data.ownedWarriors)
+        ? [...new Set([...def.ownedWarriors, ...data.ownedWarriors])]
+        : def.ownedWarriors;
       return {
         ...def,
         ...data,
         loggedIn: true,
-        ownedWarriors: Array.isArray(data.ownedWarriors) ? [...new Set([...def.ownedWarriors, ...data.ownedWarriors])] : def.ownedWarriors
+        ownedWarriors: mergedOwned
       };
     } catch (e) {
       return createDefaultProfile();
@@ -1256,7 +1269,7 @@
     document.body.classList.remove('in-battle');
     isReady = false;
     profile = createDefaultProfile();
-    try { localStorage.removeItem(SAVE_KEY); } catch (e) {}
+    SAVE_KEYS_TO_MIGRATE.forEach(k => { try { localStorage.removeItem(k); } catch (e) {} });
     document.getElementById('auth-username').value = '';
     document.getElementById('auth-password').value = '';
     openAuthScreen();
@@ -1371,7 +1384,7 @@
     syncLobbyPresence();
   }
 
-  // Geheime codes (PANNENKOEK & kerstcode - zonder de code zelf te verklappen)
+  // Geheime codes (PANNENKOEK & kerstcode - zonder de code zelf op het scherm te tonen)
   function checkPromoLive() {
     const rawCode = document.getElementById('promo-input').value.trim().toUpperCase();
     const h = hashPass(rawCode);
@@ -1743,12 +1756,11 @@
         try { msg = JSON.parse(payload.toString()); } catch(e){return;}
         if (!msg) return;
 
-        // Chat & Groepsberichten ontvangen
         if (topic.startsWith('shadowbrawl3d_v16/chat/') && profile.name) {
           if (msg.type === 'DIRECT_MSG') {
             const sender = msg.sender;
             const isFriend = profile.friends.some(f => f.toLowerCase() === sender.toLowerCase());
-            if (!isFriend) return; // Alleen berichten van vrienden accepteren
+            if (!isFriend) return;
             if (!profile.chats[sender]) profile.chats[sender] = [];
             profile.chats[sender].push(msg.msg);
             saveProfileToCloudAndLocal();
@@ -1789,7 +1801,13 @@
             pendingCloudCheck(msg);
           } else if (profile.loggedIn && msg.name && msg.name.toLowerCase() === profile.name.toLowerCase() && msg.passHash === profile.passHash) {
             if ((msg.updatedAt || 0) > (profile.updatedAt || 0)) {
-              profile = { ...profile, ...msg, loggedIn: true };
+              const def = createDefaultProfile(msg.name, msg.passHash);
+              profile = {
+                ...def,
+                ...msg,
+                loggedIn: true,
+                ownedWarriors: Array.isArray(msg.ownedWarriors) ? [...new Set([...def.ownedWarriors, ...msg.ownedWarriors])] : def.ownedWarriors
+              };
               previewWarrior = profile.equippedWarrior;
               checkAndApplyDailyStarReset();
               updateTopEconomyUI();
@@ -2207,7 +2225,9 @@
     members.forEach((m, idx) => {
       const cx = spacing * (idx + 1);
       const cy = squadCanvas.height * 0.72;
-      const w = UPDATE_ZONE.krijgers[m.warriorKey] || UPDATE_ZONE.krijgers[firstKey];
+      // Toon op het podium de krijger waarop je klikt (previewWarrior) als je alleen bent
+      const activeKey = (m.id === myId && members.length === 1) ? previewWarrior : m.warriorKey;
+      const w = UPDATE_ZONE.krijgers[activeKey] || UPDATE_ZONE.krijgers[firstKey];
 
       sCtx.fillStyle = m.ready ? 'rgba(6, 214, 160, 0.28)' : 'rgba(6, 214, 160, 0.12)';
       sCtx.beginPath(); sCtx.ellipse(cx, cy + 4, 34, 12, 0, 0, Math.PI * 2); sCtx.fill();
@@ -2510,15 +2530,6 @@
     });
   }
 
-  const floorProps = [];
-  for (let i = 0; i < 65; i++) {
-    floorProps.push({
-      x: (Math.random() * 2 - 1) * (ARENA_HALF - 2.5),
-      z: (Math.random() * 2 - 1) * (ARENA_HALF - 2.5),
-      seed: i
-    });
-  }
-
   let floatingTexts = [];
   let superShockwaves = [];
 
@@ -2685,8 +2696,16 @@
     } else if (acc === 'VIPER_MASK') {
       targetCtx.fillStyle = '#14532d';
       targetCtx.fillRect(bodyP.x - 14*s, bodyP.y - 11*s, 28*s, 5*s);
+    } else if (acc === 'KERST') {
+      // Dark Santa rode jas met witte bontkraag en gouden riem
+      targetCtx.fillStyle = '#ffffff';
+      targetCtx.fillRect(bodyP.x - 14*s, bodyP.y - 13*s, 28*s, 4.5*s);
+      targetCtx.fillStyle = '#18181b';
+      targetCtx.fillRect(bodyP.x - 15*s, bodyP.y + 2*s, 30*s, 4.5*s);
+      targetCtx.fillStyle = '#ffbe0b';
+      targetCtx.fillRect(bodyP.x - 4*s, bodyP.y + 1*s, 8*s, 6*s);
     } else {
-      // Wapperend dasje / sjaaltje voor de standaard krijgers!
+      // Wapperend dasje / sjaaltje voor alle standaard krijgers!
       targetCtx.fillStyle = '#ffbe0b';
       targetCtx.fillRect(bodyP.x - 14*s, bodyP.y - 12*s, 28*s, 5*s);
       targetCtx.fillRect(bodyP.x + 6*s, bodyP.y - 10*s, 6*s, 16*s);
@@ -2770,7 +2789,10 @@
         targetCtx.beginPath(); targetCtx.arc(headP.x - 4.5*s, headP.y - 2*s, 2*s, 0, Math.PI*2); targetCtx.fill();
         targetCtx.beginPath(); targetCtx.arc(headP.x + 4.5*s, headP.y - 2*s, 2*s, 0, Math.PI*2); targetCtx.fill();
       } else if (acc === 'KERST') {
-        // Dark Santa Kerstmuts met witte rand en pompon
+        // Dark Santa Kerstmuts met witte rand en pompon + lichtgevende ogen
+        targetCtx.fillStyle = '#fef08a';
+        targetCtx.fillRect(headP.x - 7*s, headP.y - 3*s, 5*s, 3*s);
+        targetCtx.fillRect(headP.x + 2*s, headP.y - 3*s, 5*s, 3*s);
         targetCtx.fillStyle = '#dc2626';
         targetCtx.beginPath();
         targetCtx.moveTo(headP.x - 10*s, headP.y - 7*s);
@@ -2809,6 +2831,9 @@
         targetCtx.fillRect(headP.x - 5*s, headP.y + 3*s, 2.2*s, 4*s);
         targetCtx.fillRect(headP.x + 3*s, headP.y + 3*s, 2.2*s, 4*s);
       } else if (acc === 'PUNTMUTS') {
+        targetCtx.fillStyle = '#ffbe0b';
+        targetCtx.fillRect(headP.x - 7*s, headP.y - 3*s, 5*s, 3*s);
+        targetCtx.fillRect(headP.x + 2*s, headP.y - 3*s, 5*s, 3*s);
         targetCtx.fillStyle = '#9d4edd';
         targetCtx.beginPath();
         targetCtx.moveTo(headP.x - 10*s, headP.y - 7*s);
@@ -2938,27 +2963,23 @@
         ctx.fillRect(base.x - 3*s, top.y, 6*s, base.y - top.y);
       }
     } else if (selectedMap === 'SNOEP') {
-      // Lolly's & Zuurtjes!
       ctx.fillStyle = '#ffffff';
       ctx.fillRect(base.x - 4*s, top.y + 8*s, 8*s, base.y - top.y - 8*s);
       ctx.fillStyle = obs.kind === 'crate' ? '#38bdf8' : '#ec4899';
       ctx.beginPath(); ctx.arc(base.x, top.y + 6*s, rad * 0.95, 0, Math.PI*2); ctx.fill();
       ctx.strokeStyle = '#fde047'; ctx.lineWidth = 3 * s; ctx.stroke();
     } else if (selectedMap === 'CYBER') {
-      // Neon-pilaren
       ctx.fillStyle = '#090d16';
       ctx.fillRect(base.x - rad*0.85, top.y, rad*1.7, base.y - top.y);
       ctx.strokeStyle = '#00f2fe';
       ctx.lineWidth = 2.5;
       ctx.strokeRect(base.x - rad*0.85, top.y, rad*1.7, base.y - top.y);
     } else if (selectedMap === 'TEMPEL') {
-      // Oude Gouden Zuilen
       ctx.fillStyle = '#ca8a04';
       ctx.fillRect(base.x - rad*0.85, top.y, rad*1.7, base.y - top.y);
       ctx.fillStyle = '#fef08a';
       ctx.fillRect(base.x - rad, top.y, rad*2, 6*s);
     } else if (selectedMap === 'BOS') {
-      // Reuzenpaddenstoelen!
       ctx.fillStyle = '#fef3c7';
       ctx.fillRect(base.x - rad*0.45, top.y + 10*s, rad*0.9, base.y - top.y - 10*s);
       ctx.fillStyle = '#ef4444';
@@ -3160,7 +3181,6 @@
   let matchTimer = 90;
   let matchElims = 0;
   let bullets = [];
-  let snowflakes = Array.from({length: 55}, () => ({ x: Math.random()*1060, y: Math.random()*540, r: 1.5+Math.random()*2.5, sp: 35+Math.random()*45 }));
 
   function getRemainingEnemiesCount() {
     const aliveBots = aiBots.filter(b => !isFriendly(myTeam, b.team)).length;
