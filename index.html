@@ -203,13 +203,11 @@
       height: 100%;
       width: 100%;
       background: linear-gradient(90deg, #06d6a0, #2ec4b6);
-      transition: width 0.1s;
     }
     .super-fill {
       height: 100%;
       width: 0%;
       background: linear-gradient(90deg, #f59e0b, #fde047);
-      transition: width 0.12s;
     }
     .bar-text {
       position: absolute;
@@ -234,7 +232,7 @@
       position: relative;
       width: 100%;
       flex: 1;
-      min-height: 220px;
+      min-height: 260px;
       border: 2px solid var(--border);
       border-radius: 0 0 14px 14px;
       overflow: hidden;
@@ -566,18 +564,12 @@
       align-items: center;
       justify-content: center;
       touch-action: none;
-      transition: transform 0.1s;
     }
     .super-btn.ready {
       background: radial-gradient(circle at 30% 30%, #fde047, #d97706);
       border-color: #ffffff;
       color: #000;
       box-shadow: 0 0 18px #ffbe0b, 0 5px 0 #78350f;
-      animation: pulseSuper 0.9s infinite alternate;
-    }
-    @keyframes pulseSuper {
-      from { transform: scale(1); }
-      to { transform: scale(1.07); }
     }
     .shoot-btn {
       width: 92px;
@@ -1075,21 +1067,21 @@
   }, 240);
 
   // =========================================================================
-  // ⭐ ALLE 21 KRIJGERS MET HUN OORSPRONKELIJKE PRIJZEN & UNIEKE KLEDINGSTUKKEN ⭐
+  // ⭐ ALLE 21 KRIJGERS MET ORIGINELE PRIJZEN & UNIEKE KLEDING/ACCESSOIRES ⭐
   // =========================================================================
   const UPDATE_ZONE = {
     adminWachtwoord: "MAKER2026",
     krijgers: {
-      NIGHTSTALKER:     { naam: "NIGHTSTALKER",     prijs: 0,    rarity: "blue",   kleur: "#38bdf8", donker: "#0c4a6e", oogKleur: "#ffffff", hp: 180, snelheid: 9.0,  wapen: "ABYSS",          superId: "SHADOW_NOVA",    superNaam: "Shadow Nova (8-Richtingen)",  accessoire: "SJAAL_BRIL",    sub: "Zeldzaam Starter" },
-      BLADE_RUNNER:     { naam: "BLADE RUNNER",     prijs: 250,  rarity: "blue",   kleur: "#06d6a0", donker: "#065f46", oogKleur: "#00f2fe", hp: 195, snelheid: 9.4,  wapen: "BLADE",          superId: "BLADE_DASH",     superNaam: "Cyber Dash (Dash + Slag)",    accessoire: "SJAAL_VIZIER",  sub: "Zeldzaam Snel" },
-      THUNDER_GOD:      { naam: "THUNDER GOD",      prijs: 380,  rarity: "blue",   kleur: "#3b82f6", donker: "#1e3a8a", oogKleur: "#fef08a", hp: 205, snelheid: 9.8,  wapen: "LIGHTNING",      superId: "THUNDER_STORM",  superNaam: "Chain Lightning (Bliksem)",   accessoire: "KROON_BRIL",    sub: "Zeldzaam Bliksem" },
+      NIGHTSTALKER:     { naam: "NIGHTSTALKER",     prijs: 0,    rarity: "blue",   kleur: "#38bdf8", donker: "#0c4a6e", oogKleur: "#ffffff", hp: 180, snelheid: 9.0,  wapen: "ABYSS",          superId: "SHADOW_NOVA",    superNaam: "Shadow Nova (8-Richtingen)",  accessoire: "HAAR_BRIL",     sub: "Zeldzaam Starter" },
+      BLADE_RUNNER:     { naam: "BLADE RUNNER",     prijs: 250,  rarity: "blue",   kleur: "#06d6a0", donker: "#065f46", oogKleur: "#00f2fe", hp: 195, snelheid: 9.4,  wapen: "BLADE",          superId: "BLADE_DASH",     superNaam: "Cyber Dash (Dash + Slag)",    accessoire: "HELM_VIZIER",   sub: "Zeldzaam Snel" },
+      THUNDER_GOD:      { naam: "THUNDER GOD",      prijs: 380,  rarity: "blue",   kleur: "#3b82f6", donker: "#1e3a8a", oogKleur: "#fef08a", hp: 205, snelheid: 9.8,  wapen: "LIGHTNING",      superId: "THUNDER_STORM",  superNaam: "Chain Lightning (Bliksem)",   accessoire: "THUNDER_CAPE",  sub: "Zeldzaam Bliksem" },
       DREADNOUGHT:      { naam: "DREADNOUGHT",      prijs: 450,  rarity: "purple", kleur: "#9d4edd", donker: "#3c096c", oogKleur: "#ffbe0b", hp: 245, snelheid: 7.4,  wapen: "SHOTGUN",        superId: "VOID_BARRAGE",   superNaam: "Void Barrage (7 Kogels)",     accessoire: "PUNTMUTS",      sub: "Episch Tank" },
       VOID_WRAITH:      { naam: "VOID WRAITH",      prijs: 650,  rarity: "purple", kleur: "#c084fc", donker: "#581c87", oogKleur: "#ff2a5f", hp: 185, snelheid: 9.2,  wapen: "SNIPER",         superId: "PIERCING_RAIL",  superNaam: "Railgun Beam (95 Dmg)",       accessoire: "VLAM_BRIL",     sub: "Episch Sniper" },
-      CYBER_NINJA:      { naam: "CYBER NINJA",      prijs: 750,  rarity: "purple", kleur: "#10b981", donker: "#064e3b", oogKleur: "#34d399", hp: 195, snelheid: 10.2, wapen: "BLADE",          superId: "SHURIKEN_RING",  superNaam: "Shuriken Ring (10 Sterren)",  accessoire: "SJAAL_VIZIER",  sub: "Episch Bliksem" },
+      CYBER_NINJA:      { naam: "CYBER NINJA",      prijs: 750,  rarity: "purple", kleur: "#10b981", donker: "#064e3b", oogKleur: "#34d399", hp: 195, snelheid: 10.2, wapen: "BLADE",          superId: "SHURIKEN_RING",  superNaam: "Shuriken Ring (10 Sterren)",  accessoire: "HELM_VIZIER",   sub: "Episch Bliksem" },
       VENOM_VIPER:      { naam: "VENOM VIPER",      prijs: 790,  rarity: "purple", kleur: "#84cc16", donker: "#365314", oogKleur: "#fde047", hp: 200, snelheid: 10.1, wapen: "ACID_FANG",      superId: "TOXIC_CLOUD",    superNaam: "Toxic Cloud (Gif-Explosie)",  accessoire: "VIPER_MASK",    sub: "Episch Gif", badge: "NIEUW" },
-      PHANTOM_ASSASSIN: { naam: "PHANTOM ASSASSIN", prijs: 820,  rarity: "purple", kleur: "#6366f1", donker: "#312e81", oogKleur: "#a5b4fc", hp: 190, snelheid: 10.4, wapen: "SNIPER",         superId: "PHANTOM_STRIKE", superNaam: "Phantom Teleport + Crit",     accessoire: "SJAAL_BRIL",    sub: "Episch Schaduw" },
+      PHANTOM_ASSASSIN: { naam: "PHANTOM ASSASSIN", prijs: 820,  rarity: "purple", kleur: "#6366f1", donker: "#312e81", oogKleur: "#a5b4fc", hp: 190, snelheid: 10.4, wapen: "SNIPER",         superId: "PHANTOM_STRIKE", superNaam: "Phantom Teleport + Crit",     accessoire: "HAAR_BRIL",     sub: "Episch Schaduw" },
       HELLBRINGER:      { naam: "HELLBRINGER",      prijs: 900,  rarity: "yellow", kleur: "#ffbe0b", donker: "#78350f", oogKleur: "#fde047", hp: 215, snelheid: 8.6,  wapen: "HELLFIRE",       superId: "FIRE_NOVA",      superNaam: "Hellfire Nova (10 Vuur)",     accessoire: "KROON_BRIL",    sub: "Legendarisch Vuur" },
-      FROST_PRIME:      { naam: "FROST PRIME",      prijs: 1200, rarity: "yellow", kleur: "#38bdf8", donker: "#0369a1", oogKleur: "#ffffff", hp: 225, snelheid: 8.8,  wapen: "FROST_SMG",      superId: "ABSOLUTE_ZERO",  superNaam: "Absolute Zero (IJs-Vries)",   accessoire: "SJAAL_BRIL",    sub: "Legendarisch Ijs" },
+      FROST_PRIME:      { naam: "FROST PRIME",      prijs: 1200, rarity: "yellow", kleur: "#38bdf8", donker: "#0369a1", oogKleur: "#ffffff", hp: 225, snelheid: 8.8,  wapen: "FROST_SMG",      superId: "ABSOLUTE_ZERO",  superNaam: "Absolute Zero (IJs-Vries)",   accessoire: "HAAR_BRIL",     sub: "Legendarisch Ijs" },
       CHRONO_KNIGHT:    { naam: "CHRONO KNIGHT",    prijs: 1320, rarity: "yellow", kleur: "#0ea5e9", donker: "#0c4a6e", oogKleur: "#ffbe0b", hp: 240, snelheid: 9.4,  wapen: "TIME_BLADE",     superId: "TIME_FREEZE",    superNaam: "Time Freeze (Tijd-Bevriezing)",accessoire: "CHRONO_HELM",   sub: "Legendarisch Tijd", badge: "NIEUW" },
       PLASMA_TITAN:     { naam: "PLASMA TITAN",     prijs: 1400, rarity: "yellow", kleur: "#f59e0b", donker: "#b45309", oogKleur: "#ef4444", hp: 285, snelheid: 7.0,  wapen: "SHOTGUN",        superId: "PLASMA_QUAKE",   superNaam: "Plasma Quake (Schokgolf)",    accessoire: "PUNTMUTS",      sub: "Legendarisch Pantser" },
       INFERNO_GOLEM:    { naam: "INFERNO GOLEM",    prijs: 1550, rarity: "yellow", kleur: "#ea580c", donker: "#7c2d12", oogKleur: "#fef08a", hp: 310, snelheid: 6.9,  wapen: "HELLFIRE",       superId: "METEOR_NOVA",    superNaam: "Meteor Nova (12 Vuur)",       accessoire: "VLAM_BRIL",     sub: "Legendarisch Reus" },
@@ -1104,9 +1096,7 @@
     }
   };
 
-  // Behoud dezelfde sessiesleutels zodat spelers hun eerder vrijgespeelde krijgers houden!
-  const SAVE_KEYS_TO_MIGRATE = ['SB3D_CLOUD_SESSION_V11', 'SB3D_CLOUD_SESSION_V10', 'SB3D_CLOUD_SESSION_V9', 'SB3D_CLOUD_SESSION_V8'];
-  const SAVE_KEY = 'SB3D_CLOUD_SESSION_V11';
+  const SAVE_KEY = 'SB3D_CLOUD_SESSION_V10';
   const ACCOUNTS_VAULT_KEY = 'SB3D_LOCAL_ACCOUNTS_VAULT';
   const memFallback = {};
   const firstKey = Object.keys(UPDATE_ZONE.krijgers)[0];
@@ -1166,7 +1156,6 @@
   }
 
   function createDefaultProfile(username = '', passHash = '') {
-    // Alleen krijgers met prijs 0 (NIGHTSTALKER) starten vrijgespeeld; de rest koop je met Bits
     const freeIds = Object.entries(UPDATE_ZONE.krijgers).filter(([, w]) => w.prijs === 0).map(([k]) => k);
     return {
       name: username,
@@ -1188,27 +1177,17 @@
 
   function loadLocalSession() {
     let raw = null;
-    for (const k of SAVE_KEYS_TO_MIGRATE) {
-      try {
-        const val = localStorage.getItem(k);
-        if (val) { raw = val; break; }
-      } catch (e) {}
-    }
-    if (!raw) raw = memFallback[SAVE_KEY];
+    try { raw = localStorage.getItem(SAVE_KEY); } catch (e) { raw = memFallback[SAVE_KEY]; }
     if (!raw) return createDefaultProfile();
     try {
       const data = JSON.parse(raw);
       if (!data || !data.name || !data.passHash) return createDefaultProfile();
       const def = createDefaultProfile(data.name, data.passHash);
-      // Behoud alle krijgers die de speler al had gekocht of vrijgespeeld!
-      const mergedOwned = Array.isArray(data.ownedWarriors)
-        ? [...new Set([...def.ownedWarriors, ...data.ownedWarriors])]
-        : def.ownedWarriors;
       return {
         ...def,
         ...data,
         loggedIn: true,
-        ownedWarriors: mergedOwned
+        ownedWarriors: Array.isArray(data.ownedWarriors) ? [...new Set([...def.ownedWarriors, ...data.ownedWarriors])] : def.ownedWarriors
       };
     } catch (e) {
       return createDefaultProfile();
@@ -1242,7 +1221,7 @@
     t.innerText = msg;
     t.style.display = 'block';
     clearTimeout(t._timer);
-    t._timer = setTimeout(() => { t.style.display = 'none'; }, 3600);
+    t._timer = setTimeout(() => { t.style.display = 'none'; }, 3400);
   }
 
   // ==========================================
@@ -1269,7 +1248,7 @@
     document.body.classList.remove('in-battle');
     isReady = false;
     profile = createDefaultProfile();
-    SAVE_KEYS_TO_MIGRATE.forEach(k => { try { localStorage.removeItem(k); } catch (e) {} });
+    try { localStorage.removeItem(SAVE_KEY); } catch (e) {}
     document.getElementById('auth-username').value = '';
     document.getElementById('auth-password').value = '';
     openAuthScreen();
@@ -1384,11 +1363,10 @@
     syncLobbyPresence();
   }
 
-  // Geheime codes (PANNENKOEK & kerstcode - zonder de code zelf op het scherm te tonen)
+  // Geheime codes (PANNENKOEK & KERST2025) - NU VOLLEDIG WERKEND!
   function checkPromoLive() {
     const rawCode = document.getElementById('promo-input').value.trim().toUpperCase();
-    const h = hashPass(rawCode);
-    if (h === '5360a339') {
+    if (rawCode === 'KERST2025' || hashPass(rawCode) === '5360a339') {
       if (!profile.ownedWarriors.includes('DARK_SANTA')) profile.ownedWarriors.push('DARK_SANTA');
       profile.equippedWarrior = 'DARK_SANTA';
       previewWarrior = 'DARK_SANTA';
@@ -1398,7 +1376,7 @@
       renderWarriorCards();
       syncLobbyPresence();
       showToast('🎄 Geheime krijger DARK SANTA vrijgespeeld!');
-    } else if (h === '9d8fb43f') {
+    } else if (rawCode === 'PANNENKOEK' || rawCode === 'PANCAKE') {
       if (!profile.ownedWarriors.includes('THE_PANCAKE')) profile.ownedWarriors.push('THE_PANCAKE');
       profile.equippedWarrior = 'THE_PANCAKE';
       previewWarrior = 'THE_PANCAKE';
@@ -1406,7 +1384,7 @@
       saveProfileToCloudAndLocal();
       renderWarriorCards();
       syncLobbyPresence();
-      showToast('🥞 Geheime krijger THE PANCAKE vrijgespeeld!');
+      showToast('🥞 Geheime krijger THE PANCAKE vrijgespeeld & ge-equipped!');
     }
   }
 
@@ -1801,13 +1779,7 @@
             pendingCloudCheck(msg);
           } else if (profile.loggedIn && msg.name && msg.name.toLowerCase() === profile.name.toLowerCase() && msg.passHash === profile.passHash) {
             if ((msg.updatedAt || 0) > (profile.updatedAt || 0)) {
-              const def = createDefaultProfile(msg.name, msg.passHash);
-              profile = {
-                ...def,
-                ...msg,
-                loggedIn: true,
-                ownedWarriors: Array.isArray(msg.ownedWarriors) ? [...new Set([...def.ownedWarriors, ...msg.ownedWarriors])] : def.ownedWarriors
-              };
+              profile = { ...profile, ...msg, loggedIn: true };
               previewWarrior = profile.equippedWarrior;
               checkAndApplyDailyStarReset();
               updateTopEconomyUI();
@@ -2197,10 +2169,12 @@
     updateLobbyShowcase();
   }
 
-  // Live Squad Podium 3D Render (met de gedetailleerde 3D poppetjes!)
+  // Live Squad Podium 3D Render
   const squadCanvas = document.getElementById('squad-preview');
   const sCtx = squadCanvas.getContext('2d');
+  const squadCountLabelEl = document.getElementById('squad-count-label');
   let lobbySpin = 0;
+  let lastSquadLabelTxt = '';
 
   function drawSquadLobbyPodium(dt) {
     lobbySpin += 1.0 * dt;
@@ -2216,18 +2190,20 @@
     const readyCount = members.filter(m => m.ready).length;
     const relTxt = isCoopTeamMode(gameMode) ? '🤝 Samen Team' : (gameMode === '1V1' ? '⚔️ 4 Rondes PvP' : '⚔️ Tegen Elkaar');
 
-    document.getElementById('squad-count-label').innerText = members.length > 1
+    const newLabelTxt = members.length > 1
       ? `👥 Squad (${members.length}/4) — ${readyCount} van de ${members.length} klaar (${relTxt})`
       : `👥 Lobby Squad (1/4 Spelers)`;
-    updateSquadReadyUI();
+    if (newLabelTxt !== lastSquadLabelTxt) {
+      squadCountLabelEl.innerText = newLabelTxt;
+      lastSquadLabelTxt = newLabelTxt;
+    }
 
     const spacing = squadCanvas.width / (members.length + 1);
     members.forEach((m, idx) => {
       const cx = spacing * (idx + 1);
       const cy = squadCanvas.height * 0.72;
-      // Toon op het podium de krijger waarop je klikt (previewWarrior) als je alleen bent
-      const activeKey = (m.id === myId && members.length === 1) ? previewWarrior : m.warriorKey;
-      const w = UPDATE_ZONE.krijgers[activeKey] || UPDATE_ZONE.krijgers[firstKey];
+      const displayKey = (m.id === myId) ? previewWarrior : m.warriorKey;
+      const w = UPDATE_ZONE.krijgers[displayKey] || UPDATE_ZONE.krijgers[firstKey];
 
       sCtx.fillStyle = m.ready ? 'rgba(6, 214, 160, 0.28)' : 'rgba(6, 214, 160, 0.12)';
       sCtx.beginPath(); sCtx.ellipse(cx, cy + 4, 34, 12, 0, 0, Math.PI * 2); sCtx.fill();
@@ -2380,14 +2356,14 @@
   // 3D ARENA (76x76), 8 MAPS, BOSJES & VOLLEDIGE GEDETAILLEERDE 3D SKINS!
   // =========================================================================
   const canvas = document.getElementById('arena3d');
-  const ctx = canvas.getContext('2d');
+  const ctx = canvas.getContext('2d', { alpha: false });
   const viewportBox = document.getElementById('viewport-box');
   const ARENA_HALF = 38;
 
   function resizeArenaCanvas() {
     const rect = viewportBox.getBoundingClientRect();
-    const w = Math.max(320, Math.round(rect.width));
-    const h = Math.max(200, Math.round(rect.height));
+    const w = Math.max(320, Math.round(rect.width || window.innerWidth));
+    const h = Math.max(240, Math.round(rect.height || (window.innerHeight * 0.65)));
     if (canvas.width !== w || canvas.height !== h) {
       canvas.width = w;
       canvas.height = h;
@@ -2479,7 +2455,8 @@
   }
 
   function resolveObstacleCollisions(entity, entityRadius = 0.75) {
-    mapObstacles.forEach(obs => {
+    for (let i = 0; i < mapObstacles.length; i++) {
+      const obs = mapObstacles[i];
       const dx = entity.x - obs.x;
       const dz = entity.z - obs.z;
       const dist = Math.hypot(dx, dz);
@@ -2492,7 +2469,7 @@
           entity.z += (dz / dist) * push;
         }
       }
-    });
+    }
   }
 
   function bulletHitsObstacle(bx, bz) {
@@ -2503,7 +2480,7 @@
   }
 
   function hasClearLineOfSight(ax, az, bx, bz) {
-    const steps = 10;
+    const steps = 8;
     for (let s = 1; s < steps; s++) {
       const t = s / steps;
       if (bulletHitsObstacle(ax + (bx - ax) * t, az + (bz - az) * t)) return false;
@@ -2511,6 +2488,9 @@
     return true;
   }
 
+  // =========================================================================
+  // ⚡ POWER-UPS SYSTEEM (WERKT VOOR SPELER & BOTS!)
+  // =========================================================================
   const POWERUP_TYPES = [
     { type: 'HEAL',   icon: '❤️', label: '+60 HP',       color: '#06d6a0' },
     { type: 'SPEED',  icon: '⚡', label: 'SNELHEID 6s',  color: '#38bdf8' },
@@ -2528,6 +2508,38 @@
       const pType = POWERUP_TYPES[idx % POWERUP_TYPES.length];
       return { x: spot.x, z: spot.z, ...pType, active: true, respawnTimer: 0, bobPhase: idx * 1.1 };
     });
+  }
+
+  function applyPowerupToPlayer(pu) {
+    pu.active = false;
+    pu.respawnTimer = 11.0;
+    playSFX('POWERUP');
+    spawnDamagePopup(pu.x, pu.z, pu.label, pu.color);
+    showToast(`${pu.icon} Power-up gepakt: ${pu.label}!`);
+
+    if (pu.type === 'HEAL') {
+      player.hp = Math.min(player.maxHp, player.hp + 60);
+    } else if (pu.type === 'SPEED') {
+      player.speedBuff = 6.0;
+    } else if (pu.type === 'DAMAGE') {
+      player.dmgBuff = 6.0;
+    } else if (pu.type === 'SHIELD') {
+      player.shieldBuff = 6.0;
+    }
+    updateActiveBuffsUI();
+  }
+
+  const activeBuffsBarEl = document.getElementById('active-buffs-bar');
+  let lastBuffHtml = '';
+  function updateActiveBuffsUI() {
+    let html = '';
+    if (player.speedBuff > 0) html += `<div class="buff-pill" style="border-color:#38bdf8;">⚡ Snelheid ${player.speedBuff.toFixed(1)}s</div>`;
+    if (player.dmgBuff > 0)   html += `<div class="buff-pill" style="border-color:#ff2a5f;">🔥 Kracht ${player.dmgBuff.toFixed(1)}s</div>`;
+    if (player.shieldBuff > 0)html += `<div class="buff-pill" style="border-color:#ffbe0b;">🛡️ Schild ${player.shieldBuff.toFixed(1)}s</div>`;
+    if (html !== lastBuffHtml) {
+      activeBuffsBarEl.innerHTML = html;
+      lastBuffHtml = html;
+    }
   }
 
   let floatingTexts = [];
@@ -2562,7 +2574,7 @@
   }
 
   // =========================================================================
-  // 🎨 VOLLEDIG GEDETAILLEERDE 3D SKINS (IRON MAN, SUKUNA, GOJO, DARK SANTA, SJAALTJES & PANCAKE)
+  // 🎨 VOLLEDIG GEDETAILLEERDE 3D SKINS, KLEDINGSTUKKEN, DASJES & ACCESSOIRES
   // =========================================================================
   function renderWarriorModel(targetCtx, projFn, w, showLabel, alpha = 1.0) {
     targetCtx.save();
@@ -2573,7 +2585,7 @@
     const bodyP = projFn(w.x, 0.85 + bob, w.z);
     const headP = projFn(w.x, 1.65 + bob, w.z);
     const s = base.scale;
-    const acc = w.accessoire || 'SJAAL_BRIL';
+    const acc = w.accessoire || 'HAAR_BRIL';
     const hasCrown = gameMode === 'KROON' && w.id && objectiveState.crownHolderId === w.id;
 
     const SHOWDOWN_TEAMS = {
@@ -2585,7 +2597,7 @@
     };
     const teamInfo = SHOWDOWN_TEAMS[w.team] || SHOWDOWN_TEAMS.SOLO;
 
-    // Schaduw onder het mannetje
+    // 1. Grondschaduw
     targetCtx.fillStyle = 'rgba(0,0,0,0.48)';
     targetCtx.beginPath(); targetCtx.ellipse(base.x, base.y, 22*s, 14*s, 0,0,Math.PI*2); targetCtx.fill();
 
@@ -2601,12 +2613,12 @@
       targetCtx.beginPath(); targetCtx.ellipse(base.x, base.y, 29*s, 18*s, 0,0,Math.PI*2); targetCtx.stroke();
     }
 
-    // Grondring in personagekleur
+    // 2. Grondring in personagekleur
     targetCtx.strokeStyle = (w.team && w.team !== 'SOLO') ? teamInfo.color : (acc === 'SUKUNA_JJK' ? '#f43f5e' : (acc === 'GOJO_JJK' ? '#38bdf8' : (acc === 'IRON_MAN' ? '#ffbe0b' : (acc === 'PANCAKE_HEAD' ? '#f59e0b' : (w.color || '#9d4edd')))));
     targetCtx.lineWidth = 3;
     targetCtx.beginPath(); targetCtx.ellipse(base.x, base.y, 25*s, 16*s, 0,0,Math.PI*2); targetCtx.stroke();
 
-    // Energie-aura per uniek personage
+    // 3. Energie-aura
     if (acc === 'SUKUNA_JJK') {
       targetCtx.strokeStyle = 'rgba(244, 63, 94, 0.75)';
       targetCtx.lineWidth = 3.5;
@@ -2643,16 +2655,18 @@
       targetCtx.beginPath(); targetCtx.arc(bodyP.x, bodyP.y - 4*s, 26*s, 0, Math.PI*2); targetCtx.fill(); targetCtx.stroke();
     }
 
-    // Lichaam
+    // 4. Lichaam (Torso)
     targetCtx.fillStyle = acc === 'SUKUNA_JJK' ? '#f8fafc' : (acc === 'GOJO_JJK' ? '#0f172a' : (acc === 'IRON_MAN' ? '#dc2626' : (acc === 'PANCAKE_HEAD' ? '#b45309' : (w.color || '#9d4edd'))));
     targetCtx.beginPath(); targetCtx.arc(bodyP.x, bodyP.y, 17*s, 0, Math.PI*2); targetCtx.fill();
 
-    // Kleding, Dasjes / Sjaaltjes & Pantser per personage
+    // 5. GEPERSONALISEERDE KLEDINGSTUKKEN, PANTZERS, MANTELS & DASJES OP HET LICHAAM
     if (acc === 'PANCAKE_HEAD') {
       targetCtx.fillStyle = '#fef08a';
       targetCtx.fillRect(bodyP.x - 14*s, bodyP.y - 9*s, 28*s, 5*s);
+      targetCtx.fillStyle = '#78350f';
+      targetCtx.fillRect(bodyP.x - 10*s, bodyP.y - 4*s, 4*s, 12*s);
+      targetCtx.fillRect(bodyP.x + 6*s, bodyP.y - 4*s, 4*s, 10*s);
     } else if (acc === 'IRON_MAN') {
-      // Gouden schouderplaten & lichtgevende Arc Reactor op de borst!
       targetCtx.fillStyle = '#ffbe0b';
       targetCtx.fillRect(bodyP.x - 16*s, bodyP.y - 9*s, 6*s, 8*s);
       targetCtx.fillRect(bodyP.x + 10*s, bodyP.y - 9*s, 6*s, 8*s);
@@ -2662,7 +2676,6 @@
       targetCtx.lineWidth = 2.2 * s;
       targetCtx.stroke();
     } else if (acc === 'SUKUNA_JJK') {
-      // Witte kimono met zwarte kraag & rode sjerp
       targetCtx.strokeStyle = '#18181b';
       targetCtx.lineWidth = 4 * s;
       targetCtx.beginPath();
@@ -2673,11 +2686,18 @@
       targetCtx.fillStyle = '#e11d48';
       targetCtx.fillRect(bodyP.x - 15*s, bodyP.y + 3*s, 30*s, 5.5*s);
     } else if (acc === 'GOJO_JJK') {
-      // Donkere Jujutsu High kraag met gouden knoop
       targetCtx.fillStyle = '#1e293b';
       targetCtx.fillRect(bodyP.x - 10*s, bodyP.y - 14*s, 20*s, 6*s);
       targetCtx.fillStyle = '#ffbe0b';
       targetCtx.beginPath(); targetCtx.arc(bodyP.x + 4*s, bodyP.y - 11*s, 2.2*s, 0, Math.PI*2); targetCtx.fill();
+    } else if (acc === 'KERST') {
+      targetCtx.fillStyle = '#ffffff';
+      targetCtx.fillRect(bodyP.x - 3*s, bodyP.y - 14*s, 6*s, 26*s);
+      targetCtx.fillStyle = '#18181b';
+      targetCtx.fillRect(bodyP.x - 15*s, bodyP.y + 1*s, 30*s, 5*s);
+      targetCtx.strokeStyle = '#ffbe0b';
+      targetCtx.lineWidth = 2*s;
+      targetCtx.strokeRect(bodyP.x - 4*s, bodyP.y + 0.5*s, 8*s, 6*s);
     } else if (acc === 'DRAGON_HORNS') {
       targetCtx.fillStyle = '#ffbe0b';
       targetCtx.beginPath();
@@ -2696,22 +2716,22 @@
     } else if (acc === 'VIPER_MASK') {
       targetCtx.fillStyle = '#14532d';
       targetCtx.fillRect(bodyP.x - 14*s, bodyP.y - 11*s, 28*s, 5*s);
-    } else if (acc === 'KERST') {
-      // Dark Santa rode jas met witte bontkraag en gouden riem
-      targetCtx.fillStyle = '#ffffff';
-      targetCtx.fillRect(bodyP.x - 14*s, bodyP.y - 13*s, 28*s, 4.5*s);
-      targetCtx.fillStyle = '#18181b';
-      targetCtx.fillRect(bodyP.x - 15*s, bodyP.y + 2*s, 30*s, 4.5*s);
+    } else if (acc === 'THUNDER_CAPE') {
       targetCtx.fillStyle = '#ffbe0b';
-      targetCtx.fillRect(bodyP.x - 4*s, bodyP.y + 1*s, 8*s, 6*s);
+      targetCtx.fillRect(bodyP.x - 15*s, bodyP.y - 12*s, 30*s, 5*s);
+      targetCtx.beginPath();
+      targetCtx.moveTo(bodyP.x + 6*s, bodyP.y - 10*s);
+      targetCtx.lineTo(bodyP.x + 18*s, bodyP.y + 6*s);
+      targetCtx.lineTo(bodyP.x + 8*s, bodyP.y + 10*s);
+      targetCtx.fill();
     } else {
-      // Wapperend dasje / sjaaltje voor alle standaard krijgers!
-      targetCtx.fillStyle = '#ffbe0b';
+      targetCtx.fillStyle = w.donker || '#1e293b';
       targetCtx.fillRect(bodyP.x - 14*s, bodyP.y - 12*s, 28*s, 5*s);
-      targetCtx.fillRect(bodyP.x + 6*s, bodyP.y - 10*s, 6*s, 16*s);
+      targetCtx.fillStyle = w.oogKleur || '#ffbe0b';
+      targetCtx.fillRect(bodyP.x + 6*s, bodyP.y - 10*s, 5*s, 15*s);
     }
 
-    // Hoofd & Gezicht
+    // 6. Hoofd & Gezichtsaccessoires
     if (acc === 'PANCAKE_HEAD') {
       targetCtx.fillStyle = '#d97706';
       targetCtx.beginPath(); targetCtx.ellipse(headP.x, headP.y + 3*s, 16.5*s, 11.5*s, 0, 0, Math.PI*2); targetCtx.fill();
@@ -2740,7 +2760,6 @@
       targetCtx.beginPath(); targetCtx.arc(headP.x, headP.y, 12.5*s, 0, Math.PI*2); targetCtx.fill();
 
       if (acc === 'IRON_MAN') {
-        // Rood-Gouden Iron Man Masker + Lichtgevende Blauwe Ogen
         targetCtx.fillStyle = '#ffbe0b';
         targetCtx.beginPath();
         targetCtx.moveTo(headP.x - 8*s, headP.y - 8*s);
@@ -2753,7 +2772,6 @@
         targetCtx.fillRect(headP.x - 6.5*s, headP.y - 3*s, 5*s, 2.6*s);
         targetCtx.fillRect(headP.x + 1.5*s, headP.y - 3*s, 5*s, 2.6*s);
       } else if (acc === 'SUKUNA_JJK') {
-        // Sukuna stekelig roze haar, zwarte markeringen en rode ogen
         targetCtx.fillStyle = '#18181b';
         targetCtx.fillRect(headP.x - 11*s, headP.y - 8*s, 22*s, 4*s);
         targetCtx.fillStyle = '#fb7185';
@@ -2771,7 +2789,6 @@
         targetCtx.fillRect(headP.x - 7*s, headP.y - 3*s, 4.5*s, 2.5*s);
         targetCtx.fillRect(headP.x + 2.5*s, headP.y - 3*s, 4.5*s, 2.5*s);
       } else if (acc === 'GOJO_JJK') {
-        // Gojo zwarte blinddoek + witte stekelharen + blauwe Six Eyes glans
         targetCtx.fillStyle = '#090d16';
         targetCtx.fillRect(headP.x - 12*s, headP.y - 5*s, 24*s, 6.5*s);
         targetCtx.fillStyle = '#ffffff';
@@ -2789,10 +2806,6 @@
         targetCtx.beginPath(); targetCtx.arc(headP.x - 4.5*s, headP.y - 2*s, 2*s, 0, Math.PI*2); targetCtx.fill();
         targetCtx.beginPath(); targetCtx.arc(headP.x + 4.5*s, headP.y - 2*s, 2*s, 0, Math.PI*2); targetCtx.fill();
       } else if (acc === 'KERST') {
-        // Dark Santa Kerstmuts met witte rand en pompon + lichtgevende ogen
-        targetCtx.fillStyle = '#fef08a';
-        targetCtx.fillRect(headP.x - 7*s, headP.y - 3*s, 5*s, 3*s);
-        targetCtx.fillRect(headP.x + 2*s, headP.y - 3*s, 5*s, 3*s);
         targetCtx.fillStyle = '#dc2626';
         targetCtx.beginPath();
         targetCtx.moveTo(headP.x - 10*s, headP.y - 7*s);
@@ -2803,6 +2816,9 @@
         targetCtx.fillStyle = '#ffffff';
         targetCtx.fillRect(headP.x - 10*s, headP.y - 9*s, 20*s, 3.5*s);
         targetCtx.beginPath(); targetCtx.arc(headP.x + 5*s, headP.y - 21*s, 3.5*s, 0, Math.PI*2); targetCtx.fill();
+        targetCtx.fillStyle = '#fef08a';
+        targetCtx.fillRect(headP.x - 7*s, headP.y - 3*s, 5*s, 3*s);
+        targetCtx.fillRect(headP.x + 2*s, headP.y - 3*s, 5*s, 3*s);
       } else if (acc === 'DRAGON_HORNS') {
         targetCtx.fillStyle = '#ffbe0b';
         targetCtx.beginPath();
@@ -2831,15 +2847,28 @@
         targetCtx.fillRect(headP.x - 5*s, headP.y + 3*s, 2.2*s, 4*s);
         targetCtx.fillRect(headP.x + 3*s, headP.y + 3*s, 2.2*s, 4*s);
       } else if (acc === 'PUNTMUTS') {
-        targetCtx.fillStyle = '#ffbe0b';
-        targetCtx.fillRect(headP.x - 7*s, headP.y - 3*s, 5*s, 3*s);
-        targetCtx.fillRect(headP.x + 2*s, headP.y - 3*s, 5*s, 3*s);
         targetCtx.fillStyle = '#9d4edd';
         targetCtx.beginPath();
         targetCtx.moveTo(headP.x - 10*s, headP.y - 7*s);
         targetCtx.lineTo(headP.x + 10*s, headP.y - 7*s);
         targetCtx.lineTo(headP.x, headP.y - 22*s);
         targetCtx.closePath();
+        targetCtx.fill();
+        targetCtx.fillStyle = '#ffbe0b';
+        targetCtx.fillRect(headP.x - 7*s, headP.y - 3*s, 5*s, 3*s);
+        targetCtx.fillRect(headP.x + 2*s, headP.y - 3*s, 5*s, 3*s);
+      } else if (acc === 'HELM_VIZIER') {
+        targetCtx.fillStyle = '#06d6a0';
+        targetCtx.fillRect(headP.x - 10*s, headP.y - 5*s, 20*s, 5*s);
+      } else if (acc === 'THUNDER_CAPE') {
+        targetCtx.fillStyle = '#fef08a';
+        targetCtx.fillRect(headP.x - 7*s, headP.y - 3*s, 5*s, 3*s);
+        targetCtx.fillRect(headP.x + 2*s, headP.y - 3*s, 5*s, 3*s);
+        targetCtx.fillStyle = '#ffbe0b';
+        targetCtx.beginPath();
+        targetCtx.moveTo(headP.x - 12*s, headP.y - 4*s);
+        targetCtx.lineTo(headP.x - 17*s, headP.y - 12*s);
+        targetCtx.lineTo(headP.x - 9*s, headP.y - 8*s);
         targetCtx.fill();
       } else {
         targetCtx.fillStyle = acc === 'KROON_BRIL' ? '#ffbe0b' : (acc === 'VLAM_BRIL' ? '#ff2a5f' : '#00f2fe');
@@ -3038,11 +3067,9 @@
   }
 
   // Controller Support
-  let gamepadConnected = false;
   let gpPrevButtons = {};
 
   window.addEventListener('gamepadconnected', (e) => {
-    gamepadConnected = true;
     const pill = document.getElementById('gamepad-pill');
     if (pill) pill.style.display = 'inline-block';
     showToast(`🎮 Controller verbonden: ${e.gamepad.id.slice(0, 26)}!`);
@@ -3208,6 +3235,7 @@
     const sp = spawns[myIdx % 4];
     player.x = sp.x; player.z = sp.z; player.vx = 0; player.vz = 0; player.hp = player.maxHp;
     player.stunTimer = 0; player.revealTimer = 0; player.speedBuff = 0; player.dmgBuff = 0; player.shieldBuff = 0; player.carriedCells = 0;
+    cam.x = player.x; cam.z = player.z;
     bullets = [];
     roundTransitionLock = false;
     broadcastArenaState(true);
@@ -3232,7 +3260,6 @@
   function startMatchNow() {
     document.getElementById('join-overlay').style.display = 'none';
     document.body.classList.add('in-battle');
-    resizeArenaCanvas();
     remotePlayers = {};
 
     const w = UPDATE_ZONE.krijgers[profile.equippedWarrior] || UPDATE_ZONE.krijgers[firstKey];
@@ -3255,6 +3282,8 @@
       player.x = sp.x; player.z = sp.z;
     }
 
+    cam.x = player.x;
+    cam.z = player.z;
     player.vx = 0; player.vz = 0; player.maxHp = maxHp; player.hp = maxHp;
     player.speed = w.snelheid; player.color = w.kleur; player.weapon = w.wapen;
     player.superId = w.superId || 'SHADOW_NOVA'; player.superCharge = 0; player.score = 0;
@@ -3264,6 +3293,7 @@
     bullets = []; floatingTexts = []; superShockwaves = [];
     resetArenaPowerups();
     resetObjectiveModeState();
+    updateActiveBuffsUI();
 
     aiBots = [];
     const botHp = 260 + Math.min(130, Math.floor(profile.starDust * 0.25));
@@ -3288,6 +3318,11 @@
     }
 
     inGame = true;
+    resizeArenaCanvas();
+    requestAnimationFrame(() => {
+      resizeArenaCanvas();
+      drawArena3D(0.016);
+    });
     updateHud();
     broadcastArenaState(true);
     syncLobbyPresence();
@@ -3504,28 +3539,65 @@
     document.getElementById('match-end-modal').style.display = 'flex';
   }
 
+  const hudRefs = {
+    hpFill: document.getElementById('hp-fill'),
+    hpText: document.getElementById('hp-text'),
+    superFill: document.getElementById('super-fill'),
+    superText: document.getElementById('super-text'),
+    superBtn: document.getElementById('super-btn'),
+    aliveTag: document.getElementById('alive-tag'),
+    timerTag: document.getElementById('match-timer-tag'),
+    modeTag: document.getElementById('mode-hud-tag'),
+    scoreTag: document.getElementById('score-tag')
+  };
+  let lastHudCache = {};
+
   function updateHud() {
-    document.getElementById('hp-fill').style.width = Math.max(0, (player.hp / player.maxHp) * 100) + '%';
-    document.getElementById('hp-text').innerText = `${Math.max(0, Math.round(player.hp))} HP`;
+    const hpPct = Math.max(0, Math.round((player.hp / player.maxHp) * 100));
+    const hpStr = `${Math.max(0, Math.round(player.hp))} HP`;
+    if (lastHudCache.hpStr !== hpStr) {
+      hudRefs.hpFill.style.width = hpPct + '%';
+      hudRefs.hpText.innerText = hpStr;
+      lastHudCache.hpStr = hpStr;
+    }
+
     const sPct = Math.min(100, Math.round(player.superCharge || 0));
-    document.getElementById('super-fill').style.width = sPct + '%';
-    document.getElementById('super-text').innerText = sPct >= 100 ? '⚡ SUPER KLAAR!' : `⚡ SUPER ${sPct}%`;
-    document.getElementById('super-btn').classList.toggle('ready', sPct >= 100);
+    if (lastHudCache.sPct !== sPct) {
+      hudRefs.superFill.style.width = sPct + '%';
+      hudRefs.superText.innerText = sPct >= 100 ? '⚡ SUPER KLAAR!' : `⚡ SUPER ${sPct}%`;
+      hudRefs.superBtn.classList.toggle('ready', sPct >= 100);
+      lastHudCache.sPct = sPct;
+    }
+
     const aliveTotal = 1 + aiBots.length + Object.keys(remotePlayers).length;
-    document.getElementById('alive-tag').innerText = `👥 Over: ${aliveTotal}`;
-    document.getElementById('match-timer-tag').innerText = `⏱️ ${Math.max(0, Math.ceil(matchTimer))}`;
-    document.getElementById('mode-hud-tag').innerText = gameMode === '1V1' ? `RONDE ${currentRound}/${TOTAL_1V1_ROUNDS}` : gameMode;
-    document.getElementById('score-tag').innerText = player.score + ' PTS';
+    if (lastHudCache.aliveTotal !== aliveTotal) {
+      hudRefs.aliveTag.innerText = `👥 Over: ${aliveTotal}`;
+      lastHudCache.aliveTotal = aliveTotal;
+    }
+
+    const secLeft = Math.max(0, Math.ceil(matchTimer));
+    if (lastHudCache.secLeft !== secLeft) {
+      hudRefs.timerTag.innerText = `⏱️ ${secLeft}`;
+      lastHudCache.secLeft = secLeft;
+    }
+
+    if (lastHudCache.score !== player.score) {
+      hudRefs.scoreTag.innerText = player.score + ' PTS';
+      lastHudCache.score = player.score;
+    }
   }
 
   let lastT = performance.now();
   function loop(now) {
-    const dt = Math.min(0.04, (now - lastT) / 1000);
+    const dt = Math.min(0.033, Math.max(0.001, (now - lastT) / 1000));
     lastT = now;
     const gpMove = pollGamepadInput();
-    if (!inGame) drawSquadLobbyPodium(dt);
-    else updateGame(dt, gpMove);
-    drawArena3D(dt);
+    if (!inGame) {
+      drawSquadLobbyPodium(dt);
+    } else {
+      updateGame(dt, gpMove);
+      drawArena3D(dt);
+    }
     requestAnimationFrame(loop);
   }
 
@@ -3541,7 +3613,22 @@
     if (player.shieldBuff > 0) player.shieldBuff = Math.max(0, player.shieldBuff - dt);
     if (player.fireCd > 0) player.fireCd -= dt;
 
+    updateActiveBuffsUI();
     updateHud();
+
+    // Power-ups oppakken & respawnen!
+    for (let i = 0; i < arenaPowerups.length; i++) {
+      const pu = arenaPowerups[i];
+      pu.bobPhase += dt * 3.2;
+      if (!pu.active) {
+        pu.respawnTimer -= dt;
+        if (pu.respawnTimer <= 0) pu.active = true;
+      } else {
+        if (Math.hypot(player.x - pu.x, player.z - pu.z) < 1.85) {
+          applyPowerupToPlayer(pu);
+        }
+      }
+    }
 
     let sx = joy.dx, sy = joy.dy;
     if (gpMove) { sx += gpMove.lx; sy += gpMove.ly; }
@@ -3572,11 +3659,10 @@
     player.x = Math.max(-ARENA_HALF+1.2, Math.min(ARENA_HALF-1.2, player.x));
     player.z = Math.max(-ARENA_HALF+1.2, Math.min(ARENA_HALF-1.2, player.z));
 
-    cam.x += (player.x - cam.x) * 8 * dt;
-    cam.z += (player.z - cam.z) * 8 * dt;
+    cam.x += (player.x - cam.x) * Math.min(1, 10 * dt);
+    cam.z += (player.z - cam.z) * Math.min(1, 10 * dt);
     broadcastArenaState(false);
 
-    // Bots AI
     aiBots.forEach(b => {
       if (b.revealTimer > 0) b.revealTimer = Math.max(0, b.revealTimer - dt);
       if (b.stunTimer > 0) { b.stunTimer = Math.max(0, b.stunTimer - dt); return; }
@@ -3601,7 +3687,6 @@
       resolveObstacleCollisions(b, 0.75);
     });
 
-    // Kogels
     for (let i = bullets.length - 1; i >= 0; i--) {
       const b = bullets[i];
       b.x += b.vx * dt; b.z += b.vz * dt; b.life -= dt;
@@ -3649,6 +3734,8 @@
   }
 
   function drawArena3D(dt) {
+    if (canvas.width === 0 || canvas.height === 0) return;
+
     let skyCol = '#06120c', tileA = '#10291e', tileB = '#0b1e16', borderCol = '#06d6a0';
     if (selectedMap === 'KERST') { skyCol = '#071422'; tileA = '#dbeafe'; tileB = '#bfdbfe'; borderCol = '#38bdf8'; }
     else if (selectedMap === 'WOESTIJN') { skyCol = '#211407'; tileA = '#d97706'; tileB = '#b45309'; borderCol = '#fbbf24'; }
@@ -3661,16 +3748,26 @@
     ctx.fillStyle = skyCol;
     ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-    const step = 4;
-    for (let x = -ARENA_HALF; x < ARENA_HALF; x += step) {
-      for (let z = -ARENA_HALF; z < ARENA_HALF; z += step) {
-        const p1 = project3D(x, 0, z), p2 = project3D(x+step, 0, z), p3 = project3D(x+step, 0, z+step), p4 = project3D(x, 0, z+step);
-        ctx.fillStyle = (Math.floor((x+ARENA_HALF)/step) + Math.floor((z+ARENA_HALF)/step)) % 2 === 0 ? tileA : tileB;
-        ctx.beginPath(); ctx.moveTo(p1.x, p1.y); ctx.lineTo(p2.x, p2.y); ctx.lineTo(p3.x, p3.y); ctx.lineTo(p4.x, p4.y); ctx.closePath(); ctx.fill();
+    const c1 = project3D(-ARENA_HALF,0,-ARENA_HALF), c2 = project3D(ARENA_HALF,0,-ARENA_HALF), c3 = project3D(ARENA_HALF,0,ARENA_HALF), c4 = project3D(-ARENA_HALF,0,ARENA_HALF);
+    ctx.fillStyle = tileB;
+    ctx.beginPath(); ctx.moveTo(c1.x, c1.y); ctx.lineTo(c2.x, c2.y); ctx.lineTo(c3.x, c3.y); ctx.lineTo(c4.x, c4.y); ctx.closePath(); ctx.fill();
+
+    // Geoptimaliseerd schaakbord-vloerpatroon zonder haperingen
+    const step = 9.5;
+    ctx.fillStyle = tileA;
+    ctx.beginPath();
+    let ix = 0;
+    for (let x = -ARENA_HALF; x < ARENA_HALF - 0.1; x += step, ix++) {
+      let iz = 0;
+      for (let z = -ARENA_HALF; z < ARENA_HALF - 0.1; z += step, iz++) {
+        if ((ix + iz) % 2 === 0) {
+          const p1 = project3D(x, 0, z), p2 = project3D(x+step, 0, z), p3 = project3D(x+step, 0, z+step), p4 = project3D(x, 0, z+step);
+          ctx.moveTo(p1.x, p1.y); ctx.lineTo(p2.x, p2.y); ctx.lineTo(p3.x, p3.y); ctx.lineTo(p4.x, p4.y);
+        }
       }
     }
+    ctx.fill();
 
-    const c1 = project3D(-ARENA_HALF,0,-ARENA_HALF), c2 = project3D(ARENA_HALF,0,-ARENA_HALF), c3 = project3D(ARENA_HALF,0,ARENA_HALF), c4 = project3D(-ARENA_HALF,0,ARENA_HALF);
     ctx.strokeStyle = borderCol; ctx.lineWidth = 3.5;
     ctx.beginPath(); ctx.moveTo(c1.x, c1.y); ctx.lineTo(c2.x, c2.y); ctx.lineTo(c3.x, c3.y); ctx.lineTo(c4.x, c4.y); ctx.closePath(); ctx.stroke();
 
@@ -3687,9 +3784,18 @@
     const wObj = UPDATE_ZONE.krijgers[profile.equippedWarrior] || UPDATE_ZONE.krijgers[firstKey];
     const renderList = [];
 
-    mapObstacles.forEach(obs => renderList.push({ type: 'obs', rz: project3D(obs.x, 0, obs.z).rz, data: obs }));
-    mapBushes.forEach(bush => renderList.push({ type: 'bush', rz: project3D(bush.x, 0, bush.z).rz, data: bush }));
-    arenaPowerups.forEach(pu => { if (pu.active) renderList.push({ type: 'pu', rz: project3D(pu.x, 0, pu.z).rz, data: pu }); });
+    for (let i = 0; i < mapObstacles.length; i++) {
+      const obs = mapObstacles[i];
+      renderList.push({ type: 'obs', rz: project3D(obs.x, 0, obs.z).rz, data: obs });
+    }
+    for (let i = 0; i < mapBushes.length; i++) {
+      const bush = mapBushes[i];
+      renderList.push({ type: 'bush', rz: project3D(bush.x, 0, bush.z).rz, data: bush });
+    }
+    for (let i = 0; i < arenaPowerups.length; i++) {
+      const pu = arenaPowerups[i];
+      if (pu.active) renderList.push({ type: 'pu', rz: project3D(pu.x, 0, pu.z).rz, data: pu });
+    }
 
     const playerHiddenInBush = isInsideBush(player.x, player.z) && player.revealTimer <= 0;
     renderList.push({
@@ -3699,7 +3805,8 @@
       data: { ...player, id: myId, name: profile.name, team: myTeam, darkColor: wObj.donker, eyeColor: wObj.oogKleur, accessoire: wObj.accessoire }
     });
 
-    aiBots.forEach(b => {
+    for (let i = 0; i < aiBots.length; i++) {
+      const b = aiBots[i];
       if (isEntityVisibleTo(b, player.x, player.z, myTeam)) {
         renderList.push({
           type: 'warrior',
@@ -3708,24 +3815,27 @@
           data: { ...b, darkColor: '#4c1d95', eyeColor: '#ffbe0b' }
         });
       }
-    });
+    }
 
     renderList.sort((a, b) => a.rz - b.rz);
-    renderList.forEach(item => {
+    for (let i = 0; i < renderList.length; i++) {
+      const item = renderList[i];
       if (item.type === 'obs') drawDetailedObstacle3D(item.data);
       else if (item.type === 'bush') drawBush3D(item.data);
       else if (item.type === 'pu') drawPowerup3D(item.data);
       else renderWarriorModel(ctx, project3D, item.data, true, item.alpha);
-    });
+    }
 
-    bullets.forEach(b => {
+    for (let i = 0; i < bullets.length; i++) {
+      const b = bullets[i];
       const p = project3D(b.x, 1.0, b.z);
       ctx.fillStyle = b.color;
       ctx.beginPath(); ctx.arc(p.x, p.y, 7.5*p.scale, 0, Math.PI*2); ctx.fill();
       ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 1.5; ctx.stroke();
-    });
+    }
 
-    floatingTexts.forEach(ft => {
+    for (let i = 0; i < floatingTexts.length; i++) {
+      const ft = floatingTexts[i];
       const p = project3D(ft.x, ft.y, ft.z);
       ctx.save();
       ctx.globalAlpha = Math.max(0, Math.min(1, ft.life));
@@ -3734,7 +3844,7 @@
       ctx.textAlign = 'center';
       ctx.fillText(ft.text, p.x, p.y);
       ctx.restore();
-    });
+    }
   }
 
   initGlobalMqtt();
