@@ -41,7 +41,7 @@
       height: 100dvh;
       overflow: hidden;
     }
-    /* Verberg bovenste balk en footer tijdens elk gevecht op elk scherm (nooit meer platgedrukt!) */
+    /* Verberg bovenste balk en footer tijdens elk gevecht op elk scherm */
     body.in-battle header,
     body.in-battle footer {
       display: none !important;
@@ -610,7 +610,7 @@
       font-style: italic;
     }
 
-    /* Touch Controls - nooit platgedrukt tijdens gevecht */
+    /* Touch Controls */
     .touch-deck {
       width: 100%;
       display: flex;
@@ -1063,7 +1063,7 @@
 
 <script>
   // =========================================================================
-  // 🔔 ECHTE MELDINGEN OP GSM & LAPTOP (WEB NOTIFICATIONS + GELUID + TRILLEN)
+  // 🔔 ECHTE MELDINGEN OP GSM & LAPTOP
   // =========================================================================
   function requestSystemNotifications(silent = false) {
     if (!('Notification' in window)) {
@@ -1197,7 +1197,7 @@
   }, 240);
 
   // =========================================================================
-  // ⭐ UPDATE ZONE — 21 KRIJGERS MET UNIEKE SCHIETAFSTAND (RANGE) ⭐
+  // ⭐ UPDATE ZONE — 21 KRIJGERS MET UNIEKE SCHIETAFSTAND & UITERLIJK ⭐
   // =========================================================================
   const UPDATE_ZONE = {
     adminWachtwoord: "MAKER2026",
@@ -1625,7 +1625,7 @@
   }
 
   // ==========================================
-  // 8 MAPS & SPELMODI (EDELSTEEN JACHT, KROON, ETC.)
+  // 8 MAPS & SPELMODI
   // ==========================================
   let selectedMap = 'GRAS';
   let gameMode = 'SOLO';
@@ -1658,7 +1658,7 @@
   }
 
   // ==========================================
-  // VRIENDEN-GROEP, GROEPSCHAT & VLOEIENDE MULTIPLAYER SYNC
+  // VRIENDEN-GROEP, GROEPSCHAT & MULTIPLAYER SYNC
   // ==========================================
   const myId = 'u_' + Math.random().toString(36).substr(2, 7);
   let squadId = 'sq_' + myId;
@@ -2599,7 +2599,7 @@
   }
 
   // =========================================================================
-  // ALLE 21 ORIGINELE KRIJGER-UITERLIJKEN VOLLEDIG HERSTELD!
+  // ALLE 21 ORIGINELE KRIJGER-UITERLIJKEN
   // =========================================================================
   function renderWarriorModel(targetCtx, projFn, w, showLabel, alpha = 1.0) {
     targetCtx.save();
@@ -2802,7 +2802,6 @@
         targetCtx.fillRect(headP.x - 8*s, headP.y - 3*s, 6*s, 4*s);
         targetCtx.fillRect(headP.x + 2*s, headP.y - 3*s, 6*s, 4*s);
       } else {
-        // HAAR_BRIL & SJAAL_BRIL
         targetCtx.fillStyle = w.color || '#38bdf8';
         targetCtx.beginPath();
         targetCtx.moveTo(headP.x - 11*s, headP.y - 6*s);
@@ -4441,103 +4440,111 @@
     superShockwaves.forEach(sw => {
       const p = project3D(sw.x, 0.2, sw.z);
       const s = p.scale;
+      ctx.save();
+      ctx.globalAlpha = Math.max(0, sw.life / 0.55);
       ctx.strokeStyle = sw.color;
-      ctx.lineWidth = 5 * Math.max(0.4, sw.life);
-      ctx.beginPath();
-      ctx.ellipse(p.x, p.y, sw.r * 22 * s, sw.r * 13 * s, 0, 0, Math.PI * 2);
-      ctx.stroke();
+      ctx.lineWidth = 5;
+      ctx.beginPath(); ctx.ellipse(p.x, p.y, sw.r * 22 * s, sw.r * 13 * s, 0, 0, Math.PI * 2); ctx.stroke();
+      ctx.restore();
     });
+
+    arenaPowerups.forEach(pu => drawPowerup3D(pu));
 
     const wObj = UPDATE_ZONE.krijgers[profile.equippedWarrior] || UPDATE_ZONE.krijgers[firstKey];
-    const renderList = [];
+    const renderables = [];
 
-    mapObstacles.forEach(obs => renderList.push({ type: 'obs', rz: project3D(obs.x, 0, obs.z).rz, data: obs }));
-    mapBushes.forEach(bush => renderList.push({ type: 'bush', rz: project3D(bush.x, 0, bush.z).rz, data: bush }));
-    arenaPowerups.forEach(pu => { if (pu.active) renderList.push({ type: 'pu', rz: project3D(pu.x, 0, pu.z).rz, data: pu }); });
-
-    aiBots.forEach(b => {
-      if (isEntityVisibleTo(b, player.x, player.z, myTeam)) {
-        const bAlpha = (isFriendly(myTeam, b.team) && isInsideBush(b.x, b.z) && (b.revealTimer || 0) <= 0) ? 0.52 : 1.0;
-        renderList.push({ type: 'unit', rz: project3D(b.x, 0, b.z).rz, data: b, alpha: bAlpha });
-      }
+    mapObstacles.forEach(obs => {
+      renderables.push({ rz: project3D(obs.x, 0, obs.z).rz, draw: () => drawDetailedObstacle3D(obs) });
     });
 
-    Object.values(remotePlayers).forEach(rp => {
-      if (isEntityVisibleTo(rp, player.x, player.z, myTeam)) {
-        const rpAlpha = (isFriendly(myTeam, rp.team) && isInsideBush(rp.x, rp.z) && (rp.revealTimer || 0) <= 0) ? 0.52 : 1.0;
-        renderList.push({ type: 'unit', rz: project3D(rp.x, 0, rp.z).rz, data: rp, alpha: rpAlpha });
-      }
+    mapBushes.forEach(bush => {
+      renderables.push({ rz: project3D(bush.x, 0, bush.z).rz + 0.35, draw: () => drawBush3D(bush) });
     });
 
     if (inGame) {
-      const myAlpha = (isInsideBush(player.x, player.z) && player.revealTimer <= 0 && objectiveState.crownHolderId !== myId) ? 0.52 : 1.0;
-      renderList.push({
-        type: 'unit',
+      const playerObj = {
+        id: myId,
+        x: player.x, z: player.z, angle: player.angle,
+        color: wObj.kleur, darkColor: wObj.donker, eyeColor: wObj.oogKleur,
+        hp: player.hp, maxHp: player.maxHp, name: profile.name,
+        walkAnim: player.walkAnim, team: myTeam, accessoire: wObj.accessoire,
+        superCharge: player.superCharge, dmgBuff: player.dmgBuff, shieldBuff: player.shieldBuff,
+        stunTimer: player.stunTimer, revealTimer: player.revealTimer, gems: player.gems
+      };
+      const inBush = isInsideBush(player.x, player.z) && player.revealTimer <= 0 && objectiveState.crownHolderId !== myId;
+      renderables.push({
         rz: project3D(player.x, 0, player.z).rz,
-        alpha: myAlpha,
-        data: {
-          ...player,
-          id: myId,
-          name: profile.name,
-          team: myTeam,
-          darkColor: wObj.donker,
-          eyeColor: wObj.oogKleur,
-          accessoire: wObj.accessoire
-        }
+        draw: () => renderWarriorModel(ctx, project3D, playerObj, true, inBush ? 0.45 : 1.0)
       });
     }
 
-    renderList.sort((a, b) => a.rz - b.rz);
-    renderList.forEach(item => {
-      if (item.type === 'obs') drawDetailedObstacle3D(item.data);
-      else if (item.type === 'bush') drawBush3D(item.data);
-      else if (item.type === 'pu') drawPowerup3D(item.data);
-      else renderWarriorModel(ctx, project3D, item.data, true, item.alpha ?? 1.0);
+    Object.values(remotePlayers).forEach(rp => {
+      const visible = isEntityVisibleTo(rp, player.x, player.z, myTeam);
+      if (!visible) return;
+      const wRemote = UPDATE_ZONE.krijgers[rp.warriorKey] || UPDATE_ZONE.krijgers[firstKey];
+      const inBush = isInsideBush(rp.x, rp.z) && (rp.revealTimer || 0) <= 0 && objectiveState.crownHolderId !== rp.id;
+      renderables.push({
+        rz: project3D(rp.x, 0, rp.z).rz,
+        draw: () => renderWarriorModel(ctx, project3D, {
+          ...rp,
+          darkColor: wRemote.donker,
+          eyeColor: wRemote.oogKleur,
+          accessoire: rp.accessoire || wRemote.accessoire
+        }, true, inBush ? 0.45 : 1.0)
+      });
     });
 
+    aiBots.forEach(b => {
+      const visible = isEntityVisibleTo(b, player.x, player.z, myTeam);
+      if (!visible) return;
+      const inBush = isInsideBush(b.x, b.z) && (b.revealTimer || 0) <= 0 && objectiveState.crownHolderId !== b.id;
+      renderables.push({
+        rz: project3D(b.x, 0, b.z).rz,
+        draw: () => renderWarriorModel(ctx, project3D, b, true, inBush ? 0.45 : 1.0)
+      });
+    });
+
+    renderables.sort((a, b) => b.rz - a.rz);
+    renderables.forEach(r => r.draw());
+
     bullets.forEach(b => {
-      const p = project3D(b.x, 1.0, b.z);
-      const s = p.scale;
+      const p = project3D(b.x, 0.9, b.z);
+      ctx.fillStyle = b.color;
       if (b.isPurple) {
-        ctx.fillStyle = 'rgba(168, 85, 247, 0.35)';
-        ctx.beginPath(); ctx.arc(p.x, p.y, 18*s, 0, Math.PI*2); ctx.fill();
-        ctx.fillStyle = '#d8b4fe';
-        ctx.beginPath(); ctx.arc(p.x, p.y, 10*s, 0, Math.PI*2); ctx.fill();
+        ctx.beginPath(); ctx.arc(p.x, p.y, 13 * p.scale, 0, Math.PI*2); ctx.fill();
+        ctx.strokeStyle = '#e879f9'; ctx.lineWidth = 3; ctx.stroke();
       } else if (b.isBeam) {
-        ctx.fillStyle = b.color;
-        ctx.beginPath(); ctx.arc(p.x, p.y, 9*s, 0, Math.PI*2); ctx.fill();
-      } else if (b.isSlash) {
-        ctx.strokeStyle = b.color; ctx.lineWidth = 4.5;
-        ctx.beginPath(); ctx.arc(p.x, p.y, 14*s, -0.9, 0.9); ctx.stroke();
+        ctx.beginPath(); ctx.arc(p.x, p.y, 8 * p.scale, 0, Math.PI*2); ctx.fill();
+        ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 2; ctx.stroke();
       } else {
-        ctx.fillStyle = b.color;
-        ctx.beginPath(); ctx.arc(p.x, p.y, 8*s, 0, Math.PI*2); ctx.fill();
+        ctx.beginPath(); ctx.arc(p.x, p.y, (b.isSlash ? 10 : 6.5) * p.scale, 0, Math.PI*2); ctx.fill();
       }
     });
 
     floatingTexts.forEach(ft => {
       const p = project3D(ft.x, ft.y, ft.z);
-      ctx.globalAlpha = Math.max(0, Math.min(1, ft.life));
+      ctx.save();
+      ctx.globalAlpha = Math.max(0, ft.life);
       ctx.fillStyle = ft.color;
-      ctx.font = 'bold 14px sans-serif';
+      ctx.font = '900 13px sans-serif';
       ctx.textAlign = 'center';
       ctx.fillText(ft.text, p.x, p.y);
-      ctx.globalAlpha = 1;
+      ctx.restore();
     });
 
     if (selectedMap === 'KERST' || selectedMap === 'IJS') {
-      ctx.fillStyle = 'rgba(255,255,255,0.85)';
+      ctx.fillStyle = 'rgba(255,255,255,0.75)';
       snowflakes.forEach(sf => {
         sf.y += sf.sp * dt;
-        if (sf.y > canvas.height) { sf.y = 0; sf.x = Math.random() * canvas.width; }
+        if (sf.y > canvas.height) { sf.y = -5; sf.x = Math.random()*canvas.width; }
         ctx.beginPath(); ctx.arc(sf.x, sf.y, sf.r, 0, Math.PI*2); ctx.fill();
       });
     }
   }
 
-  // Start met Account Check
+  // Opstarten
   initGlobalMqtt();
-  if (profile.loggedIn && profile.name && profile.passHash) {
+  if (profile.loggedIn && profile.name) {
     enterLobbyAfterAuth();
   } else {
     openAuthScreen();
