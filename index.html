@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>SHADOW BRAWL 3D // 8 Maps, Power-Ups, Gedetailleerde Skins & Groepschat</title>
+  <title>SHADOW BRAWL 3D</title>
   <script src="https://unpkg.com/mqtt/dist/mqtt.min.js"></script>
   <style>
     :root {
@@ -40,7 +40,7 @@
 
     header {
       width: 100%;
-      max-width: 1120px;
+      max-width: 1140px;
       background: linear-gradient(90deg, #0b1410, #14241d);
       border-bottom: 2px solid var(--border);
       padding: 6px 12px;
@@ -53,7 +53,7 @@
       flex-shrink: 0;
     }
     .logo {
-      font-size: 1.05rem;
+      font-size: 1.02rem;
       font-weight: 900;
       color: var(--green);
       display: flex;
@@ -63,7 +63,7 @@
     .og-badge {
       background: linear-gradient(135deg, #10b981, #ffbe0b);
       color: #000;
-      font-size: 0.64rem;
+      font-size: 0.62rem;
       font-weight: 900;
       padding: 2px 6px;
       border-radius: 5px;
@@ -74,7 +74,7 @@
       border: 1px solid var(--border);
       padding: 4px 8px;
       border-radius: 8px;
-      font-size: 0.74rem;
+      font-size: 0.73rem;
       font-weight: 800;
       cursor: pointer;
       position: relative;
@@ -108,7 +108,7 @@
       padding: 5px 10px;
       border-radius: 8px;
       font-weight: 800;
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       cursor: pointer;
       box-shadow: 0 3px 0 #6b0820;
     }
@@ -143,7 +143,7 @@
 
     .toast {
       position: fixed;
-      top: 54px;
+      top: 52px;
       left: 50%;
       transform: translateX(-50%);
       background: #13241c;
@@ -153,16 +153,16 @@
       border-radius: 10px;
       font-size: 0.82rem;
       font-weight: 700;
-      z-index: 160;
+      z-index: 200;
       display: none;
-      box-shadow: 0 10px 25px rgba(0,0,0,0.75);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.8);
       text-align: center;
       max-width: 92%;
     }
 
     .wrapper {
       width: 100%;
-      max-width: 1120px;
+      max-width: 1140px;
       padding: 6px 10px;
       display: flex;
       flex-direction: column;
@@ -177,7 +177,7 @@
       border: 2px solid var(--border);
       border-bottom: none;
       border-radius: 12px 12px 0 0;
-      padding: 6px 10px;
+      padding: 5px 10px;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -188,28 +188,20 @@
     }
     .bars-wrap { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
     .bar-bg {
-      width: 124px;
-      height: 15px;
+      width: 122px;
+      height: 14px;
       background: #070d0a;
       border-radius: 7px;
       overflow: hidden;
       border: 1px solid #325747;
       position: relative;
     }
-    .hp-fill {
-      height: 100%;
-      width: 100%;
-      background: linear-gradient(90deg, #06d6a0, #2ec4b6);
-    }
-    .super-fill {
-      height: 100%;
-      width: 0%;
-      background: linear-gradient(90deg, #f59e0b, #fde047);
-    }
+    .hp-fill { height: 100%; width: 100%; background: linear-gradient(90deg, #06d6a0, #2ec4b6); }
+    .super-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #f59e0b, #fde047); }
     .bar-text {
       position: absolute;
       inset: 0;
-      font-size: 0.64rem;
+      font-size: 0.62rem;
       font-weight: 900;
       display: flex;
       align-items: center;
@@ -217,7 +209,7 @@
       text-shadow: 0 1px 2px #000;
     }
     .hud-tag {
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       font-weight: 800;
       padding: 3px 7px;
       border-radius: 6px;
@@ -229,7 +221,7 @@
       position: relative;
       width: 100%;
       flex: 1;
-      min-height: 490px;
+      min-height: 520px;
       border: 2px solid var(--border);
       border-radius: 0 0 14px 14px;
       overflow: hidden;
@@ -260,20 +252,8 @@
       text-align: center;
       padding: 16px;
     }
-    .round-cd-title {
-      font-size: 1.25rem;
-      font-weight: 900;
-      color: var(--gold);
-      text-shadow: 0 3px 10px #000;
-      margin-bottom: 6px;
-    }
-    .round-cd-num {
-      font-size: 4.5rem;
-      font-weight: 900;
-      color: #fff;
-      text-shadow: 0 0 25px var(--cyan), 0 4px 12px #000;
-      line-height: 1;
-    }
+    .round-cd-title { font-size: 1.25rem; font-weight: 900; color: var(--gold); text-shadow: 0 3px 10px #000; margin-bottom: 6px; }
+    .round-cd-num { font-size: 4.5rem; font-weight: 900; color: #fff; text-shadow: 0 0 25px var(--cyan), 0 4px 12px #000; line-height: 1; }
 
     .cam-rotate-btn {
       position: absolute;
@@ -296,11 +276,11 @@
       left: 50%;
       transform: translateX(-50%);
       z-index: 18;
-      background: rgba(255, 190, 11, 0.92);
+      background: rgba(255, 190, 11, 0.94);
       color: #000;
       padding: 5px 14px;
       border-radius: 20px;
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       font-weight: 900;
       display: none;
       align-items: center;
@@ -319,12 +299,12 @@
       pointer-events: none;
     }
     .buff-badge {
-      background: rgba(15, 26, 21, 0.9);
+      background: rgba(15, 26, 21, 0.92);
       border: 1.5px solid var(--gold);
       color: #fff;
       padding: 4px 9px;
       border-radius: 8px;
-      font-size: 0.7rem;
+      font-size: 0.72rem;
       font-weight: 900;
       box-shadow: 0 4px 10px rgba(0,0,0,0.5);
     }
@@ -332,48 +312,37 @@
     .overlay {
       position: absolute;
       inset: 0;
-      background: rgba(7, 14, 11, 0.97);
+      background: rgba(7, 14, 11, 0.98);
       display: flex;
       flex-direction: column;
       align-items: center;
-      padding: 10px;
+      padding: 8px 10px;
       z-index: 25;
       overflow-y: auto;
     }
-    .event-banner {
-      background: linear-gradient(90deg, #047857, #d97706);
-      color: #fff;
-      font-weight: 900;
-      font-size: 0.74rem;
-      padding: 5px 14px;
-      border-radius: 20px;
-      margin-bottom: 8px;
-      text-align: center;
-      border: 1px solid rgba(255,255,255,0.25);
-    }
     .lobby-columns {
       display: grid;
-      grid-template-columns: 1.45fr 1.05fr;
+      grid-template-columns: 1.55fr 1fr;
       gap: 10px;
       width: 100%;
-      max-width: 1060px;
+      max-width: 1100px;
     }
-    @media (max-width: 820px) {
+    @media (max-width: 840px) {
       .lobby-columns { grid-template-columns: 1fr; }
     }
     .lobby-card {
       background: var(--panel);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 10px;
+      padding: 9px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
     }
     .lobby-card h2 {
-      font-size: 0.88rem;
+      font-size: 0.85rem;
       color: var(--gold);
-      margin-bottom: 6px;
+      margin-bottom: 5px;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -383,21 +352,21 @@
       background: radial-gradient(circle at 50% 45%, #163326, #09120e);
       border: 1px solid #325747;
       border-radius: 10px;
-      padding: 7px;
-      margin-bottom: 7px;
+      padding: 5px 7px;
+      margin-bottom: 6px;
     }
     .squad-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 0.7rem;
+      font-size: 0.68rem;
       font-weight: 800;
       color: var(--cyan);
-      margin-bottom: 4px;
+      margin-bottom: 3px;
     }
     canvas#squad-preview {
       width: 100%;
-      height: 125px;
+      height: 92px;
       border-radius: 8px;
       background: #0a1712;
       border: 1px solid #274437;
@@ -412,24 +381,24 @@
       background: var(--panel2);
       border: 1px solid #274437;
       border-radius: 8px;
-      padding: 7px 10px;
-      margin-bottom: 7px;
+      padding: 6px 9px;
+      margin-bottom: 6px;
     }
 
     .warrior-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 5px;
-      max-height: 150px;
+      max-height: 126px;
       overflow-y: auto;
-      margin-bottom: 7px;
+      margin-bottom: 6px;
       padding: 2px;
     }
     .w-card {
       background: var(--panel2);
       border: 2px solid #274437;
       border-radius: 8px;
-      padding: 5px 3px;
+      padding: 4px 3px;
       text-align: center;
       cursor: pointer;
       position: relative;
@@ -443,38 +412,38 @@
 
     .w-tag {
       position: absolute;
-      top: -5px;
-      right: 4px;
+      top: -4px;
+      right: 3px;
       background: var(--gold);
       color: #000;
-      font-size: 0.5rem;
+      font-size: 0.48rem;
       font-weight: 900;
       padding: 1px 4px;
       border-radius: 4px;
     }
     .eq-tag {
       position: absolute;
-      top: -5px;
-      left: 4px;
+      top: -4px;
+      left: 3px;
       background: var(--green);
       color: #031711;
-      font-size: 0.48rem;
+      font-size: 0.46rem;
       font-weight: 900;
       padding: 1px 4px;
       border-radius: 4px;
     }
     .w-orb {
-      width: 14px;
-      height: 14px;
+      width: 12px;
+      height: 12px;
       border-radius: 50%;
-      margin: 1px auto 3px;
+      margin: 1px auto 2px;
       border: 1.5px solid #fff;
     }
-    .w-card strong { display: block; font-size: 0.65rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .w-card span { display: block; font-size: 0.55rem; color: var(--muted); }
+    .w-card strong { display: block; font-size: 0.63rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .w-card span { display: block; font-size: 0.54rem; color: var(--muted); }
 
     .selector-label {
-      font-size: 0.68rem;
+      font-size: 0.66rem;
       font-weight: 800;
       color: var(--muted);
       margin-bottom: 3px;
@@ -483,8 +452,8 @@
     .mode-row {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 5px;
-      margin-bottom: 6px;
+      gap: 4px;
+      margin-bottom: 5px;
     }
     .custom-mode-row {
       display: grid;
@@ -497,10 +466,10 @@
       color: var(--muted);
       border: 2px solid #274437;
       box-shadow: none;
-      padding: 5px 3px;
-      font-size: 0.66rem;
-      border-radius: 8px;
-      line-height: 1.2;
+      padding: 4px 3px;
+      font-size: 0.64rem;
+      border-radius: 7px;
+      line-height: 1.15;
     }
     .mode-btn.active {
       border-color: var(--gold);
@@ -511,7 +480,7 @@
     .inputs-row { display: flex; gap: 5px; margin-bottom: 6px; }
     input, select {
       width: 100%;
-      padding: 8px;
+      padding: 7px;
       border-radius: 8px;
       border: 1px solid #325747;
       background: #070d0a;
@@ -524,8 +493,8 @@
     input[readonly] { color: var(--green); border-color: #1f4736; }
     .play-btn {
       width: 100%;
-      padding: 11px;
-      font-size: 0.94rem;
+      padding: 10px;
+      font-size: 0.92rem;
       border-radius: 10px;
       background: linear-gradient(180deg, #06d6a0, #059669);
       color: #031711;
@@ -543,7 +512,7 @@
     }
 
     .friend-list {
-      max-height: 165px;
+      max-height: 215px;
       overflow-y: auto;
       display: flex;
       flex-direction: column;
@@ -592,12 +561,7 @@
       position: absolute;
       pointer-events: none;
     }
-    .btns-right {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      touch-action: none;
-    }
+    .btns-right { display: flex; align-items: center; gap: 12px; touch-action: none; }
     .super-btn {
       width: 72px;
       height: 72px;
@@ -637,88 +601,16 @@
     }
 
     @media (orientation: landscape) and (max-height: 620px) {
-      body.in-battle {
-        height: 100dvh;
-        overflow: hidden;
-      }
-      body.in-battle header,
-      body.in-battle footer {
-        display: none !important;
-      }
-      body.in-battle .wrapper {
-        max-width: 100% !important;
-        width: 100vw !important;
-        height: 100dvh !important;
-        padding: 0 !important;
-        margin: 0 !important;
-      }
-      body.in-battle .hud {
-        border-radius: 0 !important;
-        border-left: none !important;
-        border-right: none !important;
-        border-top: none !important;
-        padding: 3px 10px !important;
-        background: rgba(15, 26, 21, 0.85) !important;
-      }
-      body.in-battle .viewport-box {
-        border-radius: 0 !important;
-        border: none !important;
-        width: 100% !important;
-        height: 100% !important;
-        flex: 1 !important;
-        min-height: 0 !important;
-      }
-      body.in-battle .touch-deck {
-        position: fixed;
-        bottom: 12px;
-        left: 0;
-        right: 0;
-        z-index: 45;
-        display: flex !important;
-        padding: 0 22px;
-        pointer-events: none;
-      }
-      body.in-battle .joy-base {
-        width: 96px;
-        height: 96px;
-        background: rgba(255, 255, 255, 0.12);
-        border: 2.5px solid rgba(255, 255, 255, 0.36);
-        backdrop-filter: blur(2px);
-        pointer-events: auto;
-      }
-      body.in-battle .joy-knob {
-        width: 38px;
-        height: 38px;
-        background: radial-gradient(circle at 30% 30%, rgba(52, 211, 153, 0.75), rgba(5, 150, 105, 0.65));
-        border-color: rgba(255, 255, 255, 0.8);
-      }
-      body.in-battle .btns-right { pointer-events: none; }
-      body.in-battle .super-btn {
-        width: 68px;
-        height: 68px;
-        font-size: 0.7rem;
-        background: rgba(30, 41, 59, 0.25);
-        border-color: rgba(255, 255, 255, 0.35);
-        box-shadow: none;
-        pointer-events: auto;
-      }
-      body.in-battle .super-btn.ready {
-        background: radial-gradient(circle at 30% 30%, rgba(253, 224, 71, 0.72), rgba(217, 119, 6, 0.65));
-        border-color: #fff;
-      }
-      body.in-battle .shoot-btn {
-        width: 82px;
-        height: 82px;
-        font-size: 0.86rem;
-        background: radial-gradient(circle at 30% 30%, rgba(255, 77, 109, 0.48), rgba(164, 19, 60, 0.40));
-        border-color: rgba(255, 255, 255, 0.55);
-        box-shadow: none;
-        pointer-events: auto;
-      }
-    }
-
-    @media (max-width: 920px) {
-      .bar-bg { width: 104px; height: 14px; }
+      body.in-battle { height: 100dvh; overflow: hidden; }
+      body.in-battle header, body.in-battle footer { display: none !important; }
+      body.in-battle .wrapper { max-width: 100% !important; width: 100vw !important; height: 100dvh !important; padding: 0 !important; margin: 0 !important; }
+      body.in-battle .hud { border-radius: 0 !important; border: none !important; padding: 3px 10px !important; background: rgba(15, 26, 21, 0.85) !important; }
+      body.in-battle .viewport-box { border-radius: 0 !important; border: none !important; width: 100% !important; height: 100% !important; flex: 1 !important; min-height: 0 !important; }
+      body.in-battle .touch-deck { position: fixed; bottom: 12px; left: 0; right: 0; z-index: 45; display: flex !important; padding: 0 22px; pointer-events: none; }
+      body.in-battle .joy-base { width: 96px; height: 96px; background: rgba(255, 255, 255, 0.12); border: 2.5px solid rgba(255, 255, 255, 0.36); pointer-events: auto; }
+      body.in-battle .joy-knob { width: 38px; height: 38px; }
+      body.in-battle .super-btn { width: 68px; height: 68px; pointer-events: auto; }
+      body.in-battle .shoot-btn { width: 82px; height: 82px; pointer-events: auto; }
     }
 
     .modal-bg {
@@ -729,7 +621,7 @@
       align-items: center;
       justify-content: center;
       padding: 16px;
-      z-index: 80;
+      z-index: 90;
     }
     .modal {
       background: var(--panel);
@@ -737,16 +629,11 @@
       border-radius: 14px;
       padding: 18px;
       width: 100%;
-      max-width: 640px;
+      max-width: 680px;
       max-height: 88vh;
       overflow-y: auto;
     }
-    .auth-tabs {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 6px;
-      margin-bottom: 14px;
-    }
+    .auth-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 14px; }
     .auth-tab {
       background: var(--panel2);
       color: var(--muted);
@@ -757,11 +644,7 @@
       font-size: 0.8rem;
       box-shadow: none;
     }
-    .auth-tab.active {
-      border-color: var(--green);
-      color: #fff;
-      background: rgba(6, 214, 160, 0.16);
-    }
+    .auth-tab.active { border-color: var(--green); color: #fff; background: rgba(6, 214, 160, 0.16); }
 
     .admin-section {
       background: var(--panel2);
@@ -770,21 +653,12 @@
       padding: 10px;
       margin-bottom: 10px;
     }
-    .admin-section h3 {
-      font-size: 0.82rem;
-      color: var(--gold);
-      margin-bottom: 6px;
-    }
+    .admin-section h3 { font-size: 0.82rem; color: var(--gold); margin-bottom: 6px; }
 
     table { width: 100%; border-collapse: collapse; margin: 8px 0; font-size: 0.78rem; }
     th, td { text-align: left; padding: 6px 5px; border-bottom: 1px solid #223b30; }
 
-    .star-tier-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      margin-top: 10px;
-    }
+    .star-tier-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 10px; }
     .tier-card {
       background: var(--panel2);
       border: 2px solid #274437;
@@ -798,10 +672,7 @@
     .tier-card.unlocked { border-color: var(--gold); background: rgba(255, 190, 11, 0.12); }
     .tier-card.claimed { border-color: var(--green); opacity: 0.75; }
 
-    .rec-pulse {
-      background: #dc2626 !important;
-      animation: pulseRec 1s infinite;
-    }
+    .rec-pulse { background: #dc2626 !important; animation: pulseRec 1s infinite; }
     @keyframes pulseRec {
       0% { transform: scale(1); }
       50% { transform: scale(1.08); }
@@ -809,7 +680,7 @@
     }
 
     footer { padding: 4px; font-size: 0.72rem; color: var(--muted); text-align: center; flex-shrink: 0; }
-    .lock-btn { cursor: pointer; opacity: 0.6; padding: 4px 10px; font-size: 0.95rem; }
+    .lock-btn { cursor: pointer; opacity: 0.75; padding: 4px 10px; font-size: 0.95rem; }
   </style>
 </head>
 <body onclick="unlockAudioContext()">
@@ -817,7 +688,7 @@
   <div class="toast" id="toast"></div>
 
   <header>
-    <div class="logo">SHADOW BRAWL 3D <span class="og-badge">8 MAPS • POWER-UPS • FOTO & SPRAAK • ADMIN</span></div>
+    <div class="logo">SHADOW BRAWL 3D <span class="og-badge">22 KRIJGERS • POWER-UPS • FOTO & SPRAAK</span></div>
     <div class="top-bar">
       <button type="button" class="secondary" id="audio-toggle-btn" onclick="toggleAudio()">🔊 Muziek & SFX</button>
       <span class="pill bits-pill" id="bits-display">🪙 150 Bits</span>
@@ -831,7 +702,7 @@
       </span>
       <span class="pill" id="net-status">🟢 Cloud Sync</span>
       <button type="button" class="secondary" onclick="openLobby()">Lobby</button>
-      <button type="button" class="secondary" onclick="logoutAccount()" title="Wissel van account of log uit">🚪 Uitloggen</button>
+      <button type="button" class="secondary" id="auth-header-btn" onclick="handleAuthHeaderBtn()">🔑 Inloggen</button>
       <button type="button" class="admin-btn" id="admin-btn" onclick="openAdminPanel()">👑 Maker Admin</button>
     </div>
   </header>
@@ -870,13 +741,11 @@
       </div>
 
       <div class="overlay" id="join-overlay">
-        <div class="event-banner" id="event-banner">🩸 HIMIKO TOGA • WERKEND POWER-UP SYSTEEM • BITS & KRIJGERS GIFTS • SLIMME AI BOTS!</div>
-
         <div class="lobby-columns">
           <div class="lobby-card">
             <div>
               <h2>
-                <span id="warrior-count-header">Krijgers & Squad Podium</span>
+                <span id="warrior-count-header">Krijgers (22) & Squad Podium</span>
                 <span style="font-size:0.72rem; color:var(--green);" id="equipped-header">Equipped: NIGHTSTALKER</span>
               </h2>
 
@@ -885,31 +754,31 @@
                   <span id="squad-count-label">👥 Lobby Squad (1/4 Spelers)</span>
                   <button type="button" class="secondary" style="padding:2px 7px; font-size:0.65rem;" onclick="leaveSquad()">Verlaat Squad</button>
                 </div>
-                <canvas id="squad-preview" width="520" height="125"></canvas>
+                <canvas id="squad-preview" width="520" height="92"></canvas>
               </div>
 
               <div class="selected-details">
                 <div>
-                  <div style="font-size:0.86rem; font-weight:900;" id="sc-name">NIGHTSTALKER</div>
-                  <div style="font-size:0.66rem; color:var(--cyan); font-weight:700;" id="sc-weapon">Wapen: ABYSS • HP: 180 • Lvl 1</div>
-                  <div style="font-size:0.65rem; color:var(--gold); font-weight:800; margin-top:2px;" id="sc-super">⚡ Super: Shadow Nova</div>
+                  <div style="font-size:0.84rem; font-weight:900;" id="sc-name">NIGHTSTALKER</div>
+                  <div style="font-size:0.64rem; color:var(--cyan); font-weight:700;" id="sc-weapon">Wapen: ABYSS • HP: 180 • Lvl 1</div>
+                  <div style="font-size:0.63rem; color:var(--gold); font-weight:800;" id="sc-super">⚡ Super: Shadow Nova</div>
                 </div>
                 <div style="display:flex; gap:6px;">
-                  <button type="button" class="gold-btn" style="padding:5px 9px; font-size:0.72rem;" id="up-btn" onclick="upgradeCurrentWarrior()">⚡ UPGRADE (🪙 60)</button>
-                  <button type="button" class="equipped-btn" id="equip-btn" style="padding:5px 11px;" onclick="handleWarriorAction()">✅ GE-EQUIPPED</button>
+                  <button type="button" class="gold-btn" style="padding:5px 8px; font-size:0.7rem;" id="up-btn" onclick="upgradeCurrentWarrior()">⚡ UPGRADE (🪙 60)</button>
+                  <button type="button" class="equipped-btn" id="equip-btn" style="padding:5px 10px;" onclick="handleWarriorAction()">✅ GE-EQUIPPED</button>
                 </div>
               </div>
 
               <div class="warrior-grid" id="warrior-grid"></div>
 
-              <span class="selector-label">🗺️ Kies uit 8 Mega 3D Maps (met Verstop-Bosjes & Power-Ups):</span>
-              <div class="mode-row" style="margin-bottom:4px;">
+              <span class="selector-label">🗺️ Kies uit 8 Mega 3D Maps (met Power-Ups & Bosjes):</span>
+              <div class="mode-row">
                 <button type="button" class="mode-btn active" id="map-GRAS" onclick="selectMap('GRAS')">🌿 Gras Bos</button>
                 <button type="button" class="mode-btn" id="map-KERST" onclick="selectMap('KERST')">🎄 Kerst Dorp</button>
                 <button type="button" class="mode-btn" id="map-WOESTIJN" onclick="selectMap('WOESTIJN')">🏜️ Woestijn</button>
                 <button type="button" class="mode-btn" id="map-VULKAAN" onclick="selectMap('VULKAAN')">🌋 Vulkaan Fort</button>
               </div>
-              <div class="mode-row" style="margin-bottom:6px;">
+              <div class="mode-row">
                 <button type="button" class="mode-btn" id="map-SNOEP" onclick="selectMap('SNOEP')">🍦 Snoepjes</button>
                 <button type="button" class="mode-btn" id="map-CYBER" onclick="selectMap('CYBER')">⚡ Cyber Neon</button>
                 <button type="button" class="mode-btn" id="map-TEMPEL" onclick="selectMap('TEMPEL')">🏺 Tempel</button>
@@ -918,18 +787,18 @@
 
               <span class="selector-label">⚔️ Kies Spelmodus:</span>
               <div class="custom-mode-row">
-                <button type="button" class="mode-btn active" id="mode-SOLO" onclick="selectGameMode('SOLO')">SOLO<br><span style="font-size:0.55rem;">Last Standing</span></button>
-                <button type="button" class="mode-btn" id="mode-KROON" onclick="selectGameMode('KROON')">👑 KROON<br><span style="font-size:0.55rem;">Kroon Jacht</span></button>
-                <button type="button" class="mode-btn" id="mode-REACTOR" onclick="selectGameMode('REACTOR')">⚡ REACTOR<br><span style="font-size:0.55rem;">Cellen + Vecht</span></button>
-                <button type="button" class="mode-btn" id="mode-ECLIPSE" onclick="selectGameMode('ECLIPSE')">☀️ ECLIPSE<br><span style="font-size:0.55rem;">Lichtcirkel</span></button>
-                <button type="button" class="mode-btn" id="mode-1V1" onclick="selectGameMode('1V1')">1v1<br><span style="font-size:0.55rem;">4 Rondes</span></button>
-                <button type="button" class="mode-btn" id="mode-1V1V1" onclick="selectGameMode('1V1V1')">1v1v1<br><span style="font-size:0.55rem;">PvP</span></button>
-                <button type="button" class="mode-btn" id="mode-2V1" onclick="selectGameMode('2V1')">2v1<br><span style="font-size:0.55rem;">Samen</span></button>
-                <button type="button" class="mode-btn" id="mode-3V3" onclick="selectGameMode('3V3')">3v3 / 2v2<br><span style="font-size:0.55rem;">Samen</span></button>
+                <button type="button" class="mode-btn active" id="mode-SOLO" onclick="selectGameMode('SOLO')">SOLO<br><span style="font-size:0.54rem;">Last Standing</span></button>
+                <button type="button" class="mode-btn" id="mode-KROON" onclick="selectGameMode('KROON')">👑 KROON<br><span style="font-size:0.54rem;">Kroon Jacht</span></button>
+                <button type="button" class="mode-btn" id="mode-REACTOR" onclick="selectGameMode('REACTOR')">⚡ REACTOR<br><span style="font-size:0.54rem;">Cellen + Vecht</span></button>
+                <button type="button" class="mode-btn" id="mode-ECLIPSE" onclick="selectGameMode('ECLIPSE')">☀️ ECLIPSE<br><span style="font-size:0.54rem;">Lichtcirkel</span></button>
+                <button type="button" class="mode-btn" id="mode-1V1" onclick="selectGameMode('1V1')">1v1<br><span style="font-size:0.54rem;">4 Rondes</span></button>
+                <button type="button" class="mode-btn" id="mode-1V1V1" onclick="selectGameMode('1V1V1')">1v1v1<br><span style="font-size:0.54rem;">PvP</span></button>
+                <button type="button" class="mode-btn" id="mode-2V1" onclick="selectGameMode('2V1')">2v1<br><span style="font-size:0.54rem;">Samen</span></button>
+                <button type="button" class="mode-btn" id="mode-3V3" onclick="selectGameMode('3V3')">3v3 / 2v2<br><span style="font-size:0.54rem;">Samen</span></button>
               </div>
 
               <div class="inputs-row">
-                <input type="text" id="name-input" readonly title="Jouw accountnaam" />
+                <input type="text" id="name-input" readonly placeholder="Niet ingelogd..." onclick="openAuthScreen()" style="cursor:pointer;" />
                 <input type="text" id="room-input" placeholder="Kamercode" value="SHADOW1" maxlength="12" />
                 <input type="text" id="promo-input" placeholder="Geheime Code..." maxlength="15" oninput="checkPromoLive()" />
               </div>
@@ -954,8 +823,8 @@
               <button type="button" class="violet-btn" style="width:100%; padding:8px;" onclick="openChatHub()">💬 Open Vrienden Chat & Groepen (📷/🎤)</button>
               <div style="background:linear-gradient(90deg, rgba(157,78,221,0.18), rgba(255,190,11,0.14)); border:1px solid #6d28d9; border-radius:9px; padding:8px; display:flex; justify-content:space-between; align-items:center;">
                 <div>
-                  <div style="font-size:0.78rem; font-weight:900; color:#e0aaff;">✨ Sterrenpad (50 Stappen • Reset 09:00)</div>
-                  <div style="font-size:0.66rem; color:var(--cyan); font-weight:700;" id="lobby-reset-timer">⏰ Reset om 09:00</div>
+                  <div style="font-size:0.76rem; font-weight:900; color:#e0aaff;">✨ Sterrenpad (50 Stappen • Reset 09:00)</div>
+                  <div style="font-size:0.65rem; color:var(--cyan); font-weight:700;" id="lobby-reset-timer">⏰ Reset om 09:00</div>
                 </div>
                 <button type="button" class="gold-btn" onclick="openStarPath()">Open Pad</button>
               </div>
@@ -1031,7 +900,7 @@
       <div style="font-size:2.2rem; margin-bottom:4px;">☁️🔐</div>
       <h2 style="color:var(--gold); margin-bottom:4px;">Shadow Brawl Account</h2>
       <p style="color:var(--muted); font-size:0.8rem; margin-bottom:12px;">
-        Log in met jouw naam & wachtwoord om al je krijgers, vrienden en chatberichten te bewaren!
+        Log in met jouw naam & wachtwoord (gebruik <strong>Arnouts(ADMIN)</strong> voor Maker Admin rechten).
       </p>
 
       <div class="auth-tabs">
@@ -1046,7 +915,7 @@
 
       <p id="auth-status-msg" style="color:var(--cyan); font-size:0.78rem; margin-bottom:10px; display:none;"></p>
 
-      <button type="button" class="play-btn" id="auth-submit-btn" onclick="submitAuthForm()">ACCOUNT AANMAKEN & STARTEN</button>
+      <button type="button" class="play-btn" id="auth-submit-btn" onclick="submitAuthForm()">✨ ACCOUNT AANMAKEN & STARTEN</button>
     </div>
   </div>
 
@@ -1072,9 +941,6 @@
         <h2 style="color:#e0aaff;">✨ Het Sterrenpad (50 Stappen • Reset 09:00)</h2>
         <button type="button" class="secondary" onclick="closeModals()">Sluiten</button>
       </div>
-      <p style="color:var(--muted); font-size:0.8rem; margin-top:4px;">
-        Het Sterrenpad loopt door tot <strong style="color:var(--gold);">Stap 50</strong> en reset elke dag om <strong style="color:var(--gold);">09:00 uur</strong>!
-      </p>
       <div style="margin-top:8px; padding:8px; background:var(--panel2); border-radius:8px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; font-size:0.8rem; font-weight:800;">
         <span style="color:#e0aaff;" id="modal-dust-val">✨ Stof: 0</span>
         <span style="color:var(--cyan);" id="modal-reset-countdown">⏰ Reset over: --:--:--</span>
@@ -1098,13 +964,13 @@
     </div>
   </div>
 
-  <!-- Admin Login Modal (ALLEEN VOOR ARNOUTS(ADMIN)) -->
+  <!-- Admin Login Modal -->
   <div class="modal-bg" id="admin-login-modal">
     <div class="modal" style="max-width:340px; text-align:center;">
       <h2 style="color:var(--gold); margin-bottom:6px;">👑 Arnouts(ADMIN) Toegang</h2>
-      <p style="font-size:0.74rem; color:var(--muted); margin-bottom:8px;">Alleen toegankelijk voor maker Arnouts(ADMIN).</p>
+      <p style="font-size:0.74rem; color:var(--muted); margin-bottom:8px;">Log eerst in als <strong>Arnouts(ADMIN)</strong> en typ het makerwachtwoord.</p>
       <input type="password" id="admin-pass" placeholder="Maker Wachtwoord..." style="margin-bottom:10px;" />
-      <p id="admin-err" style="color:var(--crimson); font-size:0.8rem; margin-bottom:10px; display:none;">Geen toegang of verkeerd wachtwoord!</p>
+      <p id="admin-err" style="color:var(--crimson); font-size:0.8rem; margin-bottom:10px; display:none;">Log eerst in als Arnouts(ADMIN) of controleer wachtwoord!</p>
       <div style="display:flex; gap:8px; justify-content:center;">
         <button type="button" class="gold-btn" onclick="loginAdmin()">Inloggen</button>
         <button type="button" class="secondary" onclick="closeModals()">Sluiten</button>
@@ -1114,39 +980,40 @@
 
   <!-- EXCLUSIEF UITGEBREID MAKER ADMIN PANEEL -->
   <div class="modal-bg" id="admin-panel-modal" style="z-index:150;">
-    <div class="modal" style="max-width:690px;">
+    <div class="modal" style="max-width:720px;">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
         <h2 style="color:var(--gold);">👑 Uitgebreid Maker Paneel — Arnouts(ADMIN)</h2>
         <button type="button" class="secondary" onclick="closeModals()">Sluiten</button>
       </div>
 
-      <!-- 1. BITS & KRIJGERS GIFTS AAN SPELERS -->
+      <!-- 1. BITS, STERRENSTOF & KRIJGERS GIFTS AAN SPELERS -->
       <div class="admin-section">
-        <h3>🎁 Bits & Krijgers Giften aan Spelers</h3>
-        <div style="display:grid; grid-template-columns: 1fr 1.2fr 0.8fr; gap:6px; margin-bottom:8px;">
-          <input type="text" id="admin-gift-target" placeholder="Spelernaam (of leeg voor jezelf)..." style="text-align:left;" />
+        <h3>🎁 Bits, Sterrenstof & Krijgers Giften aan Spelers</h3>
+        <div style="display:grid; grid-template-columns: 1.1fr 1.2fr 0.75fr; gap:6px; margin-bottom:8px;">
+          <input type="text" id="admin-gift-target" placeholder="Spelernaam (leeg = jezelf)..." style="text-align:left;" />
           <select id="admin-warrior-select" style="text-align:left;"></select>
-          <input type="number" id="admin-bits-amount" placeholder="Aantal Bits" value="500" min="1" max="999999" />
+          <input type="number" id="admin-bits-amount" placeholder="Aantal" value="1000" min="1" max="9999999" />
         </div>
         <div style="display:flex; gap:6px; flex-wrap:wrap;">
           <button type="button" class="gold-btn" onclick="adminGiftBitsToPlayer()">🪙 Gift Bits aan Speler</button>
           <button type="button" class="equipped-btn" onclick="adminGiftToFriend()">🎁 Gift Krijger aan Speler</button>
-          <button type="button" class="secondary" onclick="adminGiveBitsToSelf()">💰 +5000 Bits Voor Mij</button>
+          <button type="button" class="secondary" onclick="adminGiftDustToPlayer()">✨ Gift Sterrenstof</button>
           <button type="button" class="violet-btn" onclick="adminUnlockAllForSelf()">👑 Ontgrendel Alles Voor Mij</button>
         </div>
       </div>
 
-      <!-- 2. TOESCHOUWER MODUS & ARENA ACTIES -->
+      <!-- 2. TOESCHOUWER MODUS & ARENA LIVE TOOLS -->
       <div class="admin-section">
-        <h3>👁️ Toekijken in Gevecht & Arena Acties</h3>
-        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <h3>👁️ Toekijken in Gevecht & Live Arena Controls</h3>
+        <div style="display:flex; gap:6px; flex-wrap:wrap;">
           <button type="button" class="gold-btn" onclick="startSpectatorMode()">👁️ Start Onzichtbaar Toekijken</button>
           <button type="button" class="secondary" onclick="stopSpectatorMode()">Stop Toekijken</button>
-          <button type="button" class="secondary" onclick="if(inGame){ spawnPowerUpCrate(); showToast('📦 Extra Power-Up gespawnd!'); } else { showToast('⚠️ Start eerst een potje!'); }">📦 Spawn Power-Up Krat</button>
+          <button type="button" class="secondary" onclick="adminSpawnPowerUpNow()">📦 Spawn Power-Up Krat</button>
+          <button type="button" class="secondary" onclick="adminHealSelfInMatch()">❤️ Volle HP + Super (In Gevecht)</button>
         </div>
       </div>
 
-      <!-- 3. SPELERS BANNEN / UNBANNEN & ONLINE OVERZICHT (SNEL SELECTEREN VOOR GIFTS) -->
+      <!-- 3. SPELERS BANNEN / UNBANNEN & ONLINE OVERZICHT -->
       <div class="admin-section">
         <h3>🔨 Spelers Beheren, Snel Giften & Bannen</h3>
         <div style="display:flex; gap:6px; margin-bottom:8px;">
@@ -1172,7 +1039,7 @@
 
 <script>
   // =========================================================================
-  // 🎵 WEB AUDIO SYNTHESIZER & MELDINGSGELUID
+  // 🎵 AUDIO ENGINE
   // =========================================================================
   let audioCtx = null;
   let audioEnabled = true;
@@ -1237,44 +1104,41 @@
   setInterval(() => {
     if (!audioEnabled || !audioCtx || audioCtx.state !== 'running') return;
     if (!inGame) {
-      const note = LOBBY_MELODY[musicStep % LOBBY_MELODY.length];
-      playSynthTone(note, 'sine', 0.36, 0.032);
+      playSynthTone(LOBBY_MELODY[musicStep % LOBBY_MELODY.length], 'sine', 0.36, 0.032);
     } else {
-      const bass = BATTLE_BASS[musicStep % BATTLE_BASS.length];
-      const lead = BATTLE_LEAD[musicStep % BATTLE_LEAD.length];
-      playSynthTone(bass, 'sawtooth', 0.18, 0.045);
-      if (musicStep % 2 === 0) playSynthTone(lead, 'square', 0.15, 0.03);
+      playSynthTone(BATTLE_BASS[musicStep % BATTLE_BASS.length], 'sawtooth', 0.18, 0.045);
+      if (musicStep % 2 === 0) playSynthTone(BATTLE_LEAD[musicStep % BATTLE_LEAD.length], 'square', 0.15, 0.03);
     }
     musicStep++;
   }, 240);
 
   // =========================================================================
-  // ⭐ ALLE 22 KRIJGERS (INCLUSIEF HIMIKO TOGA) & EXCLUSIEVE ADMIN ⭐
+  // ⭐ ALLE 22 KRIJGERS (INCLUSIEF HIMIKO TOGA) & ADMIN CONFIG ⭐
   // =========================================================================
   const UPDATE_ZONE = {
     exclusieveAdminNaam: "Arnouts(ADMIN)",
     adminWachtwoord: "MAKER2026",
     krijgers: {
-      NIGHTSTALKER:     { naam: "NIGHTSTALKER",     prijs: 0,     rarity: "blue",   kleur: "#38bdf8", donker: "#0c4a6e", oogKleur: "#ffffff", hp: 180, snelheid: 9.0,  wapen: "ABYSS",          superId: "SHADOW_NOVA",     superNaam: "Shadow Nova (8-Richtingen)",      accessoire: "HAAR_BRIL",     sub: "Zeldzaam Starter" },
-      BLADE_RUNNER:     { naam: "BLADE RUNNER",     prijs: 250,   rarity: "blue",   kleur: "#06d6a0", donker: "#065f46", oogKleur: "#00f2fe", hp: 195, snelheid: 9.4,  wapen: "BLADE",          superId: "BLADE_DASH",      superNaam: "Cyber Dash (Dash + Slag)",        accessoire: "HELM_VIZIER",   sub: "Zeldzaam Snel" },
-      THUNDER_GOD:      { naam: "THUNDER GOD",      prijs: 380,   rarity: "blue",   kleur: "#3b82f6", donker: "#1e3a8a", oogKleur: "#fef08a", hp: 205, snelheid: 9.8,  wapen: "LIGHTNING",      superId: "THUNDER_STORM",   superNaam: "Chain Lightning (Bliksem)",       accessoire: "THUNDER_CAPE",  sub: "Zeldzaam Bliksem" },
-      DREADNOUGHT:      { naam: "DREADNOUGHT",      prijs: 450,   rarity: "purple", kleur: "#9d4edd", donker: "#3c096c", oogKleur: "#ffbe0b", hp: 245, snelheid: 7.4,  wapen: "SHOTGUN",        superId: "VOID_BARRAGE",    superNaam: "Void Barrage (7 Kogels)",         accessoire: "PUNTMUTS",      sub: "Episch Tank" },
-      VOID_WRAITH:      { naam: "VOID WRAITH",      prijs: 650,   rarity: "purple", kleur: "#c084fc", donker: "#581c87", oogKleur: "#ff2a5f", hp: 185, snelheid: 9.2,  wapen: "SNIPER",         superId: "PIERCING_RAIL",   superNaam: "Railgun Beam (95 Dmg)",           accessoire: "VLAM_BRIL",     sub: "Episch Sniper" },
-      CYBER_NINJA:      { naam: "CYBER NINJA",      prijs: 750,   rarity: "purple", kleur: "#10b981", donker: "#064e3b", oogKleur: "#34d399", hp: 195, snelheid: 10.2, wapen: "BLADE",          superId: "SHURIKEN_RING",   superNaam: "Shuriken Ring (10 Sterren)",      accessoire: "HELM_VIZIER",   sub: "Episch Bliksem" },
-      VENOM_VIPER:      { naam: "VENOM VIPER",      prijs: 790,   rarity: "purple", kleur: "#84cc16", donker: "#365314", oogKleur: "#fde047", hp: 200, snelheid: 10.1, wapen: "ACID_FANG",      superId: "TOXIC_CLOUD",     superNaam: "Toxic Cloud (Gif-Explosie)",      accessoire: "VIPER_MASK",    sub: "Episch Gif" },
-      PHANTOM_ASSASSIN: { naam: "PHANTOM ASSASSIN", prijs: 820,   rarity: "purple", kleur: "#6366f1", donker: "#312e81", oogKleur: "#a5b4fc", hp: 190, snelheid: 10.4, wapen: "SNIPER",         superId: "PHANTOM_STRIKE",  superNaam: "Phantom Teleport + Crit",         accessoire: "HAAR_BRIL",     sub: "Episch Schaduw" },
-      HELLBRINGER:      { naam: "HELLBRINGER",      prijs: 900,   rarity: "yellow", kleur: "#ffbe0b", donker: "#78350f", oogKleur: "#fde047", hp: 215, snelheid: 8.6,  wapen: "HELLFIRE",       superId: "FIRE_NOVA",       superNaam: "Hellfire Nova (10 Vuur)",         accessoire: "KROON_BRIL",    sub: "Legendarisch Vuur" },
-      FROST_PRIME:      { naam: "FROST PRIME",      prijs: 1200,  rarity: "yellow", kleur: "#38bdf8", donker: "#0369a1", oogKleur: "#ffffff", hp: 225, snelheid: 8.8,  wapen: "FROST_SMG",      superId: "ABSOLUTE_ZERO",   superNaam: "Absolute Zero (IJs-Vries)",       accessoire: "HAAR_BRIL",     sub: "Legendarisch Ijs" },
-      CHRONO_KNIGHT:    { naam: "CHRONO KNIGHT",    prijs: 1320,  rarity: "yellow", kleur: "#0ea5e9", donker: "#0c4a6e", oogKleur: "#ffbe0b", hp: 240, snelheid: 9.4,  wapen: "TIME_BLADE",     superId: "TIME_FREEZE",     superNaam: "Time Freeze (Tijd-Bevriezing)",   accessoire: "CHRONO_HELM",   sub: "Legendarisch Tijd" },
-      PLASMA_TITAN:     { naam: "PLASMA TITAN",     prijs: 1400,  rarity: "yellow", kleur: "#f59e0b", donker: "#b45309", oogKleur: "#ef4444", hp: 285, snelheid: 7.0,  wapen: "SHOTGUN",        superId: "PLASMA_QUAKE",    superNaam: "Plasma Quake (Schokgolf)",        accessoire: "PUNTMUTS",      sub: "Legendarisch Pantser" },
-      INFERNO_GOLEM:    { naam: "INFERNO GOLEM",    prijs: 1550,  rarity: "yellow", kleur: "#ea580c", donker: "#7c2d12", oogKleur: "#fef08a", hp: 310, snelheid: 6.9,  wapen: "HELLFIRE",       superId: "METEOR_NOVA",     superNaam: "Meteor Nova (12 Vuur)",           accessoire: "VLAM_BRIL",     sub: "Legendarisch Reus" },
-      SHADOW_KING:      { naam: "SHADOW KING",      prijs: 1600,  rarity: "red",    kleur: "#ff2a5f", donker: "#881337", oogKleur: "#ffffff", hp: 240, snelheid: 9.1,  wapen: "DUAL",           superId: "ROYAL_VOLLEY",    superNaam: "Royal Volley (12 Kroon)",         accessoire: "KROON_BRIL",    sub: "Mythisch OG", badge: "OG", isOG: true },
-      GALAXY_EMPEROR:   { naam: "GALAXY EMPEROR",   prijs: 1950,  rarity: "red",    kleur: "#ec4899", donker: "#831843", oogKleur: "#38bdf8", hp: 255, snelheid: 9.5,  wapen: "DUAL",           superId: "SUPERNOVA",       superNaam: "Supernova (Kosmische Golf)",      accessoire: "KROON_BRIL",    sub: "Mythisch Kosmos", badge: "STAR", isOG: true },
+      NIGHTSTALKER:     { naam: "NIGHTSTALKER",     prijs: 0,     rarity: "blue",   kleur: "#38bdf8", donker: "#0c4a6e", oogKleur: "#ffffff", hp: 180, snelheid: 9.0,  wapen: "ABYSS",          superId: "SHADOW_NOVA",     superNaam: "Shadow Nova (8-Richtingen)",        accessoire: "HAAR_BRIL",     sub: "Zeldzaam Starter" },
+      BLADE_RUNNER:     { naam: "BLADE RUNNER",     prijs: 250,   rarity: "blue",   kleur: "#06d6a0", donker: "#065f46", oogKleur: "#00f2fe", hp: 195, snelheid: 9.4,  wapen: "BLADE",          superId: "BLADE_DASH",      superNaam: "Cyber Dash (Dash + Slag)",          accessoire: "HELM_VIZIER",   sub: "Zeldzaam Snel" },
+      THUNDER_GOD:      { naam: "THUNDER GOD",      prijs: 380,   rarity: "blue",   kleur: "#3b82f6", donker: "#1e3a8a", oogKleur: "#fef08a", hp: 205, snelheid: 9.8,  wapen: "LIGHTNING",      superId: "THUNDER_STORM",   superNaam: "Chain Lightning (Bliksem)",         accessoire: "THUNDER_CAPE",  sub: "Zeldzaam Bliksem" },
+      DREADNOUGHT:      { naam: "DREADNOUGHT",      prijs: 450,   rarity: "purple", kleur: "#9d4edd", donker: "#3c096c", oogKleur: "#ffbe0b", hp: 245, snelheid: 7.4,  wapen: "SHOTGUN",        superId: "VOID_BARRAGE",    superNaam: "Void Barrage (7 Kogels)",           accessoire: "PUNTMUTS",      sub: "Episch Tank" },
+      VOID_WRAITH:      { naam: "VOID WRAITH",      prijs: 650,   rarity: "purple", kleur: "#c084fc", donker: "#581c87", oogKleur: "#ff2a5f", hp: 185, snelheid: 9.2,  wapen: "SNIPER",         superId: "PIERCING_RAIL",   superNaam: "Railgun Beam (95 Dmg)",             accessoire: "VLAM_BRIL",     sub: "Episch Sniper" },
+      CYBER_NINJA:      { naam: "CYBER NINJA",      prijs: 750,   rarity: "purple", kleur: "#10b981", donker: "#064e3b", oogKleur: "#34d399", hp: 195, snelheid: 10.2, wapen: "BLADE",          superId: "SHURIKEN_RING",   superNaam: "Shuriken Ring (10 Sterren)",        accessoire: "HELM_VIZIER",   sub: "Episch Bliksem" },
+      VENOM_VIPER:      { naam: "VENOM VIPER",      prijs: 790,   rarity: "purple", kleur: "#84cc16", donker: "#365314", oogKleur: "#fde047", hp: 200, snelheid: 10.1, wapen: "ACID_FANG",      superId: "TOXIC_CLOUD",     superNaam: "Toxic Cloud (Gif-Explosie)",        accessoire: "VIPER_MASK",    sub: "Episch Gif" },
+      PHANTOM_ASSASSIN: { naam: "PHANTOM ASSASSIN", prijs: 820,   rarity: "purple", kleur: "#6366f1", donker: "#312e81", oogKleur: "#a5b4fc", hp: 190, snelheid: 10.4, wapen: "SNIPER",         superId: "PHANTOM_STRIKE",  superNaam: "Phantom Teleport + Crit",           accessoire: "HAAR_BRIL",     sub: "Episch Schaduw" },
+      HELLBRINGER:      { naam: "HELLBRINGER",      prijs: 900,   rarity: "yellow", kleur: "#ffbe0b", donker: "#78350f", oogKleur: "#fde047", hp: 215, snelheid: 8.6,  wapen: "HELLFIRE",       superId: "FIRE_NOVA",       superNaam: "Hellfire Nova (10 Vuur)",           accessoire: "KROON_BRIL",    sub: "Legendarisch Vuur" },
+      FROST_PRIME:      { naam: "FROST PRIME",      prijs: 1200,  rarity: "yellow", kleur: "#38bdf8", donker: "#0369a1", oogKleur: "#ffffff", hp: 225, snelheid: 8.8,  wapen: "FROST_SMG",      superId: "ABSOLUTE_ZERO",   superNaam: "Absolute Zero (IJs-Vries)",         accessoire: "HAAR_BRIL",     sub: "Legendarisch Ijs" },
+      CHRONO_KNIGHT:    { naam: "CHRONO KNIGHT",    prijs: 1320,  rarity: "yellow", kleur: "#0ea5e9", donker: "#0c4a6e", oogKleur: "#ffbe0b", hp: 240, snelheid: 9.4,  wapen: "TIME_BLADE",     superId: "TIME_FREEZE",     superNaam: "Time Freeze (Tijd-Bevriezing)",     accessoire: "CHRONO_HELM",   sub: "Legendarisch Tijd" },
+      PLASMA_TITAN:     { naam: "PLASMA TITAN",     prijs: 1400,  rarity: "yellow", kleur: "#f59e0b", donker: "#b45309", oogKleur: "#ef4444", hp: 285, snelheid: 7.0,  wapen: "SHOTGUN",        superId: "PLASMA_QUAKE",    superNaam: "Plasma Quake (Schokgolf)",          accessoire: "PUNTMUTS",      sub: "Legendarisch Pantser" },
+      INFERNO_GOLEM:    { naam: "INFERNO GOLEM",    prijs: 1550,  rarity: "yellow", kleur: "#ea580c", donker: "#7c2d12", oogKleur: "#fef08a", hp: 310, snelheid: 6.9,  wapen: "HELLFIRE",       superId: "METEOR_NOVA",     superNaam: "Meteor Nova (12 Vuur)",             accessoire: "VLAM_BRIL",     sub: "Legendarisch Reus" },
+      SHADOW_KING:      { naam: "SHADOW KING",      prijs: 1600,  rarity: "red",    kleur: "#ff2a5f", donker: "#881337", oogKleur: "#ffffff", hp: 240, snelheid: 9.1,  wapen: "DUAL",           superId: "ROYAL_VOLLEY",    superNaam: "Royal Volley (12 Kroon)",           accessoire: "KROON_BRIL",    sub: "Mythisch OG", badge: "OG", isOG: true },
+      GALAXY_EMPEROR:   { naam: "GALAXY EMPEROR",   prijs: 1950,  rarity: "red",    kleur: "#ec4899", donker: "#831843", oogKleur: "#38bdf8", hp: 255, snelheid: 9.5,  wapen: "DUAL",           superId: "SUPERNOVA",       superNaam: "Supernova (Kosmische Golf)",        accessoire: "KROON_BRIL",    sub: "Mythisch Kosmos", badge: "STAR", isOG: true },
       DRAGON_EMPEROR:   { naam: "DRAGON EMPEROR",   prijs: 2100,  rarity: "red",    kleur: "#ef4444", donker: "#7f1d1d", oogKleur: "#fde047", hp: 275, snelheid: 9.6,  wapen: "DRAGON_BREATH",  superId: "DRAGON_METEOR",   superNaam: "Dragon Meteor (14 Vuurballen)",   accessoire: "DRAGON_HORNS",  sub: "Mythisch Draak", badge: "DRAAK", isOG: true },
       HIMIKO_TOGA:      { naam: "HIMIKO TOGA",      prijs: 1850,  rarity: "red",    kleur: "#e11d48", donker: "#881337", oogKleur: "#fde047", hp: 265, snelheid: 9.8,  wapen: "BLOOD_KNIVES",   superId: "TRANSFORM_FRENZY",superNaam: "Transform Frenzy (10 Messen + Heal)",accessoire: "TOGA_MHA",     sub: "League of Villains (MHA)", badge: "MHA", isOG: true },
-      IRON_MAN:         { naam: "IRON MAN",         prijs: 2200,  rarity: "red",    kleur: "#dc2626", donker: "#991b1b", oogKleur: "#38bdf8", hp: 270, snelheid: 9.7,  wapen: "REPULSOR",       superId: "UNIBEAM",         superNaam: "Unibeam Overdrive Laser",         accessoire: "IRON_MAN",      sub: "Genius Avenger (Mark 85)", badge: "STARK", isOG: true },
+      IRON_MAN:         { naam: "IRON MAN",         prijs: 2200,  rarity: "red",    kleur: "#dc2626", donker: "#991b1b", oogKleur: "#38bdf8", hp: 270, snelheid: 9.7,  wapen: "REPULSOR",       superId: "UNIBEAM",         superNaam: "Unibeam Overdrive Laser",           accessoire: "IRON_MAN",      sub: "Genius Avenger (Mark 85)", badge: "STARK", isOG: true },
       SUKUNA:           { naam: "SUKUNA",           prijs: 2500,  rarity: "red",    kleur: "#f8fafc", donker: "#18181b", oogKleur: "#ef4444", hp: 270, snelheid: 9.6,  wapen: "DISMANTLE",      superId: "MALEVOLENT",      superNaam: "Malevolent Shrine (12 Sneden)",   accessoire: "SUKUNA_JJK",    sub: "King of Curses (JJK)", badge: "JJK", isOG: true },
-      GOJO:             { naam: "GOJO",             prijs: 2800,  rarity: "red",    kleur: "#0f172a", donker: "#020617", oogKleur: "#38bdf8", hp: 285, snelheid: 9.9,  wapen: "HOLLOW_PURPLE",  superId: "INFINITE_VOID",   superNaam: "Infinite Void (Stun + Dmg)",      accessoire: "GOJO_JJK",      sub: "The Honored One (JJK)", badge: "JJK", isOG: true },
+      GOJO:             { naam: "GOJO",             prijs: 2800,  rarity: "red",    kleur: "#0f172a", donker: "#020617", oogKleur: "#38bdf8", hp: 285, snelheid: 9.9,  wapen: "HOLLOW_PURPLE",  superId: "INFINITE_VOID",   superNaam: "Infinite Void (Stun + Dmg)",        accessoire: "GOJO_JJK",      sub: "The Honored One (JJK)", badge: "JJK", isOG: true },
       DARK_SANTA:       { naam: "DARK SANTA",       prijs: 9999,  rarity: "red",    kleur: "#dc2626", donker: "#450a0a", oogKleur: "#fef08a", hp: 260, snelheid: 9.2,  wapen: "SNOW_CANNON",    superId: "GIFT_BOMB",       superNaam: "Cadeaubom Explosie",              accessoire: "KERST",         sub: "Limited Geheime Code", badge: "LIMITED", isOG: true, promoOnly: true },
       THE_PANCAKE:      { naam: "THE PANCAKE",      prijs: 9999,  rarity: "red",    kleur: "#d97706", donker: "#78350f", oogKleur: "#fde047", hp: 275, snelheid: 9.5,  wapen: "SYRUP_BLASTER",  superId: "BUTTER_SPLASH",   superNaam: "Butter Splash (12 Stroop-Golven)", accessoire: "PANCAKE_HEAD", sub: "Geheim Pannenkoeken Hoofd", badge: "SECRET", isOG: true, promoOnly: true }
     }
@@ -1284,7 +1148,7 @@
     return !!(profile && profile.loggedIn && profile.name === UPDATE_ZONE.exclusieveAdminNaam);
   }
 
-  const SAVE_KEY = 'SB3D_CLOUD_SESSION_V10';
+  const SAVE_KEY = 'SB3D_CLOUD_SESSION_V11';
   const ACCOUNTS_VAULT_KEY = 'SB3D_LOCAL_ACCOUNTS_VAULT';
   const BANNED_USERS_KEY = 'SB3D_BANNED_USERS_V1';
   const memFallback = {};
@@ -1292,16 +1156,12 @@
 
   let bannedUsersList = [];
   let adminModLogs = [];
-  try {
-    bannedUsersList = JSON.parse(localStorage.getItem(BANNED_USERS_KEY) || '[]');
-  } catch (e) {}
+  try { bannedUsersList = JSON.parse(localStorage.getItem(BANNED_USERS_KEY) || '[]'); } catch (e) {}
 
   function saveBannedUsers() {
     try { localStorage.setItem(BANNED_USERS_KEY, JSON.stringify(bannedUsersList)); } catch (e) {}
     if (client && client.connected) {
-      try {
-        client.publish('shadowbrawl3d_v16/admin/banlist', JSON.stringify(bannedUsersList), { retain: true, qos: 1 });
-      } catch (e) {}
+      try { client.publish('shadowbrawl3d_v16/admin/banlist', JSON.stringify(bannedUsersList), { retain: true, qos: 1 }); } catch (e) {}
     }
   }
 
@@ -1454,7 +1314,17 @@
     document.getElementById('auth-status-msg').style.display = 'none';
   }
 
-  function openAuthScreen() { document.getElementById('auth-modal').style.display = 'flex'; }
+  function openAuthScreen() {
+    document.getElementById('auth-modal').style.display = 'flex';
+  }
+
+  function handleAuthHeaderBtn() {
+    if (profile && profile.loggedIn) {
+      logoutAccount();
+    } else {
+      openAuthScreen();
+    }
+  }
 
   function logoutAccount() {
     saveProfileToCloudAndLocal();
@@ -1462,13 +1332,17 @@
     isSpectating = false;
     document.body.classList.remove('in-battle');
     document.getElementById('admin-btn').style.display = 'none';
+    document.getElementById('auth-header-btn').innerText = '🔑 Inloggen';
+    document.getElementById('name-input').value = '';
     isReady = false;
     profile = createDefaultProfile();
     try { localStorage.removeItem(SAVE_KEY); } catch (e) {}
     document.getElementById('auth-username').value = '';
     document.getElementById('auth-password').value = '';
+    renderWarriorCards();
+    renderFriendsHub();
     openAuthScreen();
-    showToast('🚪 Uitgelogd!');
+    showToast('🚪 Uitgelogd! Log in of maak een account aan.');
   }
 
   function enforceBanIfNeeded() {
@@ -1530,7 +1404,7 @@
           pendingCloudCheck = null;
           finalizeAuthDecision(rawName, pHash, localAccount);
         }
-      }, 1500);
+      }, 1400);
     } else {
       finalizeAuthDecision(rawName, pHash, localAccount);
     }
@@ -1585,6 +1459,7 @@
   function enterLobbyAfterAuth() {
     document.getElementById('auth-modal').style.display = 'none';
     document.getElementById('name-input').value = profile.name;
+    document.getElementById('auth-header-btn').innerText = '🚪 Uitloggen';
     document.getElementById('admin-btn').style.display = isExclusiveAdmin() ? 'inline-block' : 'none';
 
     if (client && client.connected && profile.name) {
@@ -1619,7 +1494,7 @@
       saveProfileToCloudAndLocal();
       renderWarriorCards();
       syncLobbyPresence();
-      showToast('🥞 Geheime krijger THE PANCAKE vrijgespeeld & ge-equipped!');
+      showToast('🥞 Geheime krijger THE PANCAKE vrijgespeeld!');
     } else if (rawCode === 'TOGA' || rawCode === 'HIMIKO') {
       if (!profile.ownedWarriors.includes('HIMIKO_TOGA')) profile.ownedWarriors.push('HIMIKO_TOGA');
       profile.equippedWarrior = 'HIMIKO_TOGA';
@@ -1628,7 +1503,7 @@
       saveProfileToCloudAndLocal();
       renderWarriorCards();
       syncLobbyPresence();
-      showToast('🩸 Himiko Toga vrijgespeeld & ge-equipped!');
+      showToast('🩸 Himiko Toga vrijgespeeld!');
     }
   }
 
@@ -1649,6 +1524,7 @@
   }
 
   function openChatHub(directFriend = null) {
+    if (!profile.loggedIn) { openAuthScreen(); return; }
     if (directFriend) activeChatTarget = directFriend;
     document.getElementById('chat-modal').style.display = 'flex';
     document.getElementById('chat-notif').style.display = 'none';
@@ -2068,6 +1944,7 @@
   }
 
   function addFriendFromSearch() {
+    if (!profile.loggedIn) { openAuthScreen(); return; }
     const input = document.getElementById('friend-search');
     const targetName = input.value.trim();
     if (!targetName) { showToast('⚠️ Typ eerst een accountnaam!'); return; }
@@ -2213,3 +2090,1459 @@
     profile.upgrades[previewWarrior] = w.lvl + 1;
     playSFX('POWERUP');
     saveProfileToCloudAndLocal();
+    renderWarriorCards();
+    showToast(`⚡ ${w.naam} geüpgraded naar Level ${w.lvl + 1}!`);
+  }
+
+  function renderWarriorCards() {
+    const keys = Object.keys(UPDATE_ZONE.krijgers);
+    document.getElementById('warrior-count-header').innerText = `Krijgers (${keys.length}) & Squad Podium`;
+    const grid = document.getElementById('warrior-grid');
+    grid.innerHTML = '';
+
+    const eqStats = getWarriorStats(profile.equippedWarrior);
+    document.getElementById('equipped-header').innerText = `Equipped: ${eqStats.naam} (Lvl ${eqStats.lvl})`;
+
+    keys.forEach(k => {
+      const w = getWarriorStats(k);
+      const owned = profile.ownedWarriors.includes(k);
+      const isEq = profile.equippedWarrior === k;
+      const isPrev = previewWarrior === k;
+      const card = document.createElement('div');
+      card.className = `w-card rarity-${w.rarity}` + (isPrev ? ' previewing' : '') + (isEq ? ' equipped' : '');
+      card.onclick = () => selectPreviewWarrior(k);
+      card.innerHTML = `
+        ${isEq ? `<div class="eq-tag">EQUIPPED</div>` : ''}
+        ${w.badge ? `<div class="w-tag">${w.badge}</div>` : ''}
+        <div class="w-orb" style="background:${w.kleur};"></div>
+        <strong>${w.naam}</strong>
+        <span>${owned ? `Lvl ${w.lvl} (${w.maxHp}HP)` : (w.promoOnly ? '🔒 Geheime Code' : `🪙 ${w.prijs}`)}</span>
+      `;
+      grid.appendChild(card);
+    });
+
+    const w = getWarriorStats(previewWarrior);
+    const owned = profile.ownedWarriors.includes(previewWarrior);
+    const isEq = profile.equippedWarrior === previewWarrior;
+
+    document.getElementById('sc-name').innerText = w.naam;
+    document.getElementById('sc-name').style.color = w.kleur;
+    document.getElementById('sc-weapon').innerText = `Wapen: ${w.wapen} • HP: ${w.maxHp} • Lvl ${w.lvl}`;
+    document.getElementById('sc-super').innerText = `⚡ Super: ${w.superNaam}`;
+
+    const upBtn = document.getElementById('up-btn');
+    upBtn.style.display = owned ? 'inline-block' : 'none';
+    upBtn.innerText = `⚡ UPGRADE (🪙 ${w.upgradeCost})`;
+
+    const eqBtn = document.getElementById('equip-btn');
+    if (isEq) {
+      eqBtn.className = 'equipped-btn';
+      eqBtn.innerText = '✅ GE-EQUIPPED';
+    } else if (owned) {
+      eqBtn.className = 'gold-btn';
+      eqBtn.innerText = 'EQUIP KRIJGER';
+    } else if (w.promoOnly) {
+      eqBtn.className = 'secondary';
+      eqBtn.innerText = '🔒 CODE';
+    } else {
+      eqBtn.className = 'gold-btn';
+      eqBtn.innerText = `KOOP (🪙 ${w.prijs})`;
+    }
+    updateLobbyPlayButton();
+  }
+
+  function selectMap(m) {
+    selectedMap = m;
+    ['GRAS', 'KERST', 'WOESTIJN', 'VULKAAN', 'SNOEP', 'CYBER', 'TEMPEL', 'BOS'].forEach(id => {
+      const btn = document.getElementById('map-' + id);
+      if (btn) btn.classList.toggle('active', id === m);
+    });
+    if (isReady) { isReady = false; }
+    syncLobbyPresence();
+    updateLobbyPlayButton();
+  }
+
+  function selectGameMode(mode) {
+    selectedMode = mode;
+    ['SOLO', 'KROON', 'REACTOR', 'ECLIPSE', '1V1', '1V1V1', '2V1', '3V3'].forEach(m => {
+      const btn = document.getElementById('mode-' + m);
+      if (btn) btn.classList.toggle('active', m === mode);
+    });
+    if (isReady) { isReady = false; }
+    syncLobbyPresence();
+    updateLobbyPlayButton();
+  }
+
+  // ==========================================
+  // GEDETAILLEERDE 3D SKINS & GEZICHTEN
+  // ==========================================
+  function drawDetailedCharacter3D(ctx, sx, sy, radius, wData, angle, walkPhase, nameTag, hp, maxHp, isInBush, isStunned = false) {
+    ctx.save();
+    if (isInBush) ctx.globalAlpha = 0.42;
+
+    const bob = Math.sin(walkPhase) * 3.0;
+
+    ctx.fillStyle = 'rgba(0,0,0,0.45)';
+    ctx.beginPath();
+    ctx.ellipse(sx, sy + 10, radius * 1.1, radius * 0.65, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.strokeStyle = isStunned ? '#a855f7' : wData.kleur;
+    ctx.lineWidth = 2.5;
+    ctx.beginPath();
+    ctx.ellipse(sx, sy + 8, radius * 1.25, radius * 0.72, 0, 0, Math.PI * 2);
+    ctx.stroke();
+
+    if (wData.accessoire === 'THUNDER_CAPE' || wData.accessoire === 'SUKUNA_JJK' || wData.accessoire === 'GOJO_JJK' || wData.accessoire === 'TOGA_MHA') {
+      ctx.fillStyle = wData.accessoire === 'THUNDER_CAPE' ? '#dc2626' : (wData.accessoire === 'SUKUNA_JJK' ? '#f8fafc' : (wData.accessoire === 'TOGA_MHA' ? '#d4a373' : '#0f172a'));
+      ctx.beginPath();
+      ctx.moveTo(sx - radius * 0.9, sy - 6 + bob);
+      ctx.lineTo(sx + radius * 0.9, sy - 6 + bob);
+      ctx.lineTo(sx + radius * 1.15, sy + 12 + bob);
+      ctx.lineTo(sx - radius * 1.15, sy + 12 + bob);
+      ctx.closePath();
+      ctx.fill();
+    }
+
+    const bodyGrad = ctx.createRadialGradient(sx - 5, sy - 10 + bob, 2, sx, sy - 4 + bob, radius * 1.25);
+    bodyGrad.addColorStop(0, wData.kleur);
+    bodyGrad.addColorStop(1, wData.donker);
+    ctx.fillStyle = bodyGrad;
+    ctx.beginPath();
+    ctx.arc(sx, sy - 4 + bob, radius, 0, Math.PI * 2);
+    ctx.fill();
+
+    if (wData.accessoire === 'TOGA_MHA') {
+      ctx.fillStyle = '#fef3c7';
+      ctx.beginPath();
+      ctx.arc(sx, sy - 17 + bob, radius * 0.64, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = '#1e293b';
+      ctx.beginPath();
+      ctx.moveTo(sx - 6, sy - 7 + bob); ctx.lineTo(sx + 6, sy - 7 + bob); ctx.lineTo(sx, sy + 2 + bob);
+      ctx.closePath(); ctx.fill();
+      ctx.fillStyle = '#e11d48';
+      ctx.beginPath();
+      ctx.moveTo(sx - 2, sy - 7 + bob); ctx.lineTo(sx + 2, sy - 7 + bob); ctx.lineTo(sx, sy + 4 + bob);
+      ctx.closePath(); ctx.fill();
+      ctx.fillStyle = '#facc15';
+      ctx.beginPath(); ctx.arc(sx - 12, sy - 23 + bob, 6.5, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.arc(sx + 12, sy - 23 + bob, 6.5, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.arc(sx, sy - 24 + bob, radius * 0.68, Math.PI, 0); ctx.fill();
+    } else if (wData.accessoire === 'IRON_MAN') {
+      ctx.fillStyle = '#fbbf24';
+      ctx.beginPath();
+      ctx.ellipse(sx, sy - 14 + bob, radius * 0.62, radius * 0.72, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = '#991b1b';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+      ctx.fillStyle = '#38bdf8';
+      ctx.beginPath();
+      ctx.arc(sx, sy - 2 + bob, 4.5, 0, Math.PI * 2);
+      ctx.fill();
+    } else if (wData.accessoire === 'SUKUNA_JJK') {
+      ctx.fillStyle = '#fde68a';
+      ctx.beginPath();
+      ctx.arc(sx, sy - 16 + bob, radius * 0.64, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = '#fb7185';
+      ctx.beginPath();
+      ctx.moveTo(sx - 12, sy - 20 + bob); ctx.lineTo(sx - 7, sy - 30 + bob); ctx.lineTo(sx - 2, sy - 22 + bob);
+      ctx.lineTo(sx + 2, sy - 32 + bob); ctx.lineTo(sx + 7, sy - 22 + bob); ctx.lineTo(sx + 12, sy - 29 + bob);
+      ctx.lineTo(sx + 13, sy - 18 + bob);
+      ctx.closePath(); ctx.fill();
+      ctx.fillStyle = '#dc2626';
+      ctx.fillRect(sx - 11, sy + 1 + bob, 22, 4);
+    } else if (wData.accessoire === 'GOJO_JJK') {
+      ctx.fillStyle = '#fef3c7';
+      ctx.beginPath();
+      ctx.arc(sx, sy - 16 + bob, radius * 0.64, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = '#020617';
+      ctx.fillRect(sx - 11, sy - 19 + bob, 22, 6);
+      ctx.fillStyle = '#ffffff';
+      ctx.beginPath();
+      ctx.moveTo(sx - 12, sy - 19 + bob); ctx.lineTo(sx - 8, sy - 32 + bob); ctx.lineTo(sx - 3, sy - 22 + bob);
+      ctx.lineTo(sx, sy - 34 + bob); ctx.lineTo(sx + 4, sy - 22 + bob); ctx.lineTo(sx + 9, sy - 31 + bob);
+      ctx.lineTo(sx + 12, sy - 19 + bob);
+      ctx.closePath(); ctx.fill();
+    } else if (wData.accessoire === 'PANCAKE_HEAD') {
+      ctx.fillStyle = '#b45309';
+      ctx.beginPath(); ctx.ellipse(sx, sy - 13 + bob, radius * 0.85, 5, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#d97706';
+      ctx.beginPath(); ctx.ellipse(sx, sy - 17 + bob, radius * 0.82, 5, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#f59e0b';
+      ctx.beginPath(); ctx.ellipse(sx, sy - 21 + bob, radius * 0.78, 5, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#fef08a';
+      ctx.fillRect(sx - 5, sy - 25 + bob, 10, 4);
+    } else {
+      ctx.fillStyle = wData.donker;
+      ctx.beginPath();
+      ctx.arc(sx, sy - 16 + bob, radius * 0.64, 0, Math.PI * 2);
+      ctx.fill();
+
+      if (wData.accessoire === 'KROON_BRIL') {
+        ctx.fillStyle = '#ffbe0b';
+        ctx.beginPath();
+        ctx.moveTo(sx - 9, sy - 23 + bob); ctx.lineTo(sx - 9, sy - 30 + bob); ctx.lineTo(sx - 4, sy - 25 + bob);
+        ctx.lineTo(sx, sy - 32 + bob); ctx.lineTo(sx + 4, sy - 25 + bob); ctx.lineTo(sx + 9, sy - 30 + bob);
+        ctx.lineTo(sx + 9, sy - 23 + bob);
+        ctx.closePath(); ctx.fill();
+      } else if (wData.accessoire === 'DRAGON_HORNS') {
+        ctx.fillStyle = '#fde047';
+        ctx.beginPath();
+        ctx.moveTo(sx - 7, sy - 22 + bob); ctx.lineTo(sx - 13, sy - 33 + bob); ctx.lineTo(sx - 2, sy - 24 + bob);
+        ctx.moveTo(sx + 7, sy - 22 + bob); ctx.lineTo(sx + 13, sy - 33 + bob); ctx.lineTo(sx + 2, sy - 24 + bob);
+        ctx.fill();
+      } else if (wData.accessoire === 'KERST') {
+        ctx.fillStyle = '#ef4444';
+        ctx.beginPath();
+        ctx.moveTo(sx - 11, sy - 21 + bob); ctx.lineTo(sx, sy - 36 + bob); ctx.lineTo(sx + 11, sy - 21 + bob);
+        ctx.fill();
+        ctx.fillStyle = '#fff';
+        ctx.beginPath(); ctx.arc(sx, sy - 36 + bob, 3.5, 0, Math.PI * 2); ctx.fill();
+      }
+    }
+
+    const eyeOffsetX = Math.cos(angle) * 4;
+    const eyeOffsetY = Math.sin(angle) * 2.5;
+    ctx.fillStyle = wData.oogKleur || '#ffffff';
+    ctx.beginPath();
+    ctx.arc(sx - 4 + eyeOffsetX, sy - 16 + eyeOffsetY + bob, 2.3, 0, Math.PI * 2);
+    ctx.arc(sx + 4 + eyeOffsetX, sy - 16 + eyeOffsetY + bob, 2.3, 0, Math.PI * 2);
+    ctx.fill();
+
+    if (nameTag) {
+      ctx.font = 'bold 11px Segoe UI';
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#ffffff';
+      ctx.fillText(nameTag, sx, sy - 36);
+      if (maxHp > 0) {
+        const bw = 38;
+        ctx.fillStyle = 'rgba(0,0,0,0.75)';
+        ctx.fillRect(sx - bw / 2, sy - 32, bw, 4);
+        ctx.fillStyle = hp > maxHp * 0.4 ? '#06d6a0' : '#ff2a5f';
+        ctx.fillRect(sx - bw / 2, sy - 32, bw * Math.max(0, hp / maxHp), 4);
+      }
+    }
+    ctx.restore();
+  }
+
+  let podiumAnim = 0;
+  function drawSquadPodium() {
+    const pCanvas = document.getElementById('squad-preview');
+    if (!pCanvas) return;
+    const pCtx = pCanvas.getContext('2d');
+    pCtx.clearRect(0, 0, pCanvas.width, pCanvas.height);
+    podiumAnim += 0.05;
+
+    const members = getSquadMembers();
+    const displayList = members.length > 0 ? members : [{ id: MY_ID, name: profile.name || 'Jij', warrior: profile.equippedWarrior, ready: isReady }];
+
+    const spacing = pCanvas.width / (displayList.length + 1);
+    displayList.forEach((m, idx) => {
+      const px = spacing * (idx + 1);
+      const py = 62;
+      const wKey = (m.id === MY_ID) ? previewWarrior : (m.warrior || firstKey);
+      const wData = getWarriorStats(wKey);
+
+      pCtx.fillStyle = 'rgba(6, 214, 160, 0.16)';
+      pCtx.beginPath();
+      pCtx.ellipse(px, py + 11, 30, 10, 0, 0, Math.PI * 2);
+      pCtx.fill();
+
+      drawDetailedCharacter3D(pCtx, px, py, 14, wData, Math.PI / 2, podiumAnim + idx, m.name, 0, 0, false);
+
+      if (displayList.length > 1) {
+        pCtx.font = 'bold 10px Segoe UI';
+        pCtx.textAlign = 'center';
+        pCtx.fillStyle = m.ready ? '#06d6a0' : '#ffbe0b';
+        pCtx.fillText(m.ready ? '✅ KLAAR' : '⏳ WACHT', px, py + 24);
+      }
+    });
+  }
+  setInterval(drawSquadPodium, 45);
+
+  // =========================================================================
+  // 🎮 3D ARENA ENGINE + WERKENDE POWER-UPS + SLIMME AI BOTS 🎮
+  // =========================================================================
+  const canvas = document.getElementById('arena3d');
+  const ctx = canvas.getContext('2d');
+
+  let inGame = false;
+  let isSpectating = false;
+  let spectatorTargetIdx = 0;
+  let camAngle = 0;
+  let worldSize = 1950;
+  let entities = {};
+  let bullets = [];
+  let powerUps = [];
+  let bushes = [];
+  let obstacles = [];
+  let floatingTexts = [];
+  let matchTimer = 90;
+  let roundScores = { team1: 0, team2: 0, round: 1 };
+  let roundPauseTimer = 0;
+
+  const keys = {};
+  let joyVec = { x: 0, y: 0 };
+  let isShooting = false;
+
+  function resizeArenaCanvas() {
+    const box = document.getElementById('viewport-box');
+    if (!box) return;
+    canvas.width = box.clientWidth || 800;
+    canvas.height = box.clientHeight || 520;
+  }
+  window.addEventListener('resize', resizeArenaCanvas);
+
+  function rotateCameraAngle() {
+    camAngle += Math.PI / 4;
+    showToast('🎥 Camerahoek gedraaid!');
+  }
+
+  window.addEventListener('keydown', e => {
+    keys[e.code] = true;
+    if (e.code === 'KeyQ') camAngle -= 0.25;
+    if (e.code === 'KeyE') camAngle += 0.25;
+    if (e.code === 'Space' && inGame && !isSpectating) firePrimaryWeapon(entities[MY_ID]);
+    if ((e.code === 'ShiftLeft' || e.code === 'KeyF') && inGame && !isSpectating) triggerSuperAbility(entities[MY_ID]);
+  });
+  window.addEventListener('keyup', e => { keys[e.code] = false; });
+
+  const joyBase = document.getElementById('joy-base');
+  const joyKnob = document.getElementById('joy-knob');
+  let joyTouchId = null;
+
+  joyBase.addEventListener('touchstart', e => {
+    e.preventDefault();
+    const t = e.changedTouches[0];
+    joyTouchId = t.identifier;
+    updateJoyMove(t.clientX, t.clientY);
+  }, { passive: false });
+
+  joyBase.addEventListener('touchmove', e => {
+    e.preventDefault();
+    for (let t of e.changedTouches) {
+      if (t.identifier === joyTouchId) updateJoyMove(t.clientX, t.clientY);
+    }
+  }, { passive: false });
+
+  joyBase.addEventListener('touchend', e => {
+    for (let t of e.changedTouches) {
+      if (t.identifier === joyTouchId) {
+        joyTouchId = null;
+        joyVec = { x: 0, y: 0 };
+        joyKnob.style.transform = 'translate(0px, 0px)';
+      }
+    }
+  });
+
+  function updateJoyMove(cx, cy) {
+    const rect = joyBase.getBoundingClientRect();
+    const centerX = rect.left + rect.width / 2;
+    const centerY = rect.top + rect.height / 2;
+    const dx = cx - centerX;
+    const dy = cy - centerY;
+    const maxR = rect.width * 0.36;
+    const dist = Math.hypot(dx, dy);
+    const clamped = Math.min(dist, maxR);
+    const ang = Math.atan2(dy, dx);
+    const kx = Math.cos(ang) * clamped;
+    const ky = Math.sin(ang) * clamped;
+    joyKnob.style.transform = `translate(${kx}px, ${ky}px)`;
+    joyVec = dist > 5 ? { x: Math.cos(ang), y: Math.sin(ang) } : { x: 0, y: 0 };
+  }
+
+  const shootBtn = document.getElementById('shoot-btn');
+  shootBtn.addEventListener('touchstart', e => { e.preventDefault(); isShooting = true; if (inGame && !isSpectating) firePrimaryWeapon(entities[MY_ID]); }, { passive: false });
+  shootBtn.addEventListener('touchend', () => { isShooting = false; });
+  shootBtn.addEventListener('mousedown', () => { isShooting = true; if (inGame && !isSpectating) firePrimaryWeapon(entities[MY_ID]); });
+  shootBtn.addEventListener('mouseup', () => { isShooting = false; });
+
+  const superBtn = document.getElementById('super-btn');
+  superBtn.addEventListener('touchstart', e => { e.preventDefault(); if (inGame && !isSpectating) triggerSuperAbility(entities[MY_ID]); }, { passive: false });
+  superBtn.addEventListener('click', () => { if (inGame && !isSpectating) triggerSuperAbility(entities[MY_ID]); });
+
+  function worldToIso(wx, wy, camX, camY) {
+    const dx = wx - camX;
+    const dy = wy - camY;
+    const cos = Math.cos(camAngle);
+    const sin = Math.sin(camAngle);
+    const rx = dx * cos - dy * sin;
+    const ry = dx * sin + dy * cos;
+    return {
+      x: canvas.width / 2 + (rx - ry) * 0.72,
+      y: canvas.height / 2 + (rx + ry) * 0.42
+    };
+  }
+
+  function spawnFloatingText(x, y, text, color = '#ff2a5f') {
+    floatingTexts.push({ x, y, text, color, life: 48 });
+  }
+
+  // =========================================================================
+  // 📦 POWER-UP SYSTEEM (HEAL, SPEED, DAMAGE, SUPER)
+  // =========================================================================
+  const POWERUP_TYPES = [
+    { type: 'HEAL',   icon: '❤️', label: '+75 HP',     color: '#06d6a0' },
+    { type: 'SPEED',  icon: '⚡', label: 'SNELHEID!',  color: '#00f2fe' },
+    { type: 'DAMAGE', icon: '🔥', label: '2X SCHADE!', color: '#ff2a5f' },
+    { type: 'SUPER',  icon: '🌟', label: '+50% SUPER', color: '#ffbe0b' }
+  ];
+
+  function spawnPowerUpCrate(customX = null, customY = null) {
+    if (powerUps.length >= 12) return;
+    const half = worldSize / 2 - 140;
+    const pick = POWERUP_TYPES[Math.floor(Math.random() * POWERUP_TYPES.length)];
+    powerUps.push({
+      id: 'pu_' + Math.random().toString(36).substr(2, 6),
+      x: customX !== null ? customX : (Math.random() * 2 - 1) * half,
+      y: customY !== null ? customY : (Math.random() * 2 - 1) * half,
+      ...pick,
+      bobPhase: Math.random() * 6
+    });
+  }
+
+  function applyPowerUpToEntity(ent, pu) {
+    if (!ent || !ent.alive) return;
+    if (!ent.buffs) ent.buffs = { speedTimer: 0, dmgTimer: 0 };
+
+    if (pu.type === 'HEAL') {
+      ent.hp = Math.min(ent.maxHp, ent.hp + 75);
+    } else if (pu.type === 'SPEED') {
+      ent.buffs.speedTimer = 480;
+    } else if (pu.type === 'DAMAGE') {
+      ent.buffs.dmgTimer = 480;
+    } else if (pu.type === 'SUPER') {
+      ent.superCharge = Math.min(100, ent.superCharge + 50);
+    }
+    spawnFloatingText(ent.x, ent.y - 34, `${pu.icon} ${pu.label}`, pu.color);
+    if (ent.id === MY_ID) {
+      playSFX('POWERUP');
+      showToast(`${pu.icon} Power-Up opgepakt: ${pu.label}!`);
+    }
+  }
+
+  function updateActiveBuffsHUD(me) {
+    const bar = document.getElementById('active-buffs-bar');
+    if (!bar) return;
+    if (!me || !me.alive || isSpectating) {
+      bar.innerHTML = '';
+      return;
+    }
+    let html = '';
+    if (me.buffs && me.buffs.speedTimer > 0) {
+      html += `<span class="buff-badge" style="border-color:#00f2fe; color:#00f2fe;">⚡ Snelheid (${Math.ceil(me.buffs.speedTimer / 60)}s)</span>`;
+    }
+    if (me.buffs && me.buffs.dmgTimer > 0) {
+      html += `<span class="buff-badge" style="border-color:#ff2a5f; color:#ff2a5f;">🔥 2x Schade (${Math.ceil(me.buffs.dmgTimer / 60)}s)</span>`;
+    }
+    bar.innerHTML = html;
+  }
+
+  function buildArenaMap() {
+    bushes = [];
+    obstacles = [];
+    powerUps = [];
+    const half = worldSize / 2 - 120;
+
+    for (let i = 0; i < 18; i++) {
+      bushes.push({
+        x: (Math.random() * 2 - 1) * half,
+        y: (Math.random() * 2 - 1) * half,
+        r: 55 + Math.random() * 25
+      });
+    }
+    for (let i = 0; i < 14; i++) {
+      const ox = (Math.random() * 2 - 1) * (half - 100);
+      const oy = (Math.random() * 2 - 1) * (half - 100);
+      if (Math.hypot(ox, oy) > 180) {
+        obstacles.push({ x: ox, y: oy, r: 34 });
+      }
+    }
+    spawnPowerUpCrate(-280, 240);
+    for (let i = 0; i < 6; i++) {
+      spawnPowerUpCrate();
+    }
+  }
+
+  function createFighterEntity(id, name, wKey, x, y, team, isBot = false) {
+    const stats = getWarriorStats(wKey);
+    return {
+      id,
+      name,
+      wKey,
+      stats,
+      x,
+      y,
+      vx: 0,
+      vy: 0,
+      angle: 0,
+      walkPhase: Math.random() * 6,
+      hp: stats.maxHp,
+      maxHp: stats.maxHp,
+      superCharge: 0,
+      score: 0,
+      team,
+      isBot,
+      alive: true,
+      shootCd: 0,
+      stunTimer: 0,
+      buffs: { speedTimer: 0, dmgTimer: 0 },
+      aiStrafeDir: Math.random() < 0.5 ? 1 : -1,
+      aiChangeTimer: 30 + Math.floor(Math.random() * 60),
+      aiTargetId: null,
+      aiRetargetTimer: 0
+    };
+  }
+
+  function startMatchNow(fromSquad = false, spectateOnly = false) {
+    unlockAudioContext();
+    closeModals();
+    document.getElementById('join-overlay').style.display = 'none';
+    document.body.classList.add('in-battle');
+    resizeArenaCanvas();
+
+    inGame = true;
+    isSpectating = spectateOnly;
+    spectatorTargetIdx = 0;
+    document.getElementById('spectator-banner').style.display = isSpectating ? 'flex' : 'none';
+
+    bullets = [];
+    floatingTexts = [];
+    matchTimer = 90;
+    roundScores = { team1: 0, team2: 0, round: 1 };
+    roundPauseTimer = 0;
+    document.getElementById('round-countdown-overlay').style.display = 'none';
+
+    buildArenaMap();
+    entities = {};
+
+    const members = getSquadMembers();
+    if (!isSpectating) {
+      const myTeam = (selectedMode === '2V1' || selectedMode === '3V3') ? 1 : 0;
+      entities[MY_ID] = createFighterEntity(MY_ID, profile.name || 'Speler', profile.equippedWarrior, -380, 320, myTeam, false);
+    }
+
+    members.forEach((m, idx) => {
+      if (m.id === MY_ID) return;
+      const fTeam = (selectedMode === '2V1' || selectedMode === '3V3') ? 1 : (idx + 1);
+      const sx = -260 + idx * 180;
+      const sy = 360;
+      entities[m.id] = createFighterEntity(m.id, m.name, m.warrior || firstKey, sx, sy, fTeam, false);
+    });
+
+    const aiPool = ['HIMIKO_TOGA', 'GOJO', 'SUKUNA', 'IRON_MAN', 'SHADOW_KING', 'DRAGON_EMPEROR', 'CYBER_NINJA'];
+    let neededBots = selectedMode === '1V1' ? 1 : (selectedMode === '1V1V1' ? 2 : (selectedMode === '2V1' ? 1 : 4));
+    if (isSpectating && neededBots < 4) neededBots = 4;
+
+    const spawnCorners = [
+      { x: 420, y: -380 },
+      { x: -420, y: -380 },
+      { x: 420, y: 360 },
+      { x: 0, y: -440 },
+      { x: -460, y: 40 }
+    ];
+
+    for (let i = 0; i < neededBots; i++) {
+      const botW = aiPool[(i + Math.floor(Math.random() * aiPool.length)) % aiPool.length];
+      const botName = UPDATE_ZONE.krijgers[botW].naam.split(' ')[0] + '_AI';
+      const botId = 'bot_' + i;
+      const bTeam = (selectedMode === '2V1' || selectedMode === '3V3') ? 2 : (10 + i);
+      const pos = spawnCorners[i % spawnCorners.length];
+      entities[botId] = createFighterEntity(botId, botName, botW, pos.x, pos.y, bTeam, true);
+    }
+
+    document.getElementById('mode-hud-tag').innerText = isSpectating ? '👁️ TOESCHOUWER' : selectedMode;
+    syncLobbyPresence();
+  }
+
+  function cycleSpectatorTarget() {
+    const aliveList = Object.values(entities).filter(e => e.alive);
+    if (aliveList.length === 0) return;
+    spectatorTargetIdx = (spectatorTargetIdx + 1) % aliveList.length;
+    showToast(`👁️ Volgt nu: ${aliveList[spectatorTargetIdx].name}`);
+  }
+
+  function openLobby() {
+    inGame = false;
+    isSpectating = false;
+    document.getElementById('spectator-banner').style.display = 'none';
+    document.body.classList.remove('in-battle');
+    isReady = false;
+    document.getElementById('join-overlay').style.display = 'flex';
+    document.getElementById('round-countdown-overlay').style.display = 'none';
+    syncLobbyPresence();
+    updateLobbyPlayButton();
+  }
+
+  function firePrimaryWeapon(attacker) {
+    if (!attacker || !attacker.alive || attacker.shootCd > 0 || attacker.stunTimer > 0 || roundPauseTimer > 0) return;
+
+    let nearest = null;
+    let bestDist = 720;
+    Object.values(entities).forEach(other => {
+      if (!other.alive || other.id === attacker.id) return;
+      if (attacker.team !== 0 && attacker.team === other.team) return;
+      const d = Math.hypot(other.x - attacker.x, other.y - attacker.y);
+      if (d < bestDist) { bestDist = d; nearest = other; }
+    });
+
+    if (nearest) {
+      attacker.angle = Math.atan2(nearest.y - attacker.y, nearest.x - attacker.x);
+    }
+
+    const w = attacker.stats;
+    attacker.shootCd = 23;
+    const dmgPowerMult = (attacker.buffs && attacker.buffs.dmgTimer > 0) ? 1.85 : 1.0;
+    const dmg = Math.round(28 * w.dmgMult * dmgPowerMult);
+
+    if (attacker.id === MY_ID) playSFX('SHOOT_LASER');
+
+    const spreadCount = (w.wapen === 'SHOTGUN' || w.wapen === 'BLOOD_KNIVES') ? 3 : 1;
+    for (let i = 0; i < spreadCount; i++) {
+      const offsetAng = (i - (spreadCount - 1) / 2) * 0.16;
+      const ang = attacker.angle + offsetAng;
+      bullets.push({
+        ownerId: attacker.id,
+        team: attacker.team,
+        x: attacker.x + Math.cos(ang) * 24,
+        y: attacker.y + Math.sin(ang) * 24,
+        vx: Math.cos(ang) * 14.5,
+        vy: Math.sin(ang) * 14.5,
+        dmg: spreadCount > 1 ? Math.round(dmg * 0.68) : dmg,
+        color: w.kleur,
+        life: 50
+      });
+    }
+  }
+
+  function triggerSuperAbility(attacker) {
+    if (!attacker || !attacker.alive || attacker.superCharge < 100 || roundPauseTimer > 0) return;
+    attacker.superCharge = 0;
+
+    if (attacker.stats.superId === 'TRANSFORM_FRENZY') {
+      attacker.hp = Math.min(attacker.maxHp, attacker.hp + 75);
+      spawnFloatingText(attacker.x, attacker.y - 38, '🩸 +75 HP TRANSFORM!', '#e11d48');
+    }
+
+    if (attacker.id === MY_ID) {
+      playSFX('SUPER_NOVA');
+      showToast(`⚡ ${attacker.stats.superNaam}!`);
+    }
+
+    const count = 10;
+    const dmgPowerMult = (attacker.buffs && attacker.buffs.dmgTimer > 0) ? 1.85 : 1.0;
+    const dmg = Math.round(45 * attacker.stats.dmgMult * dmgPowerMult);
+    for (let i = 0; i < count; i++) {
+      const ang = (Math.PI * 2 / count) * i;
+      bullets.push({
+        ownerId: attacker.id,
+        team: attacker.team,
+        x: attacker.x + Math.cos(ang) * 28,
+        y: attacker.y + Math.sin(ang) * 28,
+        vx: Math.cos(ang) * 15.5,
+        vy: Math.sin(ang) * 15.5,
+        dmg,
+        color: attacker.stats.superId === 'TRANSFORM_FRENZY' ? '#e11d48' : '#ffbe0b',
+        life: 56,
+        isSuper: true
+      });
+    }
+  }
+
+  // =========================================================================
+  // 🧠 SLIMME AI: VALT OOK ANDERE BOTS/SPELERS AAN + PAKT POWER-UPS OP!
+  // =========================================================================
+  function updateSmartAI(bot) {
+    if (!bot.alive || bot.stunTimer > 0) return;
+
+    bot.aiChangeTimer--;
+    if (bot.aiChangeTimer <= 0) {
+      bot.aiStrafeDir *= -1;
+      bot.aiChangeTimer = 30 + Math.floor(Math.random() * 50);
+    }
+
+    bot.aiRetargetTimer--;
+
+    const validEnemies = Object.values(entities).filter(other => {
+      if (!other.alive || other.id === bot.id) return false;
+      if (bot.team !== 0 && bot.team === other.team) return false;
+      return true;
+    });
+
+    let target = bot.aiTargetId ? validEnemies.find(e => e.id === bot.aiTargetId) : null;
+    if (!target || bot.aiRetargetTimer <= 0) {
+      let bestScore = Infinity;
+      validEnemies.forEach(enemy => {
+        const d = Math.hypot(enemy.x - bot.x, enemy.y - bot.y);
+        const lowHpBonus = (enemy.hp / enemy.maxHp) * 160;
+        const botVsBotRivalry = enemy.isBot ? -80 : 0;
+        const score = d + lowHpBonus + botVsBotRivalry;
+        if (score < bestScore) {
+          bestScore = score;
+          target = enemy;
+        }
+      });
+      bot.aiTargetId = target ? target.id : null;
+      bot.aiRetargetTimer = 60 + Math.floor(Math.random() * 55);
+    }
+
+    let moveX = 0;
+    let moveY = 0;
+
+    let bestPu = null;
+    let bestPuDist = (bot.hp < bot.maxHp * 0.65) ? 460 : 280;
+    for (let pu of powerUps) {
+      const pd = Math.hypot(pu.x - bot.x, pu.y - bot.y);
+      if (pd < bestPuDist) {
+        bestPuDist = pd;
+        bestPu = pu;
+      }
+    }
+
+    if (bestPu) {
+      const puAng = Math.atan2(bestPu.y - bot.y, bestPu.x - bot.x);
+      moveX += Math.cos(puAng) * 1.15;
+      moveY += Math.sin(puAng) * 1.15;
+    }
+
+    if (target) {
+      const minDist = Math.hypot(target.x - bot.x, target.y - bot.y);
+      const angToTarget = Math.atan2(target.y - bot.y, target.x - bot.x);
+      bot.angle = angToTarget;
+
+      if (bot.hp < bot.maxHp * 0.28 && minDist < 340) {
+        moveX -= Math.cos(angToTarget) * 1.1;
+        moveY -= Math.sin(angToTarget) * 1.1;
+      } else if (minDist > 260) {
+        moveX += Math.cos(angToTarget) * 0.9;
+        moveY += Math.sin(angToTarget) * 0.9;
+      } else if (minDist < 155) {
+        moveX -= Math.cos(angToTarget) * 0.85;
+        moveY -= Math.sin(angToTarget) * 0.85;
+      }
+
+      const strafeAng = angToTarget + (Math.PI / 2) * bot.aiStrafeDir;
+      moveX += Math.cos(strafeAng) * 0.85;
+      moveY += Math.sin(strafeAng) * 0.85;
+
+      if (minDist < 560 && bot.shootCd <= 0) firePrimaryWeapon(bot);
+      if (bot.superCharge >= 100 && minDist < 430) triggerSuperAbility(bot);
+    } else {
+      const patrolAng = (Date.now() * 0.001) + bot.aiStrafeDir;
+      moveX += Math.cos(patrolAng);
+      moveY += Math.sin(patrolAng);
+    }
+
+    for (let b of bullets) {
+      if (b.ownerId === bot.id) continue;
+      if (bot.team !== 0 && bot.team === b.team) continue;
+      const bd = Math.hypot(b.x - bot.x, b.y - bot.y);
+      if (bd < 150) {
+        const dodgeAng = Math.atan2(b.vy, b.vx) + (Math.PI / 2) * bot.aiStrafeDir;
+        moveX += Math.cos(dodgeAng) * 1.45;
+        moveY += Math.sin(dodgeAng) * 1.45;
+        break;
+      }
+    }
+
+    const mag = Math.hypot(moveX, moveY) || 1;
+    const speedBuff = (bot.buffs && bot.buffs.speedTimer > 0) ? 1.38 : 1.0;
+    const spd = bot.stats.speed * 0.58 * speedBuff;
+    bot.vx = (moveX / mag) * spd;
+    bot.vy = (moveY / mag) * spd;
+  }
+
+  function moveEntityWithArenaBounds(ent) {
+    if (!ent.alive) return;
+    const half = worldSize / 2 - 40;
+    ent.x = Math.max(-half, Math.min(half, ent.x + ent.vx));
+    ent.y = Math.max(-half, Math.min(half, ent.y + ent.vy));
+
+    for (let ob of obstacles) {
+      const dx = ent.x - ob.x;
+      const dy = ent.y - ob.y;
+      const dist = Math.hypot(dx, dy);
+      const minD = ob.r + 20;
+      if (dist < minD && dist > 0) {
+        ent.x = ob.x + (dx / dist) * minD;
+        ent.y = ob.y + (dy / dist) * minD;
+      }
+    }
+
+    for (let i = powerUps.length - 1; i >= 0; i--) {
+      const pu = powerUps[i];
+      if (Math.hypot(ent.x - pu.x, ent.y - pu.y) < 38) {
+        applyPowerUpToEntity(ent, pu);
+        powerUps.splice(i, 1);
+      }
+    }
+
+    if (Math.hypot(ent.vx, ent.vy) > 0.3) ent.walkPhase += 0.24;
+  }
+
+  function start1v1NextRound(winnerTeam) {
+    if (winnerTeam === 1) roundScores.team1++;
+    else roundScores.team2++;
+
+    if (roundScores.team1 >= 3 || roundScores.team2 >= 3 || roundScores.round >= 4) {
+      finishMatch(roundScores.team1 >= roundScores.team2);
+      return;
+    }
+
+    roundScores.round++;
+    roundPauseTimer = 180;
+    const ov = document.getElementById('round-countdown-overlay');
+    ov.style.display = 'flex';
+    document.getElementById('round-cd-title').innerText = `RONDE ${roundScores.round} START OVER...`;
+    document.getElementById('round-cd-score').innerText = `Stand: ${roundScores.team1} - ${roundScores.team2}`;
+
+    bullets = [];
+    const list = Object.values(entities);
+    list.forEach((e, idx) => {
+      e.alive = true;
+      e.hp = e.maxHp;
+      e.x = idx === 0 ? -240 : 240;
+      e.y = 0;
+    });
+  }
+
+  function finishMatch(didWin) {
+    if (!inGame) return;
+    const wasSpectating = isSpectating;
+    inGame = false;
+    isSpectating = false;
+    document.getElementById('spectator-banner').style.display = 'none';
+    document.body.classList.remove('in-battle');
+
+    if (wasSpectating) {
+      openLobby();
+      showToast('👁️ Toekijken beëindigd.');
+      return;
+    }
+
+    const dustEarned = didWin ? 45 : 15;
+    const bitsEarned = didWin ? 35 : 10;
+    profile.starDust += dustEarned;
+    profile.bits += bitsEarned;
+    saveProfileToCloudAndLocal();
+
+    document.getElementById('me-emoji').innerText = didWin ? '🏆' : '💀';
+    document.getElementById('me-title').innerText = didWin ? 'OVERWINNING!' : 'VERSLAGEN!';
+    document.getElementById('me-sub').innerText = didWin
+      ? 'Je hebt de 3D arena gedomineerd!'
+      : 'Je bent verslagen en teruggestuurd naar de lobby.';
+    document.getElementById('me-dust').innerText = `+${dustEarned} ✨ Sterrenstof`;
+    document.getElementById('me-bits').innerText = `+${bitsEarned} 🪙 Bits`;
+    document.getElementById('match-end-modal').style.display = 'flex';
+  }
+
+  let frameCounter = 0;
+  function gameLoop() {
+    requestAnimationFrame(gameLoop);
+    if (!inGame) return;
+
+    frameCounter++;
+
+    if (roundPauseTimer > 0) {
+      roundPauseTimer--;
+      document.getElementById('round-cd-num').innerText = Math.ceil(roundPauseTimer / 60);
+      if (roundPauseTimer <= 0) document.getElementById('round-countdown-overlay').style.display = 'none';
+      renderArenaScene();
+      return;
+    }
+
+    if (frameCounter % 420 === 0 && powerUps.length < 8) {
+      spawnPowerUpCrate();
+    }
+
+    if (frameCounter % 60 === 0 && matchTimer > 0) {
+      matchTimer--;
+      const mins = Math.floor(matchTimer / 60);
+      const secs = String(matchTimer % 60).padStart(2, '0');
+      document.getElementById('match-timer-tag').innerText = `⏱️ ${mins}:${secs}`;
+      if (matchTimer <= 0) {
+        const me = entities[MY_ID];
+        finishMatch(me && me.alive);
+        return;
+      }
+    }
+
+    const me = entities[MY_ID];
+    if (me && me.alive && !isSpectating) {
+      let ix = joyVec.x;
+      let iy = joyVec.y;
+      if (keys['KeyW'] || keys['ArrowUp']) iy -= 1;
+      if (keys['KeyS'] || keys['ArrowDown']) iy += 1;
+      if (keys['KeyA'] || keys['ArrowLeft']) ix -= 1;
+      if (keys['KeyD'] || keys['ArrowRight']) ix += 1;
+
+      if (Math.hypot(ix, iy) > 0.05) {
+        const isoMoveAng = Math.atan2(iy, ix) - camAngle - Math.PI / 4;
+        const speedBuff = (me.buffs && me.buffs.speedTimer > 0) ? 1.4 : 1.0;
+        const spd = me.stats.speed * 0.62 * speedBuff;
+        me.vx = Math.cos(isoMoveAng) * spd;
+        me.vy = Math.sin(isoMoveAng) * spd;
+        me.angle = isoMoveAng;
+      } else {
+        me.vx = 0;
+        me.vy = 0;
+      }
+      if (isShooting && me.shootCd <= 0) firePrimaryWeapon(me);
+    }
+
+    Object.values(entities).forEach(ent => {
+      if (!ent.alive) return;
+      if (ent.shootCd > 0) ent.shootCd--;
+      if (ent.stunTimer > 0) ent.stunTimer--;
+      if (ent.buffs) {
+        if (ent.buffs.speedTimer > 0) ent.buffs.speedTimer--;
+        if (ent.buffs.dmgTimer > 0) ent.buffs.dmgTimer--;
+      }
+      if (ent.isBot) updateSmartAI(ent);
+      moveEntityWithArenaBounds(ent);
+    });
+
+    for (let i = bullets.length - 1; i >= 0; i--) {
+      const b = bullets[i];
+      b.x += b.vx;
+      b.y += b.vy;
+      b.life--;
+      if (b.life <= 0) { bullets.splice(i, 1); continue; }
+
+      let hit = false;
+      for (let ent of Object.values(entities)) {
+        if (!ent.alive || ent.id === b.ownerId) continue;
+        if (b.team !== 0 && b.team === ent.team) continue;
+
+        if (Math.hypot(ent.x - b.x, ent.y - b.y) < 26) {
+          ent.hp -= b.dmg;
+          spawnFloatingText(ent.x, ent.y - 30, `-${b.dmg}`, '#ff2a5f');
+          if (b.ownerId === MY_ID) playSFX('HIT');
+
+          const shooter = entities[b.ownerId];
+          if (shooter && !b.isSuper) shooter.superCharge = Math.min(100, shooter.superCharge + 22);
+
+          if (ent.hp <= 0) {
+            ent.hp = 0;
+            ent.alive = false;
+            if (shooter) shooter.score += 100;
+            spawnFloatingText(ent.x, ent.y - 45, '💥 K.O.!', '#ffbe0b');
+          }
+          hit = true;
+          break;
+        }
+      }
+      if (hit) bullets.splice(i, 1);
+    }
+
+    const aliveList = Object.values(entities).filter(e => e.alive);
+    document.getElementById('alive-tag').innerText = `👥 Over: ${aliveList.length}`;
+
+    if (me && !isSpectating) {
+      document.getElementById('hp-fill').style.width = `${Math.max(0, (me.hp / me.maxHp) * 100)}%`;
+      document.getElementById('hp-text').innerText = `${Math.ceil(me.hp)} HP`;
+      document.getElementById('super-fill').style.width = `${me.superCharge}%`;
+      document.getElementById('super-text').innerText = `⚡ SUPER ${Math.floor(me.superCharge)}%`;
+      document.getElementById('score-tag').innerText = `${me.score} PTS`;
+      document.getElementById('super-btn').classList.toggle('ready', me.superCharge >= 100);
+      updateActiveBuffsHUD(me);
+    }
+
+    if (isSpectating) {
+      if (aliveList.length <= 1) finishMatch(true);
+    } else if (selectedMode === '1V1') {
+      if (aliveList.length <= 1) {
+        const winner = aliveList[0];
+        start1v1NextRound(winner && winner.id === MY_ID ? 1 : 2);
+        return;
+      }
+    } else {
+      if (me && !me.alive) { finishMatch(false); return; }
+      const enemiesLeft = aliveList.filter(e => e.id !== MY_ID && (me.team === 0 || e.team !== me.team));
+      if (enemiesLeft.length === 0) { finishMatch(true); return; }
+    }
+
+    renderArenaScene();
+  }
+
+  function renderArenaScene() {
+    let focusEnt = entities[MY_ID];
+    if (isSpectating || !focusEnt || !focusEnt.alive) {
+      const aliveList = Object.values(entities).filter(e => e.alive);
+      if (aliveList.length > 0) {
+        focusEnt = aliveList[spectatorTargetIdx % aliveList.length];
+      }
+    }
+    const camX = focusEnt ? focusEnt.x : 0;
+    const camY = focusEnt ? focusEnt.y : 0;
+
+    const mapColors = {
+      GRAS: ['#0d2418', '#143322'],
+      KERST: ['#e2e8f0', '#cbd5e1'],
+      WOESTIJN: ['#78350f', '#92400e'],
+      VULKAAN: ['#271212', '#3b1515'],
+      SNOEP: ['#4c1d95', '#5b21b6'],
+      CYBER: ['#090d16', '#111827'],
+      TEMPEL: ['#1c1917', '#292524'],
+      BOS: ['#064e3b', '#047857']
+    };
+    const [c1, c2] = mapColors[selectedMap] || mapColors.GRAS;
+
+    ctx.fillStyle = c1;
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+    const step = 160;
+    const half = worldSize / 2;
+    for (let gx = -half; gx < half; gx += step) {
+      for (let gy = -half; gy < half; gy += step) {
+        const p1 = worldToIso(gx, gy, camX, camY);
+        const p2 = worldToIso(gx + step, gy, camX, camY);
+        const p3 = worldToIso(gx + step, gy + step, camX, camY);
+        const p4 = worldToIso(gx, gy + step, camX, camY);
+
+        ctx.fillStyle = ((Math.floor(gx / step) + Math.floor(gy / step)) % 2 === 0) ? c1 : c2;
+        ctx.beginPath();
+        ctx.moveTo(p1.x, p1.y); ctx.lineTo(p2.x, p2.y); ctx.lineTo(p3.x, p3.y); ctx.lineTo(p4.x, p4.y);
+        ctx.closePath(); ctx.fill();
+      }
+    }
+
+    powerUps.forEach(pu => {
+      pu.bobPhase += 0.08;
+      const bobY = Math.sin(pu.bobPhase) * 4;
+      const sp = worldToIso(pu.x, pu.y, camX, camY);
+
+      ctx.strokeStyle = pu.color;
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      ctx.ellipse(sp.x, sp.y + 4, 20, 11, 0, 0, Math.PI * 2);
+      ctx.stroke();
+
+      ctx.fillStyle = 'rgba(15, 26, 21, 0.94)';
+      ctx.beginPath();
+      ctx.arc(sp.x, sp.y - 10 + bobY, 15, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.font = '15px Segoe UI';
+      ctx.textAlign = 'center';
+      ctx.fillText(pu.icon, sp.x, sp.y - 5 + bobY);
+    });
+
+    obstacles.forEach(ob => {
+      const sp = worldToIso(ob.x, ob.y, camX, camY);
+      ctx.fillStyle = '#5c4033';
+      ctx.fillRect(sp.x - 10, sp.y - 12, 20, 28);
+      ctx.fillStyle = '#15803d';
+      ctx.beginPath(); ctx.arc(sp.x, sp.y - 24, 28, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#22c55e';
+      ctx.beginPath(); ctx.arc(sp.x - 5, sp.y - 28, 18, 0, Math.PI * 2); ctx.fill();
+    });
+
+    bushes.forEach(b => {
+      const sp = worldToIso(b.x, b.y, camX, camY);
+      ctx.fillStyle = 'rgba(22, 163, 74, 0.72)';
+      ctx.beginPath(); ctx.ellipse(sp.x, sp.y, b.r * 0.75, b.r * 0.45, 0, 0, Math.PI * 2); ctx.fill();
+    });
+
+    bullets.forEach(b => {
+      const sp = worldToIso(b.x, b.y, camX, camY);
+      ctx.fillStyle = b.color;
+      ctx.beginPath(); ctx.arc(sp.x, sp.y - 10, b.isSuper ? 8 : 5.5, 0, Math.PI * 2); ctx.fill();
+    });
+
+    const sorted = Object.values(entities)
+      .filter(e => e.alive)
+      .map(e => ({ e, sp: worldToIso(e.x, e.y, camX, camY) }))
+      .sort((a, b) => a.sp.y - b.sp.y);
+
+    sorted.forEach(({ e, sp }) => {
+      const inBush = bushes.some(b => Math.hypot(e.x - b.x, e.y - b.y) < b.r);
+      drawDetailedCharacter3D(ctx, sp.x, sp.y, 18, e.stats, e.angle, e.walkPhase, e.name, e.hp, e.maxHp, inBush, e.stunTimer > 0);
+    });
+
+    for (let i = floatingTexts.length - 1; i >= 0; i--) {
+      const ft = floatingTexts[i];
+      ft.y -= 0.7;
+      ft.life--;
+      const sp = worldToIso(ft.x, ft.y, camX, camY);
+      ctx.font = 'bold 14px Segoe UI';
+      ctx.textAlign = 'center';
+      ctx.fillStyle = ft.color;
+      ctx.fillText(ft.text, sp.x, sp.y);
+      if (ft.life <= 0) floatingTexts.splice(i, 1);
+    }
+  }
+
+  requestAnimationFrame(gameLoop);
+
+  // =========================================================================
+  // 👑 UITGEBREID MAKER / ADMIN PANEEL (ALLEEN VOOR Arnouts(ADMIN)) 👑
+  // =========================================================================
+  function openAdminLogin() {
+    if (isExclusiveAdmin()) {
+      openAdminPanel();
+      return;
+    }
+    document.getElementById('admin-err').style.display = 'none';
+    document.getElementById('admin-login-modal').style.display = 'flex';
+  }
+
+  function loginAdmin() {
+    const pw = document.getElementById('admin-pass').value;
+    if (isExclusiveAdmin() && pw === UPDATE_ZONE.adminWachtwoord) {
+      closeModals();
+      document.getElementById('admin-btn').style.display = 'inline-block';
+      openAdminPanel();
+      showToast('👑 Welkom terug Arnouts(ADMIN)!');
+    } else {
+      document.getElementById('admin-err').style.display = 'block';
+    }
+  }
+
+  function openAdminPanel() {
+    if (!isExclusiveAdmin()) {
+      showToast('⛔ Log eerst in als Arnouts(ADMIN)!');
+      return;
+    }
+    document.getElementById('admin-panel-modal').style.display = 'flex';
+
+    const sel = document.getElementById('admin-warrior-select');
+    sel.innerHTML = '';
+    Object.entries(UPDATE_ZONE.krijgers).forEach(([k, w]) => {
+      const opt = document.createElement('option');
+      opt.value = k;
+      opt.innerText = `${w.naam} (${w.sub})`;
+      sel.appendChild(opt);
+    });
+
+    renderAdminBannedList();
+    renderAdminEntitiesTable();
+  }
+
+  function renderAdminBannedList() {
+    const el = document.getElementById('admin-banned-list');
+    if (bannedUsersList.length === 0) {
+      el.innerHTML = '<span style="color:var(--muted);">Geen gebande spelers.</span>';
+      return;
+    }
+    el.innerHTML = '<strong>Geband:</strong> ' + bannedUsersList.map(name =>
+      `<span style="background:rgba(255,42,95,0.2); padding:2px 6px; border-radius:6px; margin-right:4px;">${name} <button type="button" class="secondary" style="padding:1px 5px; font-size:0.62rem;" onclick="adminUnbanPlayer('${name}')">Unban</button></span>`
+    ).join('');
+  }
+
+  function renderAdminEntitiesTable() {
+    const tbody = document.getElementById('admin-tbody');
+    tbody.innerHTML = '';
+
+    Object.values(onlineUsers).forEach(u => {
+      const tr = document.createElement('tr');
+      tr.innerHTML = `
+        <td><strong>${u.name}</strong> ${u.id === MY_ID ? '(Jij)' : ''}</td>
+        <td>${u.inGame ? '⚔️ In potje' : '🟢 Lobby'}</td>
+        <td style="display:flex; gap:4px; flex-wrap:wrap;">
+          <button type="button" class="gold-btn" style="padding:2px 6px; font-size:0.64rem;" onclick="document.getElementById('admin-gift-target').value='${u.name}'; showToast('🎯 Doelwit: ${u.name}');">🎯 Kies</button>
+          ${u.name !== UPDATE_ZONE.exclusieveAdminNaam ? `<button type="button" style="padding:2px 6px; font-size:0.64rem;" onclick="adminBanPlayer('${u.name}')">🔨 Ban</button>` : '👑 Maker'}
+        </td>
+      `;
+      tbody.appendChild(tr);
+    });
+
+    Object.values(entities).filter(e => e.isBot).forEach(bot => {
+      const tr = document.createElement('tr');
+      tr.innerHTML = `
+        <td>${bot.name}</td>
+        <td>${Math.ceil(bot.hp)}/${bot.maxHp} HP</td>
+        <td><button type="button" class="secondary" style="padding:2px 7px; font-size:0.65rem;" onclick="entities['${bot.id}'].hp=0; entities['${bot.id}'].alive=false; renderAdminEntitiesTable();">💥 Elimineer</button></td>
+      `;
+      tbody.appendChild(tr);
+    });
+  }
+
+  function startSpectatorMode() {
+    if (!isExclusiveAdmin()) return;
+    addAdminLog('Arnouts(ADMIN) startte Toeschouwer Modus.');
+    startMatchNow(false, true);
+    showToast('👁️ Je kijkt nu onzichtbaar mee in het gevecht!');
+  }
+
+  function stopSpectatorMode() {
+    if (!isSpectating) return;
+    openLobby();
+    showToast('👁️ Toeschouwer modus gestopt.');
+  }
+
+  function adminSpawnPowerUpNow() {
+    if (!isExclusiveAdmin()) return;
+    if (!inGame) { showToast('⚠️ Start eerst een potje om een Power-Up te spawnen!'); return; }
+    const me = entities[MY_ID];
+    spawnPowerUpCrate(me ? me.x + 65 : 0, me ? me.y : 0);
+    addAdminLog('Extra Power-Up krat gespawnd.');
+    showToast('📦 Power-Up krat dichtbij gespawnd!');
+  }
+
+  function adminHealSelfInMatch() {
+    if (!isExclusiveAdmin()) return;
+    const me = entities[MY_ID];
+    if (!inGame || !me) { showToast('⚠️ Je zit niet in een gevecht.'); return; }
+    me.hp = me.maxHp;
+    me.superCharge = 100;
+    addAdminLog('Volle HP & 100% Super geactiveerd.');
+    showToast('❤️ Volle HP & ⚡ 100% Super geactiveerd!');
+  }
+
+  function adminUnlockAllForSelf() {
+    if (!isExclusiveAdmin()) return;
+    profile.ownedWarriors = Object.keys(UPDATE_ZONE.krijgers);
+    profile.bits += 99999;
+    saveProfileToCloudAndLocal();
+    renderWarriorCards();
+    addAdminLog('Alle krijgers + 99.999 Bits aan Arnouts(ADMIN) gegeven.');
+    showToast('👑 Alle 22 krijgers + 99.999 Bits toegevoegd!');
+  }
+
+  function adminGiftBitsToPlayer() {
+    if (!isExclusiveAdmin()) return;
+    const targetName = document.getElementById('admin-gift-target').value.trim();
+    const amount = parseInt(document.getElementById('admin-bits-amount').value, 10);
+    if (!amount || amount <= 0) { showToast('⚠️ Vul een geldig aantal Bits in!'); return; }
+
+    if (!targetName || targetName.toLowerCase() === profile.name.toLowerCase()) {
+      profile.bits += amount;
+      saveProfileToCloudAndLocal();
+      renderWarriorCards();
+      addAdminLog(`+${amount} Bits aan jezelf gegeven.`);
+      showToast(`🪙 +${amount} Bits aan jezelf toegevoegd!`);
+      return;
+    }
+
+    if (client && client.connected) {
+      client.publish(`shadowbrawl3d_v16/admin_gift/${targetName.toLowerCase()}`, JSON.stringify({
+        giftType: 'BITS',
+        fromAdmin: profile.name,
+        bitsAmount: amount
+      }));
+    }
+    addAdminLog(`🪙 ${amount} Bits gestuurd naar ${targetName}.`);
+    showToast(`🎁 ${amount} Bits verzonden naar ${targetName}!`);
+  }
+
+  function adminGiftDustToPlayer() {
+    if (!isExclusiveAdmin()) return;
+    const targetName = document.getElementById('admin-gift-target').value.trim();
+    const amount = parseInt(document.getElementById('admin-bits-amount').value, 10);
+    if (!amount || amount <= 0) { showToast('⚠️ Vul een geldig aantal in!'); return; }
+
+    if (!targetName || targetName.toLowerCase() === profile.name.toLowerCase()) {
+      profile.starDust += amount;
+      saveProfileToCloudAndLocal();
+      addAdminLog(`+${amount} Sterrenstof aan jezelf gegeven.`);
+      showToast(`✨ +${amount} Sterrenstof aan jezelf toegevoegd!`);
+      return;
+    }
+
+    if (client && client.connected) {
+      client.publish(`shadowbrawl3d_v16/admin_gift/${targetName.toLowerCase()}`, JSON.stringify({
+        giftType: 'DUST',
+        fromAdmin: profile.name,
+        dustAmount: amount
+      }));
+    }
+    addAdminLog(`✨ ${amount} Sterrenstof gestuurd naar ${targetName}.`);
+    showToast(`✨ ${amount} Sterrenstof verzonden naar ${targetName}!`);
+  }
+
+  function adminGiftToFriend() {
+    if (!isExclusiveAdmin()) return;
+    const wKey = document.getElementById('admin-warrior-select').value;
+    const targetName = document.getElementById('admin-gift-target').value.trim();
+
+    if (!targetName || targetName.toLowerCase() === profile.name.toLowerCase()) {
+      if (!profile.ownedWarriors.includes(wKey)) profile.ownedWarriors.push(wKey);
+      profile.equippedWarrior = wKey;
+      previewWarrior = wKey;
+      saveProfileToCloudAndLocal();
+      renderWarriorCards();
+      syncLobbyPresence();
+      addAdminLog(`Gratis krijger ${UPDATE_ZONE.krijgers[wKey].naam} aan jezelf gegeven.`);
+      showToast(`✨ ${UPDATE_ZONE.krijgers[wKey].naam} aan jezelf gegeven!`);
+      return;
+    }
+
+    if (client && client.connected) {
+      client.publish(`shadowbrawl3d_v16/admin_gift/${targetName.toLowerCase()}`, JSON.stringify({
+        giftType: 'WARRIOR',
+        fromAdmin: profile.name,
+        warriorKey: wKey,
+        warriorName: UPDATE_ZONE.krijgers[wKey].naam
+      }));
+    }
+    addAdminLog(`🎁 Gratis ${UPDATE_ZONE.krijgers[wKey].naam} gestuurd naar ${targetName}.`);
+    showToast(`🎁 ${UPDATE_ZONE.krijgers[wKey].naam} gratis verzonden naar ${targetName}!`);
+  }
+
+  function adminBanPlayer(directName = null) {
+    if (!isExclusiveAdmin()) return;
+    const nameToBan = (directName || document.getElementById('admin-ban-input').value.trim());
+    if (!nameToBan) { showToast('⚠️ Typ eerst een naam om te bannen!'); return; }
+    if (nameToBan === UPDATE_ZONE.exclusieveAdminNaam) { showToast('⛔ Je kunt jezelf niet bannen!'); return; }
+
+    if (!bannedUsersList.some(b => b.toLowerCase() === nameToBan.toLowerCase())) {
+      bannedUsersList.push(nameToBan);
+      saveBannedUsers();
+    }
+    document.getElementById('admin-ban-input').value = '';
+    renderAdminBannedList();
+    addAdminLog(`Speler "${nameToBan}" is geband.`);
+    showToast(`🔨 ${nameToBan} is geband!`);
+  }
+
+  function adminUnbanPlayer(nameToUnban) {
+    if (!isExclusiveAdmin()) return;
+    bannedUsersList = bannedUsersList.filter(b => b.toLowerCase() !== nameToUnban.toLowerCase());
+    saveBannedUsers();
+    renderAdminBannedList();
+    addAdminLog(`Ban opgeheven voor "${nameToUnban}".`);
+    showToast(`✅ ${nameToUnban} is ge-unband!`);
+  }
+
+  // ==========================================
+  // MQTT CLOUD SYNC & LOBBY PRESENCE
+  // ==========================================
+  let client = null;
+  try {
+    client = mqtt.connect('wss://broker.emqx.io:8084/mqtt', {
+      clientId: 'sb3d_' + Math.random().toString(16).substr(2, 8),
+      clean: true
+    });
+
+    client.on('connect', () => {
+      document.getElementById('net-status').innerText = '🟢 Online Cloud';
+      client.subscribe('shadowbrawl3d_v16/presence/#');
+      client.subscribe('shadowbrawl3d_v16/admin/banlist');
+      client.subscribe(`shadowbrawl3d_v16/invite/${MY_ID}`);
+      if (profile.loggedIn && profile.name) {
+        client.subscribe(`shadowbrawl3d_v16/chat/${profile.name.toLowerCase()}`);
+        client.subscribe(`shadowbrawl3d_v16/admin_gift/${profile.name.toLowerCase()}`);
+      }
+      syncLobbyPresence();
+    });
+
+    client.on('message', (topic, message) => {
+      try {
+        const data = JSON.parse(message.toString());
+        if (topic.startsWith('shadowbrawl3d_cloud_accounts/v1/') && pendingCloudCheck) {
+          pendingCloudCheck(data);
+        } else if (topic === 'shadowbrawl3d_v16/admin/banlist' && Array.isArray(data)) {
+          bannedUsersList = data;
+          try { localStorage.setItem(BANNED_USERS_KEY, JSON.stringify(bannedUsersList)); } catch (e) {}
+          enforceBanIfNeeded();
+        } else if (profile.name && topic === `shadowbrawl3d_v16/admin_gift/${profile.name.toLowerCase()}`) {
+          if (data && data.giftType === 'BITS' && data.bitsAmount) {
+            profile.bits += Number(data.bitsAmount);
+            saveProfileToCloudAndLocal();
+            renderWarriorCards();
+            playSFX('POWERUP');
+            showToast(`🪙 ${data.fromAdmin} gaf jou +${data.bitsAmount} Bits helemaal GRATIS!`);
+          } else if (data && data.giftType === 'DUST' && data.dustAmount) {
+            profile.starDust += Number(data.dustAmount);
+            saveProfileToCloudAndLocal();
+            playSFX('POWERUP');
+            showToast(`✨ ${data.fromAdmin} gaf jou +${data.dustAmount} Sterrenstof GRATIS!`);
+          } else if (data && data.warriorKey && UPDATE_ZONE.krijgers[data.warriorKey]) {
+            if (!profile.ownedWarriors.includes(data.warriorKey)) {
+              profile.ownedWarriors.push(data.warriorKey);
+            }
+            profile.equippedWarrior = data.warriorKey;
+            previewWarrior = data.warriorKey;
+            saveProfileToCloudAndLocal();
+            renderWarriorCards();
+            playSFX('POWERUP');
+            showToast(`🎁 ${data.fromAdmin} gaf jou ${data.warriorName} helemaal GRATIS!`);
+          }
+        } else if (topic.startsWith('shadowbrawl3d_v16/presence/')) {
+          if (data && data.id) {
+            onlineUsers[data.id] = { ...data, lastSeen: Date.now() };
+            renderFriendsHub();
+            updateLobbyPlayButton();
+            checkSquadAllReady();
+          }
+        } else if (topic === `shadowbrawl3d_v16/invite/${MY_ID}`) {
+          pendingInvite = data;
+          document.getElementById('invite-text').innerText = `${data.fromName} nodigt je uit voor ${data.mode} (${data.map})!`;
+          document.getElementById('invite-modal').style.display = 'flex';
+          triggerMobileNotification('📩 Lobby Uitnodiging', `${data.fromName} wil samen spelen!`);
+        } else if (profile.name && topic === `shadowbrawl3d_v16/chat/${profile.name.toLowerCase()}`) {
+          if (data.type === 'DIRECT_MSG') {
+            if (!profile.chats[data.sender]) profile.chats[data.sender] = [];
+            profile.chats[data.sender].push(data.msg);
+            saveProfileToCloudAndLocal();
+            document.getElementById('chat-notif').style.display = 'block';
+            triggerMobileNotification(`💬 ${data.sender}`, data.msg.text || 'Media bericht');
+            if (document.getElementById('chat-modal').style.display === 'flex') renderActiveChatMessages();
+          } else if (data.type === 'GROUP_CREATED') {
+            if (!profile.groups) profile.groups = {};
+            profile.groups[data.groupId] = { name: data.groupName, members: data.members, messages: [] };
+            saveProfileToCloudAndLocal();
+            document.getElementById('chat-notif').style.display = 'block';
+            triggerMobileNotification('👥 Nieuwe Groep', `${data.creator} voegde je toe aan "${data.groupName}"`);
+          } else if (data.type === 'GROUP_MSG') {
+            if (!profile.groups) profile.groups = {};
+            if (!profile.groups[data.groupId]) {
+              profile.groups[data.groupId] = { name: data.groupName, members: data.members, messages: [] };
+            }
+            profile.groups[data.groupId].messages.push(data.msg);
+            saveProfileToCloudAndLocal();
+            document.getElementById('chat-notif').style.display = 'block';
+            triggerMobileNotification(`👥 ${data.groupName}`, `${data.msg.sender}: ${data.msg.text || 'Media'}`);
+            if (document.getElementById('chat-modal').style.display === 'flex') renderActiveChatMessages();
+          }
+        }
+      } catch (e) {}
+    });
+  } catch (e) {}
+
+  function syncLobbyPresence() {
+    if (!profile.loggedIn || !profile.name) return;
+    const payload = {
+      id: MY_ID,
+      name: profile.name,
+      room: getRoomName(),
+      warrior: profile.equippedWarrior,
+      mode: selectedMode,
+      map: selectedMap,
+      ready: isReady,
+      inGame: inGame,
+      lastSeen: Date.now()
+    };
+    onlineUsers[MY_ID] = payload;
+    if (client && client.connected) {
+      client.publish(`shadowbrawl3d_v16/presence/${MY_ID}`, JSON.stringify(payload));
+    }
+  }
+  setInterval(syncLobbyPresence, 4000);
+
+  function closeModals() {
+    ['chat-modal', 'create-group-modal', 'invite-modal', 'star-path-modal', 'match-end-modal', 'admin-login-modal', 'admin-panel-modal'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.style.display = 'none';
+    });
+  }
+
+  window.addEventListener('DOMContentLoaded', () => {
+    resizeArenaCanvas();
+    renderWarriorCards();
+    renderFriendsHub();
+    if (profile.loggedIn && profile.name) {
+      enterLobbyAfterAuth();
+    } else {
+      openAuthScreen();
+    }
+  });
+</script>
+</body>
+</html>
