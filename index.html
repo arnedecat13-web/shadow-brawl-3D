@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-<title>SHADOW BRAWL 3D // V23 Complete</title>
+<title>SHADOW BRAWL 3D // V24 Classic Lobby</title>
 <script src="https://unpkg.com/mqtt/dist/mqtt.min.js"></script>
 <style>
 :root{--bg:#070d0a;--panel:#0f1a15;--panel2:#16261f;--border:#274437;--gold:#ffbe0b;--crimson:#ff2a5f;--violet:#9d4edd;--cyan:#00f2fe;--green:#06d6a0;--text:#f3f7f4;--muted:#93aba0}
@@ -66,7 +66,6 @@ canvas#squad-preview{width:100%;height:120px;border-radius:8px;background:#0a171
 .inputs-row{display:flex;gap:5px;margin-bottom:6px}
 input,select{width:100%;padding:8px 10px;border-radius:8px;border:1.5px solid #325747;background:#0a1510!important;color:#fff!important;-webkit-text-fill-color:#fff!important;caret-color:#06d6a0!important;font-size:16px;font-weight:700;text-align:left!important;direction:ltr!important;unicode-bidi:plaintext!important;user-select:text!important;-webkit-user-select:text!important;opacity:1!important}
 input::placeholder{color:#8aa398!important;-webkit-text-fill-color:#8aa398!important}
-input[readonly]{color:#06d6a0!important;-webkit-text-fill-color:#06d6a0!important}
 .play-btn{width:100%;padding:11px;font-size:.94rem;border-radius:10px;background:linear-gradient(180deg,#06d6a0,#059669);color:#031711;box-shadow:0 4px 0 #065f46}
 .friend-list{max-height:165px;overflow-y:auto;display:flex;flex-direction:column;gap:5px;margin-top:6px}
 .friend-row{background:var(--panel2);border:1px solid #274437;border-radius:8px;padding:6px 8px;display:flex;justify-content:space-between;align-items:center;font-size:.74rem}
@@ -93,14 +92,14 @@ footer{padding:4px;font-size:.72rem;color:var(--muted);text-align:center}
 <div class="toast" id="toast"></div>
 
 <header>
-  <div class="logo">SHADOW BRAWL 3D <span class="og-badge">V23 • VOLLEDIGE ENGINE</span></div>
+  <div class="logo">SHADOW BRAWL 3D <span class="og-badge">V24 • CLASSIC LOBBY</span></div>
   <div class="top-bar">
     <span class="pill bits-pill" id="bits-display">🪙 150 Bits</span>
     <span class="pill dust-pill" onclick="openStarPath()" id="dust-display">✨ 0 Sterrenstof</span>
     <span class="pill" style="border-color:#c084fc;color:#e0aaff" onclick="openChatHub()">💬 Chat</span>
     <span class="pill" id="net-status">🟢 Cloud Sync</span>
     <button type="button" class="secondary" onclick="openLobby()">Lobby</button>
-    <button type="button" class="secondary" onclick="logoutAccount()">🚪 Uitloggen</button>
+    <button type="button" class="secondary" onclick="openAuthModal()">👤 Account</button>
     <button type="button" class="admin-btn" id="admin-btn" onclick="openAdminPanel()">👑 Maker Admin</button>
   </div>
 </header>
@@ -126,7 +125,7 @@ footer{padding:4px;font-size:.72rem;color:var(--muted);text-align:center}
     <canvas id="arena3d" tabindex="0"></canvas>
 
     <div class="overlay" id="join-overlay">
-      <div class="event-banner">🔥 V23: BEWEGEN HERSTELD • REALISTISCHE SUKUNA & BOSJES • ORIGINELE SUPERS • GEHEIME CODES (PANCAKE / SANTA)!</div>
+      <div class="event-banner">🔥 V24: DIRECT IN DE LOBBY • REALISTISCHE SUKUNA & BOSJES • ORIGINELE SUPERS • GEHEIME CODES!</div>
       <div class="lobby-columns">
         <div class="lobby-card">
           <div>
@@ -179,7 +178,7 @@ footer{padding:4px;font-size:.72rem;color:var(--muted);text-align:center}
             </div>
 
             <div class="inputs-row">
-              <input type="text" id="name-input" readonly />
+              <input type="text" id="name-input" placeholder="Jouw Krijgersnaam..." maxlength="18" onchange="changeNameFromLobby()" />
               <input type="text" id="room-input" placeholder="Kamercode" maxlength="14" />
               <input type="text" id="promo-input" placeholder="Geheime Code..." maxlength="15" oninput="checkPromoLive()" />
             </div>
@@ -237,17 +236,20 @@ footer{padding:4px;font-size:.72rem;color:var(--muted);text-align:center}
   </div>
 </div>
 
-<!-- ACCOUNT MODAL -->
+<!-- OPTIONEEL ACCOUNT MODAL (ALLEEN ALS JE OP ACCOUNT KLIKT) -->
 <div class="modal-bg" id="auth-modal" style="z-index:130">
   <div class="modal" style="max-width:400px;text-align:center">
-    <h2 style="color:var(--gold);margin-bottom:6px">☁️ Shadow Brawl Account</h2>
-    <p style="color:var(--muted);font-size:.8rem;margin-bottom:12px">Log in met jouw naam & wachtwoord.</p>
+    <h2 style="color:var(--gold);margin-bottom:6px">☁️ Wissel Account</h2>
+    <p style="color:var(--muted);font-size:.8rem;margin-bottom:12px">Vul jouw naam in om je voortgang te laden.</p>
     <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:12px">
       <input type="text" id="auth-username" dir="ltr" placeholder="Krijgersnaam..." maxlength="18" />
-      <input type="password" id="auth-password" dir="ltr" placeholder="Wachtwoord..." maxlength="24" />
+      <input type="password" id="auth-password" dir="ltr" placeholder="Wachtwoord (optioneel)..." maxlength="24" />
     </div>
     <p id="auth-status-msg" style="color:var(--crimson);font-size:.78rem;margin-bottom:10px;display:none"></p>
-    <button type="button" class="play-btn" onclick="submitAuthForm()">INLOGGEN / STARTEN</button>
+    <div style="display:flex;gap:8px">
+      <button type="button" class="play-btn" onclick="submitAuthForm()">OPSLAAN</button>
+      <button type="button" class="secondary" onclick="closeModals()">Sluiten</button>
+    </div>
   </div>
 </div>
 
@@ -371,9 +373,9 @@ const MAPS={
   BOS:{bg:'#14291d',tile1:'#1a3626',tile2:'#12261b',bush1:'#14532d',bush2:'#16a34a',bushHi:'#4ade80',wall:'#713f12'}
 };
 
-let profile={name:'',bits:150,dust:0,unlocked:['nightstalker'],equipped:'nightstalker',levels:{nightstalker:1},friends:[],claimedTiers:[]};
+let profile={name:'Krijger',bits:150,dust:0,unlocked:['nightstalker'],equipped:'nightstalker',levels:{nightstalker:1},friends:[],claimedTiers:[]};
 let previewId='nightstalker',selectedMap='GRAS',selectedMode='SOLO',isAdmin=false,isSpectating=false,spectatorIdx=0,camAngle=0,inBattle=false,matchTimeLeft=90,matchTimerInterval=null;
-let mqttClient=null;const TOPIC='shadowbrawl_v23/';
+let mqttClient=null;const TOPIC='shadowbrawl_v24/';
 let chatMessages=[{from:'Systeem',text:'Welkom! Typ normaal van links naar rechts.'}];
 
 function initCloud(){
@@ -398,30 +400,46 @@ function initCloud(){
 function showToast(txt){const t=document.getElementById('toast');t.innerText=txt;t.style.display='block';clearTimeout(t._t);t._t=setTimeout(()=>t.style.display='none',3200);}
 
 function loadProfileFor(u){
-  const s=localStorage.getItem('sb_v23_'+u.toLowerCase());
-  profile=s?JSON.parse(s):{name:u,bits:u===ADMIN_NAME?99999:150,dust:0,unlocked:['nightstalker'],equipped:'nightstalker',levels:{nightstalker:1},friends:[],claimedTiers:[]};
-  profile.name=u;previewId=profile.equipped||'nightstalker';
-  document.getElementById('name-input').value=u;
-  isAdmin=(u===ADMIN_NAME);
+  const cleanName=u||'Krijger';
+  const s=localStorage.getItem('sb_v24_'+cleanName.toLowerCase());
+  profile=s?JSON.parse(s):{name:cleanName,bits:cleanName===ADMIN_NAME?99999:150,dust:0,unlocked:['nightstalker'],equipped:'nightstalker',levels:{nightstalker:1},friends:[],claimedTiers:[]};
+  profile.name=cleanName;previewId=profile.equipped||'nightstalker';
+  document.getElementById('name-input').value=cleanName;
+  isAdmin=(cleanName===ADMIN_NAME);
   document.getElementById('admin-btn').style.display=isAdmin?'inline-block':'none';
-  if(mqttClient&&mqttClient.connected)mqttClient.subscribe(TOPIC+'user/'+u.toLowerCase());
+  if(mqttClient&&mqttClient.connected)mqttClient.subscribe(TOPIC+'user/'+cleanName.toLowerCase());
   saveProfile();updateTopUI();renderWarriorGrid();renderFriendsHub();
 }
-function saveProfile(){if(!profile.name)return;localStorage.setItem('sb_v23_'+profile.name.toLowerCase(),JSON.stringify(profile));localStorage.setItem('sb_v23_last',profile.name);}
+function saveProfile(){if(!profile.name)return;localStorage.setItem('sb_v24_'+profile.name.toLowerCase(),JSON.stringify(profile));localStorage.setItem('sb_v24_last',profile.name);}
+
+function changeNameFromLobby(){
+  const val=document.getElementById('name-input').value.trim();
+  if(!val)return;
+  if(val===ADMIN_NAME){openAuthModal();document.getElementById('auth-username').value=ADMIN_NAME;return;}
+  loadProfileFor(val);
+  showToast(`Naam gewijzigd naar ${val}`);
+}
+
+function openAuthModal(){
+  document.getElementById('auth-username').value=profile.name;
+  document.getElementById('auth-password').value='';
+  document.getElementById('auth-status-msg').style.display='none';
+  document.getElementById('auth-modal').style.display='flex';
+}
 
 function submitAuthForm(){
   const u=document.getElementById('auth-username').value.trim(),p=document.getElementById('auth-password').value.trim(),e=document.getElementById('auth-status-msg');
   if(!u||u.length<2){e.innerText='Vul een naam in!';e.style.display='block';return;}
   if(u===ADMIN_NAME&&p!==ADMIN_PASS){e.innerText='Verkeerd wachtwoord voor Arnouts(ADMIN)!';e.style.display='block';return;}
   e.style.display='none';document.getElementById('auth-modal').style.display='none';loadProfileFor(u);
+  showToast(`Ingelogd als ${u}!`);
 }
-function logoutAccount(){localStorage.removeItem('sb_v23_last');document.getElementById('auth-modal').style.display='flex';}
 
 function checkPromoLive(){
   const c=document.getElementById('promo-input').value.trim().toUpperCase();
   if(c==='PANCAKE'){if(!profile.unlocked.includes('pancake')){profile.unlocked.push('pancake');saveProfile();renderWarriorGrid();showToast('🥞 THE PANCAKE ONTGRENDELD!');}document.getElementById('promo-input').value='';}
   else if(c==='SANTA'){if(!profile.unlocked.includes('darksanta')){profile.unlocked.push('darksanta');saveProfile();renderWarriorGrid();showToast('🎅 DARK SANTA ONTGRENDELD!');}document.getElementById('promo-input').value='';}
-  else if(c==='BITS500'){if(!localStorage.getItem('sb23_b500_'+profile.name)){localStorage.setItem('sb23_b500_'+profile.name,'1');profile.bits+=500;saveProfile();updateTopUI();showToast('🪙 +500 Bits!');}document.getElementById('promo-input').value='';}
+  else if(c==='BITS500'){if(!localStorage.getItem('sb24_b500_'+profile.name)){localStorage.setItem('sb24_b500_'+profile.name,'1');profile.bits+=500;saveProfile();updateTopUI();showToast('🪙 +500 Bits!');}document.getElementById('promo-input').value='';}
 }
 
 function updateTopUI(){
@@ -526,7 +544,7 @@ function drawLobbyPodium(){
   const p=c.getContext('2d');p.clearRect(0,0,c.width,c.height);
   const sel=WARRIORS.find(w=>w.id===previewId)||WARRIORS[0];
   p.fillStyle='#143326';p.beginPath();p.ellipse(c.width/2,92,65,20,0,0,Math.PI*2);p.fill();p.strokeStyle='#06d6a0';p.lineWidth=2;p.stroke();
-  drawWarriorCharacter(p,c.width/2,74,sel,Math.PI/2,false,1,profile.name||'Jij',false);
+  drawWarriorCharacter(p,c.width/2,74,sel,Math.PI/2,false,1,profile.name||'Krijger',false);
 }
 
 // ARENA ENGINE
@@ -715,7 +733,7 @@ function openStarPath(){
 function openAdminLogin(){if(profile.name!==ADMIN_NAME)return showToast('Alleen Arnouts(ADMIN) heeft toegang!');document.getElementById('admin-err').style.display='none';document.getElementById('admin-login-modal').style.display='flex';}
 function loginAdmin(){if(profile.name!==ADMIN_NAME||document.getElementById('admin-pass').value!==ADMIN_PASS){document.getElementById('admin-err').style.display='block';return;}isAdmin=true;document.getElementById('admin-login-modal').style.display='none';openAdminPanel();}
 function openAdminPanel(){if(!isAdmin&&profile.name!==ADMIN_NAME)return;document.getElementById('admin-warrior-select').innerHTML=WARRIORS.map(w=>`<option value="${w.id}">${w.name}</option>`).join('');document.getElementById('admin-panel-modal').style.display='flex';}
-function adminGiftBitsToPlayer(){const t=document.getElementById('admin-bits-target').value.trim(),a=parseInt(document.getElementById('admin-bits-amount').value,10);if(!t||isNaN(a)||a<=0)return showToast('Vul naam en aantal Bits in!');const k='sb_v23_'+t.toLowerCase(),ex=localStorage.getItem(k);if(ex){const p=JSON.parse(ex);p.bits=(p.bits||0)+a;localStorage.setItem(k,JSON.stringify(p));}if(t.toLowerCase()===profile.name.toLowerCase()){profile.bits+=a;saveProfile();updateTopUI();}if(mqttClient&&mqttClient.connected)mqttClient.publish(TOPIC+'user/'+t.toLowerCase(),JSON.stringify({type:'GIFT_BITS',from:profile.name,to:t,amount:a}));showToast(`🎁 ${a} Bits gestuurd naar ${t}!`);}
+function adminGiftBitsToPlayer(){const t=document.getElementById('admin-bits-target').value.trim(),a=parseInt(document.getElementById('admin-bits-amount').value,10);if(!t||isNaN(a)||a<=0)return showToast('Vul naam en aantal Bits in!');const k='sb_v24_'+t.toLowerCase(),ex=localStorage.getItem(k);if(ex){const p=JSON.parse(ex);p.bits=(p.bits||0)+a;localStorage.setItem(k,JSON.stringify(p));}if(t.toLowerCase()===profile.name.toLowerCase()){profile.bits+=a;saveProfile();updateTopUI();}if(mqttClient&&mqttClient.connected)mqttClient.publish(TOPIC+'user/'+t.toLowerCase(),JSON.stringify({type:'GIFT_BITS',from:profile.name,to:t,amount:a}));showToast(`🎁 ${a} Bits gestuurd naar ${t}!`);}
 function adminAddBitsToSelf(){const a=parseInt(document.getElementById('admin-bits-amount').value,10)||1000;profile.bits+=a;saveProfile();updateTopUI();showToast(`🪙 +${a} Bits!`);}
 function adminUnlockForSelf(){const w=document.getElementById('admin-warrior-select').value;if(!profile.unlocked.includes(w))profile.unlocked.push(w);saveProfile();renderWarriorGrid();showToast('✨ Ontgrendeld!');}
 function adminGiftToFriend(){const w=document.getElementById('admin-warrior-select').value,t=document.getElementById('admin-gift-target').value.trim();if(!t)return;if(mqttClient&&mqttClient.connected)mqttClient.publish(TOPIC+'user/'+t.toLowerCase(),JSON.stringify({type:'GIFT_WARRIOR',from:profile.name,to:t,warriorId:w}));showToast(`🎁 ${w.toUpperCase()} gestuurd naar ${t}!`);}
@@ -726,8 +744,8 @@ function closeModals(){document.querySelectorAll('.modal-bg').forEach(m=>m.style
 
 window.addEventListener('DOMContentLoaded',()=>{
   initCloud();
-  const last=localStorage.getItem('sb_v23_last');
-  if(last)loadProfileFor(last);else document.getElementById('auth-modal').style.display='flex';
+  const last=localStorage.getItem('sb_v24_last')||'Krijger';
+  loadProfileFor(last);
   requestAnimationFrame(loop);
 });
 </script>
