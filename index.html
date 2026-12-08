@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-<title>SHADOW BRAWL 3D // V24 Classic Lobby</title>
+<title>SHADOW BRAWL 3D // V26 Custom Gear & Accounts</title>
 <script src="https://unpkg.com/mqtt/dist/mqtt.min.js"></script>
 <style>
 :root{--bg:#070d0a;--panel:#0f1a15;--panel2:#16261f;--border:#274437;--gold:#ffbe0b;--crimson:#ff2a5f;--violet:#9d4edd;--cyan:#00f2fe;--green:#06d6a0;--text:#f3f7f4;--muted:#93aba0}
@@ -44,21 +44,21 @@ canvas#arena3d{width:100%;height:100%;min-height:470px;flex:1;display:block;touc
 .lobby-card h2{font-size:.86rem;color:var(--gold);margin-bottom:6px;display:flex;justify-content:space-between;align-items:center}
 .squad-podium-box{background:radial-gradient(circle at 50% 45%,#163326,#09120e);border:1px solid #325747;border-radius:10px;padding:7px;margin-bottom:7px}
 .squad-header{display:flex;justify-content:space-between;align-items:center;font-size:.7rem;font-weight:800;color:var(--cyan);margin-bottom:4px}
-canvas#squad-preview{width:100%;height:120px;border-radius:8px;background:#0a1712;border:1px solid #274437;display:block}
+canvas#squad-preview{width:100%;height:130px;border-radius:8px;background:#0a1712;border:1px solid #274437;display:block}
 .selected-details{display:flex;justify-content:space-between;align-items:center;gap:6px;background:var(--panel2);border:1px solid #274437;border-radius:8px;padding:7px 10px;margin-bottom:7px}
-.warrior-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;max-height:160px;overflow-y:auto;margin-bottom:7px;padding:2px}
-.w-card{background:var(--panel2);border:2px solid #274437;border-radius:8px;padding:5px 3px;text-align:center;cursor:pointer;position:relative}
+.warrior-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;max-height:175px;overflow-y:auto;margin-bottom:7px;padding:2px}
+.w-card{background:var(--panel2);border:2px solid #274437;border-radius:8px;padding:4px 3px;text-align:center;cursor:pointer;position:relative;display:flex;flex-direction:column;align-items:center}
 .w-card.previewing{border-color:var(--cyan);background:rgba(0,242,254,.14)}
 .w-card.equipped{border-color:var(--green);background:rgba(6,214,160,.18)}
 .w-card.rarity-blue{border-left:4px solid #38bdf8}
 .w-card.rarity-purple{border-left:4px solid #c084fc}
 .w-card.rarity-yellow{border-left:4px solid #ffbe0b}
 .w-card.rarity-red{border-left:4px solid #ff2a5f}
-.w-tag{position:absolute;top:-5px;right:4px;background:var(--gold);color:#000;font-size:.5rem;font-weight:900;padding:1px 4px;border-radius:4px}
-.eq-tag{position:absolute;top:-5px;left:4px;background:var(--green);color:#031711;font-size:.48rem;font-weight:900;padding:1px 4px;border-radius:4px}
-.w-orb{width:14px;height:14px;border-radius:50%;margin:1px auto 3px;border:1.5px solid #fff}
-.w-card strong{display:block;font-size:.64rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.w-card span{display:block;font-size:.54rem;color:var(--muted)}
+.w-tag{position:absolute;top:-5px;right:4px;background:var(--gold);color:#000;font-size:.52rem;font-weight:900;padding:1px 4px;border-radius:4px;z-index:2}
+.eq-tag{position:absolute;top:-5px;left:4px;background:var(--green);color:#031711;font-size:.48rem;font-weight:900;padding:1px 4px;border-radius:4px;z-index:2}
+.w-card canvas{width:46px;height:46px;display:block;margin:0 auto 2px}
+.w-card strong{display:block;font-size:.63rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;width:100%}
+.w-card span{display:block;font-size:.53rem;color:var(--muted)}
 .selector-label{font-size:.68rem;font-weight:800;color:var(--muted);margin-bottom:3px;display:block}
 .mode-row,.custom-mode-row{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-bottom:6px}
 .mode-btn{background:var(--panel2);color:var(--muted);border:2px solid #274437;box-shadow:none;padding:5px 3px;font-size:.65rem;border-radius:8px}
@@ -85,21 +85,21 @@ input::placeholder{color:#8aa398!important;-webkit-text-fill-color:#8aa398!impor
 .tier-card.unlocked{border-color:var(--gold);background:rgba(255,190,11,.12)}
 .tier-card.claimed{border-color:var(--green);opacity:.75}
 footer{padding:4px;font-size:.72rem;color:var(--muted);text-align:center}
-.lock-btn{cursor:pointer;opacity:.6;padding:4px 10px;font-size:.95rem}
+.lock-btn{cursor:pointer;opacity:.75;padding:4px 10px;font-size:.95rem}
 </style>
 </head>
 <body>
 <div class="toast" id="toast"></div>
 
 <header>
-  <div class="logo">SHADOW BRAWL 3D <span class="og-badge">V24 • CLASSIC LOBBY</span></div>
+  <div class="logo">SHADOW BRAWL 3D <span class="og-badge">V26 • CUSTOM GEAR</span></div>
   <div class="top-bar">
     <span class="pill bits-pill" id="bits-display">🪙 150 Bits</span>
     <span class="pill dust-pill" onclick="openStarPath()" id="dust-display">✨ 0 Sterrenstof</span>
     <span class="pill" style="border-color:#c084fc;color:#e0aaff" onclick="openChatHub()">💬 Chat</span>
     <span class="pill" id="net-status">🟢 Cloud Sync</span>
     <button type="button" class="secondary" onclick="openLobby()">Lobby</button>
-    <button type="button" class="secondary" onclick="openAuthModal()">👤 Account</button>
+    <button type="button" class="secondary" id="account-btn" onclick="openAuthModal()">👤 Account</button>
     <button type="button" class="admin-btn" id="admin-btn" onclick="openAdminPanel()">👑 Maker Admin</button>
   </div>
 </header>
@@ -125,7 +125,7 @@ footer{padding:4px;font-size:.72rem;color:var(--muted);text-align:center}
     <canvas id="arena3d" tabindex="0"></canvas>
 
     <div class="overlay" id="join-overlay">
-      <div class="event-banner">🔥 V24: DIRECT IN DE LOBBY • REALISTISCHE SUKUNA & BOSJES • ORIGINELE SUPERS • GEHEIME CODES!</div>
+      <div class="event-banner">🔥 V26: UNIEKE HOEDEN/MUTSEN/SJAALS OP KAARTJES & PODIUM • HOGERE PRIJZEN • ACCOUNTS MET WACHTWOORD!</div>
       <div class="lobby-columns">
         <div class="lobby-card">
           <div>
@@ -138,7 +138,7 @@ footer{padding:4px;font-size:.72rem;color:var(--muted);text-align:center}
                 <span>👥 Lobby Podium</span>
                 <button type="button" class="secondary" style="padding:2px 7px;font-size:.65rem" onclick="leaveSquad()">Nieuwe Kamer</button>
               </div>
-              <canvas id="squad-preview" width="520" height="120"></canvas>
+              <canvas id="squad-preview" width="520" height="130"></canvas>
             </div>
             <div class="selected-details">
               <div>
@@ -178,7 +178,7 @@ footer{padding:4px;font-size:.72rem;color:var(--muted);text-align:center}
             </div>
 
             <div class="inputs-row">
-              <input type="text" id="name-input" placeholder="Jouw Krijgersnaam..." maxlength="18" onchange="changeNameFromLobby()" />
+              <input type="text" id="name-input" placeholder="Jouw Krijgersnaam..." maxlength="22" readonly onclick="openAuthModal()" title="Klik op Account om te wisselen" />
               <input type="text" id="room-input" placeholder="Kamercode" maxlength="14" />
               <input type="text" id="promo-input" placeholder="Geheime Code..." maxlength="15" oninput="checkPromoLive()" />
             </div>
@@ -188,7 +188,7 @@ footer{padding:4px;font-size:.72rem;color:var(--muted);text-align:center}
 
         <div class="lobby-card">
           <div>
-            <h2><span>Vrienden & Chat</span><span style="font-size:.72rem;color:var(--green)">Online</span></h2>
+            <h2><span>Vrienden & Chat</span><span style="font-size:.72rem;color:var(--green)" id="friend-count-lbl">0 Vrienden</span></h2>
             <div style="display:flex;gap:5px">
               <input type="text" id="friend-search" placeholder="Accountnaam..." />
               <button type="button" class="gold-btn" onclick="addFriendFromSearch()">+ Vriend</button>
@@ -236,18 +236,19 @@ footer{padding:4px;font-size:.72rem;color:var(--muted);text-align:center}
   </div>
 </div>
 
-<!-- OPTIONEEL ACCOUNT MODAL (ALLEEN ALS JE OP ACCOUNT KLIKT) -->
+<!-- ACCOUNT INLOGGEN & WISSELEN MODAL -->
 <div class="modal-bg" id="auth-modal" style="z-index:130">
-  <div class="modal" style="max-width:400px;text-align:center">
-    <h2 style="color:var(--gold);margin-bottom:6px">☁️ Wissel Account</h2>
-    <p style="color:var(--muted);font-size:.8rem;margin-bottom:12px">Vul jouw naam in om je voortgang te laden.</p>
+  <div class="modal" style="max-width:440px;text-align:center">
+    <h2 style="color:var(--gold);margin-bottom:6px">👤 Shadow Brawl Account</h2>
+    <p style="color:var(--muted);font-size:.8rem;margin-bottom:10px">Log in met jouw accountnaam & wachtwoord, of klik op een gevonden account op dit apparaat:</p>
+    <div id="saved-accounts-list" style="display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-bottom:12px"></div>
     <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:12px">
-      <input type="text" id="auth-username" dir="ltr" placeholder="Krijgersnaam..." maxlength="18" />
-      <input type="password" id="auth-password" dir="ltr" placeholder="Wachtwoord (optioneel)..." maxlength="24" />
+      <input type="text" id="auth-username" dir="ltr" placeholder="Accountnaam..." maxlength="22" />
+      <input type="password" id="auth-password" dir="ltr" placeholder="Wachtwoord..." maxlength="24" onkeydown="if(event.key==='Enter')submitAuthForm()" />
     </div>
     <p id="auth-status-msg" style="color:var(--crimson);font-size:.78rem;margin-bottom:10px;display:none"></p>
     <div style="display:flex;gap:8px">
-      <button type="button" class="play-btn" onclick="submitAuthForm()">OPSLAAN</button>
+      <button type="button" class="play-btn" onclick="submitAuthForm()">INLOGGEN / ACCOUNT MAKEN</button>
       <button type="button" class="secondary" onclick="closeModals()">Sluiten</button>
     </div>
   </div>
@@ -286,8 +287,8 @@ footer{padding:4px;font-size:.72rem;color:var(--muted);text-align:center}
 <div class="modal-bg" id="admin-login-modal">
   <div class="modal" style="max-width:340px;text-align:center">
     <h2 style="color:var(--gold);margin-bottom:6px">👑 Arnouts(ADMIN) Toegang</h2>
-    <input type="password" id="admin-pass" dir="ltr" placeholder="Maker Wachtwoord..." style="margin-bottom:10px" />
-    <p id="admin-err" style="color:var(--crimson);font-size:.8rem;margin-bottom:10px;display:none">Alleen Arnouts(ADMIN) heeft toegang!</p>
+    <input type="password" id="admin-pass" dir="ltr" placeholder="Maker Wachtwoord..." style="margin-bottom:10px" onkeydown="if(event.key==='Enter')loginAdmin()" />
+    <p id="admin-err" style="color:var(--crimson);font-size:.8rem;margin-bottom:10px;display:none">Verkeerd wachtwoord!</p>
     <div style="display:flex;gap:8px;justify-content:center">
       <button type="button" class="gold-btn" onclick="loginAdmin()">Inloggen</button>
       <button type="button" class="secondary" onclick="closeModals()">Sluiten</button>
@@ -336,30 +337,32 @@ footer{padding:4px;font-size:.72rem;color:var(--muted);text-align:center}
 
 <script>
 const ADMIN_NAME='Arnouts(ADMIN)',ADMIN_PASS='2013';
+
+// ORIGINELE HOGERE PRIJZEN + UNIEKE HOEDJES, MUTSEN, SJAALS, KRONEN & MASKERS
 const WARRIORS=[
-  {id:'nightstalker',name:'NIGHTSTALKER',rarity:'blue',cost:0,hp:180,speed:4.5,dmg:24,rate:340,weapon:'ABYSS',superName:'Shadow Nova (8x Schaduwbollen)',superType:'nova',color:'#06d6a0',accent:'#00f2fe'},
-  {id:'blaze',name:'BLAZE',rarity:'blue',cost:80,hp:175,speed:4.6,dmg:28,rate:320,weapon:'INFERNO',superName:'Firestorm Ring',superType:'firestorm',color:'#ff5400',accent:'#ffbe0b'},
-  {id:'frostbyte',name:'FROSTBYTE',rarity:'blue',cost:100,hp:195,speed:4.2,dmg:25,rate:360,weapon:'GLACIER',superName:'Blizzard Freeze',superType:'freeze',color:'#38bdf8',accent:'#e0f2fe'},
-  {id:'viper',name:'VIPER',rarity:'blue',cost:110,hp:170,speed:4.8,dmg:22,rate:250,weapon:'VENOM',superName:'Poison Volley',superType:'volley',color:'#84cc16',accent:'#d9f99d'},
-  {id:'titan',name:'TITAN',rarity:'purple',cost:180,hp:270,speed:3.8,dmg:36,rate:460,weapon:'QUAKE',superName:'Earthquake Slam',superType:'quake',color:'#f59e0b',accent:'#fef08a'},
-  {id:'spectre',name:'SPECTRE',rarity:'purple',cost:200,hp:175,speed:4.9,dmg:27,rate:280,weapon:'PHANTOM',superName:'Phantom Dash',superType:'dash',color:'#c084fc',accent:'#f3e8ff'},
-  {id:'valkyrie',name:'VALKYRIE',rarity:'purple',cost:220,hp:205,speed:4.4,dmg:30,rate:320,weapon:'AETHER',superName:'Wings of Light (Heal + Beam)',superType:'healbeam',color:'#f472b6',accent:'#fbcfe8'},
-  {id:'chronos',name:'CHRONOS',rarity:'yellow',cost:300,hp:210,speed:4.5,dmg:33,rate:300,weapon:'TEMPO',superName:'Time Warp (Slow)',superType:'slow',color:'#eab308',accent:'#fef9c3'},
-  {id:'dragonlord',name:'DRAGONLORD',rarity:'yellow',cost:350,hp:240,speed:4.3,dmg:38,rate:350,weapon:'DRAKE',superName:'Dragon Breath',superType:'dragon',color:'#ef4444',accent:'#ffbe0b'},
-  {id:'ironman',name:'IRON MAN',rarity:'yellow',cost:400,hp:230,speed:4.6,dmg:35,rate:280,weapon:'REPULSOR',superName:'Unibeam Laser',superType:'beam',color:'#dc2626',accent:'#ffbe0b'},
-  {id:'gojo',name:'GOJO SATORU',rarity:'red',cost:500,hp:235,speed:4.8,dmg:40,rate:290,weapon:'LIMITLESS',superName:'Hollow Purple',superType:'purple',color:'#1e1b4b',accent:'#38bdf8'},
-  {id:'sukuna',name:'SUKUNA',rarity:'red',cost:550,hp:255,speed:4.8,dmg:44,rate:270,weapon:'DISMANTLE',superName:'Malevolent Shrine',superType:'shrine',color:'#f8fafc',accent:'#e11d48'},
-  {id:'toga',name:'HIMIKO TOGA',rarity:'red',cost:480,hp:195,speed:5.1,dmg:34,rate:230,weapon:'SYRINGE',superName:'Blood Dash & Heal (+60 HP)',superType:'blooddash',color:'#d6c7b2',accent:'#e11d48'},
-  {id:'shadowninja',name:'SHADOW NINJA',rarity:'blue',cost:140,hp:175,speed:5.0,dmg:26,rate:240,weapon:'KUNAI',superName:'Shadow Clone Barrage',superType:'volley',color:'#1e293b',accent:'#ef4444'},
-  {id:'cybersamurai',name:'CYBER SAMURAI',rarity:'purple',cost:250,hp:215,speed:4.6,dmg:35,rate:300,weapon:'PLASMA BLADE',superName:'Neon Slash Wave',superType:'beam',color:'#0f172a',accent:'#00f2fe'},
-  {id:'frostqueen',name:'FROST QUEEN',rarity:'purple',cost:260,hp:200,speed:4.3,dmg:32,rate:310,weapon:'ICE LANCE',superName:'Absolute Zero Freeze',superType:'freeze',color:'#0284c7',accent:'#bae6fd'},
-  {id:'voltphantom',name:'VOLT PHANTOM',rarity:'yellow',cost:340,hp:190,speed:5.1,dmg:34,rate:260,weapon:'LIGHTNING ORB',superName:'Thunder Dash',superType:'dash',color:'#facc15',accent:'#fef08a'},
-  {id:'venomviper',name:'VENOM VIPER',rarity:'purple',cost:240,hp:185,speed:4.8,dmg:30,rate:260,weapon:'ACID FANG',superName:'Toxic Nova',superType:'nova',color:'#15803d',accent:'#a3e635'},
-  {id:'solarknight',name:'SOLAR KNIGHT',rarity:'yellow',cost:380,hp:250,speed:4.2,dmg:37,rate:340,weapon:'SUNBLADE',superName:'Solar Flare',superType:'healbeam',color:'#f59e0b',accent:'#dc2626'},
-  {id:'voidreaper',name:'VOID REAPER',rarity:'red',cost:520,hp:225,speed:4.7,dmg:41,rate:290,weapon:'SOUL SCYTHE',superName:'Void Shrine',superType:'shrine',color:'#3b0764',accent:'#c084fc'},
-  {id:'mechatitan',name:'MECHA TITAN',rarity:'yellow',cost:390,hp:285,speed:3.7,dmg:40,rate:410,weapon:'ROCKET POD',superName:'Missile Barrage',superType:'bombs',color:'#475569',accent:'#38bdf8'},
-  {id:'pancake',name:'THE PANCAKE',rarity:'red',cost:0,secret:true,hp:265,speed:4.6,dmg:43,rate:270,weapon:'SYRUP CANNON',superName:'Maple Syrup Flood',superType:'slow',color:'#d97706',accent:'#fef08a'},
-  {id:'darksanta',name:'DARK SANTA',rarity:'red',cost:0,secret:true,hp:270,speed:4.4,dmg:45,rate:310,weapon:'COAL BOMB',superName:'Sleigh Bombardment',superType:'bombs',color:'#991b1b',accent:'#ffbe0b'}
+  {id:'nightstalker',name:'NIGHTSTALKER',rarity:'blue',cost:0,hp:180,speed:4.5,dmg:24,rate:340,weapon:'ABYSS',superName:'Shadow Nova (8x Schaduwbollen)',superType:'nova',color:'#06d6a0',accent:'#00f2fe',gear:'hood_scarf'},
+  {id:'blaze',name:'BLAZE',rarity:'blue',cost:180,hp:175,speed:4.6,dmg:28,rate:320,weapon:'INFERNO',superName:'Firestorm Ring',superType:'firestorm',color:'#ff5400',accent:'#ffbe0b',gear:'flame_bandana'},
+  {id:'frostbyte',name:'FROSTBYTE',rarity:'blue',cost:220,hp:195,speed:4.2,dmg:25,rate:360,weapon:'GLACIER',superName:'Blizzard Freeze',superType:'freeze',color:'#38bdf8',accent:'#e0f2fe',gear:'winter_beanie'},
+  {id:'viper',name:'VIPER',rarity:'blue',cost:250,hp:170,speed:4.8,dmg:22,rate:250,weapon:'VENOM',superName:'Poison Volley',superType:'volley',color:'#84cc16',accent:'#d9f99d',gear:'viper_cap'},
+  {id:'shadowninja',name:'SHADOW NINJA',rarity:'blue',cost:300,hp:175,speed:5.0,dmg:26,rate:240,weapon:'KUNAI',superName:'Shadow Clone Barrage',superType:'volley',color:'#1e293b',accent:'#ef4444',gear:'ninja_mask'},
+  {id:'titan',name:'TITAN',rarity:'purple',cost:420,hp:270,speed:3.8,dmg:36,rate:460,weapon:'QUAKE',superName:'Earthquake Slam',superType:'quake',color:'#f59e0b',accent:'#fef08a',gear:'viking_horns'},
+  {id:'spectre',name:'SPECTRE',rarity:'purple',cost:450,hp:175,speed:4.9,dmg:27,rate:280,weapon:'PHANTOM',superName:'Phantom Dash',superType:'dash',color:'#c084fc',accent:'#f3e8ff',gear:'phantom_hat'},
+  {id:'valkyrie',name:'VALKYRIE',rarity:'purple',cost:480,hp:205,speed:4.4,dmg:30,rate:320,weapon:'AETHER',superName:'Wings of Light (Heal + Beam)',superType:'healbeam',color:'#f472b6',accent:'#fbcfe8',gear:'winged_helm'},
+  {id:'venomviper',name:'VENOM VIPER',rarity:'purple',cost:520,hp:185,speed:4.8,dmg:30,rate:260,weapon:'ACID FANG',superName:'Toxic Nova',superType:'nova',color:'#15803d',accent:'#a3e635',gear:'toxic_goggles'},
+  {id:'cybersamurai',name:'CYBER SAMURAI',rarity:'purple',cost:560,hp:215,speed:4.6,dmg:35,rate:300,weapon:'PLASMA BLADE',superName:'Neon Slash Wave',superType:'beam',color:'#0f172a',accent:'#00f2fe',gear:'samurai_kabuto'},
+  {id:'frostqueen',name:'FROST QUEEN',rarity:'purple',cost:600,hp:200,speed:4.3,dmg:32,rate:310,weapon:'ICE LANCE',superName:'Absolute Zero Freeze',superType:'freeze',color:'#0284c7',accent:'#bae6fd',gear:'ice_tiara'},
+  {id:'chronos',name:'CHRONOS',rarity:'yellow',cost:720,hp:210,speed:4.5,dmg:33,rate:300,weapon:'TEMPO',superName:'Time Warp (Slow)',superType:'slow',color:'#eab308',accent:'#fef9c3',gear:'wizard_hat'},
+  {id:'voltphantom',name:'VOLT PHANTOM',rarity:'yellow',cost:760,hp:190,speed:5.1,dmg:34,rate:260,weapon:'LIGHTNING ORB',superName:'Thunder Dash',superType:'dash',color:'#facc15',accent:'#fef08a',gear:'lightning_visor'},
+  {id:'dragonlord',name:'DRAGONLORD',rarity:'yellow',cost:820,hp:240,speed:4.3,dmg:38,rate:350,weapon:'DRAKE',superName:'Dragon Breath',superType:'dragon',color:'#ef4444',accent:'#ffbe0b',gear:'dragon_crown'},
+  {id:'solarknight',name:'SOLAR KNIGHT',rarity:'yellow',cost:860,hp:250,speed:4.2,dmg:37,rate:340,weapon:'SUNBLADE',superName:'Solar Flare',superType:'healbeam',color:'#f59e0b',accent:'#dc2626',gear:'knight_plume'},
+  {id:'mechatitan',name:'MECHA TITAN',rarity:'yellow',cost:900,hp:285,speed:3.7,dmg:40,rate:410,weapon:'ROCKET POD',superName:'Missile Barrage',superType:'bombs',color:'#475569',accent:'#38bdf8',gear:'mecha_antenna'},
+  {id:'ironman',name:'IRON MAN',rarity:'yellow',cost:950,hp:230,speed:4.6,dmg:35,rate:280,weapon:'REPULSOR',superName:'Unibeam Laser',superType:'beam',color:'#dc2626',accent:'#ffbe0b',gear:'ironman'},
+  {id:'toga',name:'HIMIKO TOGA',rarity:'red',cost:1100,hp:195,speed:5.1,dmg:34,rate:230,weapon:'SYRINGE',superName:'Blood Dash & Heal (+60 HP)',superType:'blooddash',color:'#d6c7b2',accent:'#e11d48',gear:'toga'},
+  {id:'voidreaper',name:'VOID REAPER',rarity:'red',cost:1150,hp:225,speed:4.7,dmg:41,rate:290,weapon:'SOUL SCYTHE',superName:'Void Shrine',superType:'shrine',color:'#3b0764',accent:'#c084fc',gear:'reaper_hood'},
+  {id:'gojo',name:'GOJO SATORU',rarity:'red',cost:1200,hp:235,speed:4.8,dmg:40,rate:290,weapon:'LIMITLESS',superName:'Hollow Purple',superType:'purple',color:'#1e1b4b',accent:'#38bdf8',gear:'gojo'},
+  {id:'sukuna',name:'SUKUNA',rarity:'red',cost:1250,hp:255,speed:4.8,dmg:44,rate:270,weapon:'DISMANTLE',superName:'Malevolent Shrine',superType:'shrine',color:'#f8fafc',accent:'#e11d48',gear:'sukuna'},
+  {id:'pancake',name:'THE PANCAKE',rarity:'red',cost:0,secret:true,hp:265,speed:4.6,dmg:43,rate:270,weapon:'SYRUP CANNON',superName:'Maple Syrup Flood',superType:'slow',color:'#d97706',accent:'#fef08a',gear:'butter_hat'},
+  {id:'darksanta',name:'DARK SANTA',rarity:'red',cost:0,secret:true,hp:270,speed:4.4,dmg:45,rate:310,weapon:'COAL BOMB',superName:'Sleigh Bombardment',superType:'bombs',color:'#991b1b',accent:'#ffbe0b',gear:'santa_hat'}
 ];
 
 const MAPS={
@@ -373,10 +376,52 @@ const MAPS={
   BOS:{bg:'#14291d',tile1:'#1a3626',tile2:'#12261b',bush1:'#14532d',bush2:'#16a34a',bushHi:'#4ade80',wall:'#713f12'}
 };
 
-let profile={name:'Krijger',bits:150,dust:0,unlocked:['nightstalker'],equipped:'nightstalker',levels:{nightstalker:1},friends:[],claimedTiers:[]};
+const STORE_PREFIX='sb_master_prof_';
+let profile={name:'Krijger',password:'',bits:150,dust:0,unlocked:['nightstalker'],equipped:'nightstalker',levels:{nightstalker:1},friends:[],claimedTiers:[]};
 let previewId='nightstalker',selectedMap='GRAS',selectedMode='SOLO',isAdmin=false,isSpectating=false,spectatorIdx=0,camAngle=0,inBattle=false,matchTimeLeft=90,matchTimerInterval=null;
-let mqttClient=null;const TOPIC='shadowbrawl_v24/';
+let mqttClient=null;const TOPIC='shadowbrawl_master/';
 let chatMessages=[{from:'Systeem',text:'Welkom! Typ normaal van links naar rechts.'}];
+
+// SCAN ALLE LOCALSTORAGE-SLEUTELS EN HERSTEL ALLE OUDE ACCOUNTS, VRIENDEN & WACHTWOORDEN
+function scanAndRestoreAllAccounts(){
+  for(let i=0;i<localStorage.length;i++){
+    const k=localStorage.key(i);
+    if(!k)continue;
+    try{
+      const raw=localStorage.getItem(k);
+      if(!raw||!raw.startsWith('{'))continue;
+      const obj=JSON.parse(raw);
+      if(obj&&typeof obj.name==='string'&&obj.name.trim().length>=2&&(Array.isArray(obj.unlocked)||Array.isArray(obj.friends)||typeof obj.bits==='number')){
+        const clean=obj.name.trim();
+        const mk=STORE_PREFIX+clean.toLowerCase();
+        const curRaw=localStorage.getItem(mk);
+        if(!curRaw){
+          localStorage.setItem(mk,JSON.stringify(obj));
+        }else{
+          const m=JSON.parse(curRaw);
+          m.bits=Math.max(m.bits||0,obj.bits||0);
+          m.dust=Math.max(m.dust||0,obj.dust||0);
+          if(obj.password&&!m.password)m.password=obj.password;
+          m.unlocked=Array.from(new Set([...(m.unlocked||['nightstalker']),...(obj.unlocked||[])]));
+          m.friends=Array.from(new Set([...(m.friends||[]),...(obj.friends||[])]));
+          m.levels=Object.assign({},obj.levels||{},m.levels||{});
+          localStorage.setItem(mk,JSON.stringify(m));
+        }
+      }
+    }catch(e){}
+  }
+}
+
+function getAllSavedAccounts(){
+  const list=[];
+  for(let i=0;i<localStorage.length;i++){
+    const k=localStorage.key(i);
+    if(k&&k.startsWith(STORE_PREFIX)){
+      try{const d=JSON.parse(localStorage.getItem(k));if(d&&d.name)list.push(d);}catch(e){}
+    }
+  }
+  return list;
+}
 
 function initCloud(){
   try{
@@ -399,47 +444,68 @@ function initCloud(){
 
 function showToast(txt){const t=document.getElementById('toast');t.innerText=txt;t.style.display='block';clearTimeout(t._t);t._t=setTimeout(()=>t.style.display='none',3200);}
 
-function loadProfileFor(u){
-  const cleanName=u||'Krijger';
-  const s=localStorage.getItem('sb_v24_'+cleanName.toLowerCase());
-  profile=s?JSON.parse(s):{name:cleanName,bits:cleanName===ADMIN_NAME?99999:150,dust:0,unlocked:['nightstalker'],equipped:'nightstalker',levels:{nightstalker:1},friends:[],claimedTiers:[]};
-  profile.name=cleanName;previewId=profile.equipped||'nightstalker';
+function loadProfileFor(u,passToSet){
+  const cleanName=(u||'Krijger').trim();
+  const s=localStorage.getItem(STORE_PREFIX+cleanName.toLowerCase());
+  profile=s?JSON.parse(s):{name:cleanName,password:passToSet||'',bits:cleanName===ADMIN_NAME?99999:150,dust:0,unlocked:['nightstalker'],equipped:'nightstalker',levels:{nightstalker:1},friends:[],claimedTiers:[]};
+  profile.name=cleanName;
+  if(passToSet&&!profile.password)profile.password=passToSet;
+  if(!Array.isArray(profile.friends))profile.friends=[];
+  if(!Array.isArray(profile.unlocked))profile.unlocked=['nightstalker'];
+  previewId=profile.equipped||'nightstalker';
   document.getElementById('name-input').value=cleanName;
+  document.getElementById('account-btn').innerText=`👤 ${cleanName}`;
   isAdmin=(cleanName===ADMIN_NAME);
   document.getElementById('admin-btn').style.display=isAdmin?'inline-block':'none';
   if(mqttClient&&mqttClient.connected)mqttClient.subscribe(TOPIC+'user/'+cleanName.toLowerCase());
   saveProfile();updateTopUI();renderWarriorGrid();renderFriendsHub();
 }
-function saveProfile(){if(!profile.name)return;localStorage.setItem('sb_v24_'+profile.name.toLowerCase(),JSON.stringify(profile));localStorage.setItem('sb_v24_last',profile.name);}
-
-function changeNameFromLobby(){
-  const val=document.getElementById('name-input').value.trim();
-  if(!val)return;
-  if(val===ADMIN_NAME){openAuthModal();document.getElementById('auth-username').value=ADMIN_NAME;return;}
-  loadProfileFor(val);
-  showToast(`Naam gewijzigd naar ${val}`);
-}
+function saveProfile(){if(!profile.name)return;localStorage.setItem(STORE_PREFIX+profile.name.toLowerCase(),JSON.stringify(profile));localStorage.setItem('sb_master_last_user',profile.name);}
 
 function openAuthModal(){
-  document.getElementById('auth-username').value=profile.name;
+  scanAndRestoreAllAccounts();
+  const saved=getAllSavedAccounts();
+  const box=document.getElementById('saved-accounts-list');
+  box.innerHTML=saved.map(acc=>`<button type="button" class="secondary" style="font-size:.72rem;padding:4px 9px" onclick="selectSavedAcc('${acc.name.replace(/'/g,"\\'")}')">👤 ${acc.name} (${acc.friends?acc.friends.length:0} vrienden)</button>`).join('');
+  document.getElementById('auth-username').value='';
   document.getElementById('auth-password').value='';
   document.getElementById('auth-status-msg').style.display='none';
   document.getElementById('auth-modal').style.display='flex';
 }
 
+function selectSavedAcc(name){
+  document.getElementById('auth-username').value=name;
+  document.getElementById('auth-password').focus();
+}
+
 function submitAuthForm(){
-  const u=document.getElementById('auth-username').value.trim(),p=document.getElementById('auth-password').value.trim(),e=document.getElementById('auth-status-msg');
-  if(!u||u.length<2){e.innerText='Vul een naam in!';e.style.display='block';return;}
-  if(u===ADMIN_NAME&&p!==ADMIN_PASS){e.innerText='Verkeerd wachtwoord voor Arnouts(ADMIN)!';e.style.display='block';return;}
-  e.style.display='none';document.getElementById('auth-modal').style.display='none';loadProfileFor(u);
-  showToast(`Ingelogd als ${u}!`);
+  const u=document.getElementById('auth-username').value.trim();
+  const p=document.getElementById('auth-password').value.trim();
+  const e=document.getElementById('auth-status-msg');
+  if(!u||u.length<2){e.innerText='Vul jouw accountnaam in!';e.style.display='block';return;}
+  if(u===ADMIN_NAME){
+    if(p!==ADMIN_PASS){e.innerText='Verkeerd wachtwoord voor Arnouts(ADMIN)!';e.style.display='block';return;}
+    e.style.display='none';closeModals();loadProfileFor(ADMIN_NAME,ADMIN_PASS);isAdmin=true;
+    document.getElementById('admin-btn').style.display='inline-block';
+    showToast(`Welkom terug, ${ADMIN_NAME}!`);
+    return;
+  }
+  const existingRaw=localStorage.getItem(STORE_PREFIX+u.toLowerCase());
+  if(existingRaw){
+    const existing=JSON.parse(existingRaw);
+    if(existing.password&&existing.password!==p){
+      e.innerText='Verkeerd wachtwoord voor dit account!';e.style.display='block';return;
+    }
+  }
+  e.style.display='none';closeModals();loadProfileFor(u,p);
+  showToast(`Ingelogd op account: ${u}!`);
 }
 
 function checkPromoLive(){
   const c=document.getElementById('promo-input').value.trim().toUpperCase();
   if(c==='PANCAKE'){if(!profile.unlocked.includes('pancake')){profile.unlocked.push('pancake');saveProfile();renderWarriorGrid();showToast('🥞 THE PANCAKE ONTGRENDELD!');}document.getElementById('promo-input').value='';}
   else if(c==='SANTA'){if(!profile.unlocked.includes('darksanta')){profile.unlocked.push('darksanta');saveProfile();renderWarriorGrid();showToast('🎅 DARK SANTA ONTGRENDELD!');}document.getElementById('promo-input').value='';}
-  else if(c==='BITS500'){if(!localStorage.getItem('sb24_b500_'+profile.name)){localStorage.setItem('sb24_b500_'+profile.name,'1');profile.bits+=500;saveProfile();updateTopUI();showToast('🪙 +500 Bits!');}document.getElementById('promo-input').value='';}
+  else if(c==='BITS500'){if(!localStorage.getItem('sb26_b500_'+profile.name)){localStorage.setItem('sb26_b500_'+profile.name,'1');profile.bits+=500;saveProfile();updateTopUI();showToast('🪙 +500 Bits!');}document.getElementById('promo-input').value='';}
 }
 
 function updateTopUI(){
@@ -457,9 +523,12 @@ function renderWarriorGrid(){
     const owned=profile.unlocked.includes(w.id),isEq=profile.equipped===w.id,isPrev=previewId===w.id;
     const card=document.createElement('div');
     card.className=`w-card rarity-${w.rarity} ${isEq?'equipped':''} ${isPrev?'previewing':''}`;
-    card.innerHTML=`${isEq?'<span class="eq-tag">AAN</span>':''}${!owned?`<span class="w-tag">🪙 ${w.cost}</span>`:(w.secret?'<span class="w-tag" style="background:#ff2a5f;color:#fff">GEHEIM</span>':'')}<div class="w-orb" style="background:${w.color};border-color:${w.accent}"></div><strong>${w.name}</strong><span>${owned?'Lvl '+(profile.levels[w.id]||1):w.weapon}</span>`;
+    card.innerHTML=`${isEq?'<span class="eq-tag">AAN</span>':''}${!owned?`<span class="w-tag">🪙 ${w.cost}</span>`:(w.secret?'<span class="w-tag" style="background:#ff2a5f;color:#fff">GEHEIM</span>':'')}<canvas width="64" height="64"></canvas><strong>${w.name}</strong><span>${owned?'Lvl '+(profile.levels[w.id]||1):w.weapon}</span>`;
     card.onclick=()=>{previewId=w.id;renderWarriorGrid();};
     grid.appendChild(card);
+    // Teken het echte gepersonaliseerde poppetje op elk kaartje!
+    const miniCtx=card.querySelector('canvas').getContext('2d');
+    drawWarriorCharacter(miniCtx,32,46,w,Math.PI/2,false,1,'',false,true);
   });
   const sel=WARRIORS.find(w=>w.id===previewId)||WARRIORS[0],owned=profile.unlocked.includes(sel.id),lvl=profile.levels[sel.id]||1;
   document.getElementById('sc-name').innerText=sel.name;
@@ -491,14 +560,20 @@ function selectGameMode(m){selectedMode=m;['SOLO','KROON','REACTOR','ECLIPSE','1
 function leaveSquad(){document.getElementById('room-input').value='PRIV-'+Math.floor(1000+Math.random()*9000);showToast('Nieuwe privé kamer klaar!');}
 function openLobby(){inBattle=false;isSpectating=false;clearInterval(matchTimerInterval);document.getElementById('spectator-banner').style.display='none';document.getElementById('join-overlay').style.display='flex';renderWarriorGrid();}
 
-// REALISTISCHE CHARACTER RENDERER (INCL. SUKUNA)
-function drawWarriorCharacter(c,x,y,w,ang,hidden,hpPct,label,sup){
+// =========================================================================
+// GEPERSONALISEERDE KRIJGERS MET HOEDJES, MUTSEN, DASSEN/SJAALS & KRONEN
+// =========================================================================
+function drawWarriorCharacter(c,x,y,w,ang,hidden,hpPct,label,sup,isIcon){
   c.save();c.translate(x,y);if(hidden)c.globalAlpha=0.42;
-  c.fillStyle='rgba(0,0,0,0.42)';c.beginPath();c.ellipse(0,14,18,9,0,0,Math.PI*2);c.fill();
-  if(sup){c.strokeStyle=w.accent;c.lineWidth=3;c.beginPath();c.arc(0,0,26+Math.sin(Date.now()*0.015)*4,0,Math.PI*2);c.stroke();}
-  if(w.id==='sukuna'){
-    c.fillStyle='rgba(225,29,72,0.25)';c.beginPath();c.arc(0,-4,24,0,Math.PI*2);c.fill();
-    c.fillStyle='#0f172a';c.fillRect(-10,4,20,11);
+  if(!isIcon){
+    c.fillStyle='rgba(0,0,0,0.42)';c.beginPath();c.ellipse(0,14,18,9,0,0,Math.PI*2);c.fill();
+    if(sup){c.strokeStyle=w.accent;c.lineWidth=3;c.beginPath();c.arc(0,0,26+Math.sin(Date.now()*0.015)*4,0,Math.PI*2);c.stroke();}
+  }
+
+  const g=w.gear||w.id;
+  if(g==='sukuna'){
+    c.fillStyle='rgba(225,29,72,0.28)';c.beginPath();c.arc(0,-6,23,0,Math.PI*2);c.fill();
+    c.fillStyle='#0f172a';c.fillRect(-10,4,20,10);
     c.fillStyle='#f8fafc';c.beginPath();c.moveTo(-13,-10);c.lineTo(13,-10);c.lineTo(15,7);c.lineTo(-15,7);c.closePath();c.fill();
     c.strokeStyle='#9f1239';c.lineWidth=3;c.beginPath();c.moveTo(-5,-10);c.lineTo(0,1);c.lineTo(5,-10);c.stroke();
     c.fillStyle='#6b21a8';c.fillRect(-13,1,26,4);
@@ -509,19 +584,20 @@ function drawWarriorCharacter(c,x,y,w,ang,hidden,hpPct,label,sup){
     c.fillStyle='#fb7185';c.beginPath();c.moveTo(-11,-20);c.lineTo(-8,-32);c.lineTo(-3,-26);c.lineTo(0,-34);c.lineTo(4,-26);c.lineTo(9,-31);c.lineTo(11,-20);c.closePath();c.fill();
     c.strokeStyle='#090d16';c.lineWidth=1.6;c.beginPath();c.moveTo(-4,-23);c.lineTo(4,-23);c.moveTo(-8,-16);c.lineTo(-5,-13);c.moveTo(8,-16);c.lineTo(5,-13);c.stroke();
     c.fillStyle='#e11d48';c.fillRect(-5.5,-18,3.2,2);c.fillRect(2.3,-18,3.2,2);
-  }else if(w.id==='gojo'){
+  }else if(g==='gojo'){
     c.fillStyle='#0f172a';c.beginPath();c.arc(0,-2,14,0,Math.PI*2);c.fill();
+    c.fillStyle='#38bdf8';c.fillRect(-11,-8,22,4.5);
     c.fillStyle='#fde68a';c.beginPath();c.arc(0,-17,10.5,0,Math.PI*2);c.fill();
     c.fillStyle='#020617';c.fillRect(-10.5,-21,21,6);
     c.fillStyle='#f8fafc';c.beginPath();c.moveTo(-11,-21);c.lineTo(-9,-34);c.lineTo(-3,-27);c.lineTo(0,-36);c.lineTo(4,-27);c.lineTo(10,-33);c.lineTo(11,-21);c.closePath();c.fill();
-  }else if(w.id==='ironman'){
+  }else if(g==='ironman'){
     c.fillStyle='#dc2626';c.beginPath();c.arc(0,-2,14.5,0,Math.PI*2);c.fill();
     c.fillStyle='#ffbe0b';c.fillRect(-8,-7,16,10);
     c.fillStyle='#00f2fe';c.beginPath();c.arc(0,-2,3.8,0,Math.PI*2);c.fill();
     c.fillStyle='#dc2626';c.beginPath();c.arc(0,-17,11,0,Math.PI*2);c.fill();
     c.fillStyle='#ffbe0b';c.fillRect(-7,-21,14,9);
     c.fillStyle='#e0f2fe';c.fillRect(-5.5,-18,4,2);c.fillRect(1.5,-18,4,2);
-  }else if(w.id==='toga'){
+  }else if(g==='toga'){
     c.fillStyle='#1e3a8a';c.beginPath();c.arc(0,-2,13.5,0,Math.PI*2);c.fill();
     c.fillStyle='#d6c7b2';c.fillRect(-12,-10,24,15);
     c.fillStyle='#e11d48';c.beginPath();c.moveTo(0,-8);c.lineTo(-5,-3);c.lineTo(5,-3);c.closePath();c.fill();
@@ -529,13 +605,74 @@ function drawWarriorCharacter(c,x,y,w,ang,hidden,hpPct,label,sup){
     c.fillStyle='#facc15';c.beginPath();c.arc(-11,-24,5.5,0,Math.PI*2);c.arc(11,-24,5.5,0,Math.PI*2);c.fill();c.beginPath();c.arc(0,-22,10.5,Math.PI,0);c.fill();
   }else{
     c.fillStyle=w.color;c.beginPath();c.arc(0,-2,14,0,Math.PI*2);c.fill();c.strokeStyle=w.accent;c.lineWidth=2.5;c.stroke();
-    c.fillStyle='#fde68a';c.beginPath();c.arc(0,-17,10.5,0,Math.PI*2);c.fill();
+    c.fillStyle=(g==='ninja_mask'||g==='samurai_kabuto'||g==='mecha_antenna'||g==='reaper_hood')?w.color:'#fde68a';
+    c.beginPath();c.arc(0,-17,10.5,0,Math.PI*2);c.fill();
     c.fillStyle=w.accent;c.fillRect(-6,-19,12,3);
+
+    if(g==='hood_scarf'){
+      c.fillStyle='#022c22';c.beginPath();c.arc(0,-19,11.5,Math.PI,0);c.fill();
+      c.fillStyle='#00f2fe';c.fillRect(-12,-9,24,4.5);c.fillRect(6,-9,5,13);
+    }else if(g==='flame_bandana'){
+      c.fillStyle='#dc2626';c.fillRect(-11,-24,22,4);c.beginPath();c.moveTo(10,-22);c.lineTo(18,-26);c.lineTo(16,-19);c.closePath();c.fill();
+      c.fillStyle='#ffbe0b';c.fillRect(-11,-9,22,4);
+    }else if(g==='winter_beanie'){
+      c.fillStyle='#0284c7';c.beginPath();c.arc(0,-22,11,Math.PI,0);c.fill();
+      c.fillStyle='#fff';c.fillRect(-11,-23,22,3.5);c.beginPath();c.arc(0,-34,4,0,Math.PI*2);c.fill();
+      c.fillStyle='#bae6fd';c.fillRect(-12,-9,24,5);c.fillRect(-9,-9,5,12);
+    }else if(g==='viper_cap'){
+      c.fillStyle='#365314';c.beginPath();c.arc(0,-21,11,Math.PI,0);c.fill();
+      c.fillStyle='#a3e635';c.fillRect(-11,-22,25,3.5);
+    }else if(g==='ninja_mask'){
+      c.fillStyle='#ef4444';c.fillRect(-11,-23,22,3.5);c.fillRect(-12,-9,24,4.5);
+    }else if(g==='viking_horns'){
+      c.fillStyle='#78350f';c.beginPath();c.arc(0,-21,11.5,Math.PI,0);c.fill();
+      c.fillStyle='#fef3c7';c.beginPath();c.moveTo(-10,-22);c.lineTo(-19,-32);c.lineTo(-8,-26);c.closePath();c.fill();
+      c.beginPath();c.moveTo(10,-22);c.lineTo(19,-32);c.lineTo(8,-26);c.closePath();c.fill();
+    }else if(g==='phantom_hat'){
+      c.fillStyle='#4c1d95';c.fillRect(-15,-23,30,3.5);c.fillRect(-8,-35,16,12);
+      c.fillStyle='#e9d5ff';c.fillRect(-8,-27,16,3);c.fillRect(-11,-9,22,4);
+    }else if(g==='winged_helm'){
+      c.fillStyle='#fbcfe8';c.beginPath();c.moveTo(-10,-21);c.lineTo(-18,-31);c.lineTo(-8,-26);c.closePath();c.fill();
+      c.beginPath();c.moveTo(10,-21);c.lineTo(18,-31);c.lineTo(8,-26);c.closePath();c.fill();
+    }else if(g==='toxic_goggles'){
+      c.fillStyle='#a3e635';c.beginPath();c.arc(-4.5,-18,3.8,0,Math.PI*2);c.arc(4.5,-18,3.8,0,Math.PI*2);c.fill();
+    }else if(g==='samurai_kabuto'){
+      c.fillStyle='#1e293b';c.beginPath();c.arc(0,-21,12,Math.PI,0);c.fill();
+      c.fillStyle='#00f2fe';c.beginPath();c.moveTo(-8,-26);c.lineTo(0,-22);c.lineTo(8,-26);c.lineTo(0,-33);c.closePath();c.fill();
+    }else if(g==='ice_tiara'){
+      c.fillStyle='#e0f2fe';c.beginPath();c.moveTo(-9,-24);c.lineTo(-5,-34);c.lineTo(0,-27);c.lineTo(5,-34);c.lineTo(9,-24);c.closePath();c.fill();
+    }else if(g==='wizard_hat'){
+      c.fillStyle='#713f12';c.fillRect(-15,-23,30,3);c.beginPath();c.moveTo(-10,-23);c.lineTo(2,-39);c.lineTo(10,-23);c.closePath();c.fill();
+      c.fillStyle='#fef08a';c.beginPath();c.arc(0,-29,2.5,0,Math.PI*2);c.fill();
+    }else if(g==='lightning_visor'){
+      c.fillStyle='#fef08a';c.beginPath();c.moveTo(-7,-24);c.lineTo(-12,-35);c.lineTo(-3,-26);c.closePath();c.fill();
+      c.beginPath();c.moveTo(7,-24);c.lineTo(12,-35);c.lineTo(3,-26);c.closePath();c.fill();
+    }else if(g==='dragon_crown'){
+      c.fillStyle='#ffbe0b';c.beginPath();c.moveTo(-10,-23);c.lineTo(-10,-33);c.lineTo(-4,-27);c.lineTo(0,-35);c.lineTo(4,-27);c.lineTo(10,-33);c.lineTo(10,-23);c.closePath();c.fill();
+    }else if(g==='knight_plume'){
+      c.fillStyle='#d97706';c.fillRect(-10,-25,20,10);
+      c.fillStyle='#dc2626';c.beginPath();c.arc(0,-29,6,0,Math.PI*2);c.fill();
+    }else if(g==='mecha_antenna'){
+      c.strokeStyle='#38bdf8';c.lineWidth=2.5;c.beginPath();c.moveTo(0,-26);c.lineTo(0,-36);c.stroke();
+      c.fillStyle='#ff2a5f';c.beginPath();c.arc(0,-37,3.5,0,Math.PI*2);c.fill();
+    }else if(g==='reaper_hood'){
+      c.fillStyle='#1e1b4b';c.beginPath();c.moveTo(-13,-14);c.lineTo(0,-33);c.lineTo(13,-14);c.closePath();c.fill();
+      c.fillStyle='#c084fc';c.fillRect(-12,-9,24,4);
+    }else if(g==='butter_hat'){
+      c.fillStyle='#f59e0b';c.beginPath();c.ellipse(0,-25,15,5,0,0,Math.PI*2);c.fill();
+      c.fillStyle='#fef08a';c.fillRect(-4,-30,8,5);
+    }else if(g==='santa_hat'){
+      c.fillStyle='#dc2626';c.beginPath();c.moveTo(-11,-23);c.lineTo(4,-37);c.lineTo(11,-23);c.closePath();c.fill();
+      c.fillStyle='#fff';c.fillRect(-12,-24,24,4);c.beginPath();c.arc(5,-37,3.5,0,Math.PI*2);c.fill();
+    }
   }
-  c.fillStyle=w.accent;c.beginPath();c.arc(Math.cos(ang)*18,Math.sin(ang)*18-3,4.5,0,Math.PI*2);c.fill();
-  c.globalAlpha=1;c.fillStyle='rgba(0,0,0,0.65)';c.fillRect(-20,-44,40,5);
-  c.fillStyle=hpPct>0.35?'#06d6a0':'#ff2a5f';c.fillRect(-20,-44,40*Math.max(0,Math.min(1,hpPct)),5);
-  c.fillStyle='#fff';c.font='bold 10px sans-serif';c.textAlign='center';c.fillText(label,0,-48);
+
+  if(!isIcon){
+    c.fillStyle=w.accent;c.beginPath();c.arc(Math.cos(ang)*18,Math.sin(ang)*18-3,4.5,0,Math.PI*2);c.fill();
+    c.globalAlpha=1;c.fillStyle='rgba(0,0,0,0.65)';c.fillRect(-20,-45,40,5);
+    c.fillStyle=hpPct>0.35?'#06d6a0':'#ff2a5f';c.fillRect(-20,-45,40*Math.max(0,Math.min(1,hpPct)),5);
+    c.fillStyle='#fff';c.font='bold 10px sans-serif';c.textAlign='center';c.fillText(label,0,-49);
+  }
   c.restore();
 }
 
@@ -543,8 +680,8 @@ function drawLobbyPodium(){
   const c=document.getElementById('squad-preview');if(!c)return;
   const p=c.getContext('2d');p.clearRect(0,0,c.width,c.height);
   const sel=WARRIORS.find(w=>w.id===previewId)||WARRIORS[0];
-  p.fillStyle='#143326';p.beginPath();p.ellipse(c.width/2,92,65,20,0,0,Math.PI*2);p.fill();p.strokeStyle='#06d6a0';p.lineWidth=2;p.stroke();
-  drawWarriorCharacter(p,c.width/2,74,sel,Math.PI/2,false,1,profile.name||'Krijger',false);
+  p.fillStyle='#143326';p.beginPath();p.ellipse(c.width/2,102,68,21,0,0,Math.PI*2);p.fill();p.strokeStyle='#06d6a0';p.lineWidth=2;p.stroke();
+  drawWarriorCharacter(p,c.width/2,84,sel,Math.PI/2,false,1,profile.name||'Krijger',false,false);
 }
 
 // ARENA ENGINE
@@ -672,8 +809,8 @@ function renderGame(){
   for(let gx=0;gx<WORLD;gx+=70)for(let gy=0;gy<WORLD;gy+=70){ctx.fillStyle=((gx+gy)/70)%2===0?m.tile1:m.tile2;ctx.fillRect(gx,gy,70,70);}
   ctx.strokeStyle='#ff2a5f';ctx.lineWidth=8;ctx.strokeRect(0,0,WORLD,WORLD);
   walls.forEach(w=>{ctx.fillStyle='rgba(0,0,0,0.4)';ctx.fillRect(w.x+4,w.y+8,w.w,w.h);ctx.fillStyle=m.wall;ctx.fillRect(w.x,w.y,w.w,w.h);});
-  enemies.forEach(e=>{if(!e.alive)return;const h=isInBush(e);if(!h||isSpectating)drawWarriorCharacter(ctx,e.x,e.y,e.wData,e.angle,h,e.hp/e.maxHp,e.name,false);});
-  if(player.alive&&!isSpectating)drawWarriorCharacter(ctx,player.x,player.y,player.wData,player.angle,isInBush(player),player.hp/player.maxHp,player.name,player.superTimer>0);
+  enemies.forEach(e=>{if(!e.alive)return;const h=isInBush(e);if(!h||isSpectating)drawWarriorCharacter(ctx,e.x,e.y,e.wData,e.angle,h,e.hp/e.maxHp,e.name,false,false);});
+  if(player.alive&&!isSpectating)drawWarriorCharacter(ctx,player.x,player.y,player.wData,player.angle,isInBush(player),player.hp/player.maxHp,player.name,player.superTimer>0,false);
   bushes.forEach(b=>drawRealisticBush(ctx,b,m,player.alive&&!isSpectating&&Math.hypot(player.x-b.x,player.y-b.y)<b.r+12));
   projectiles.forEach(p=>{ctx.fillStyle=p.color;ctx.beginPath();ctx.arc(p.x,p.y,p.radius,0,Math.PI*2);ctx.fill();});
   ctx.restore();requestAnimationFrame(loop);
@@ -717,8 +854,22 @@ document.getElementById('shoot-btn').addEventListener('pointerdown',e=>{
 document.getElementById('super-btn').addEventListener('pointerdown',e=>{e.preventDefault();triggerPlayerSuper();});
 
 // VRIENDEN, CHAT, STERRENPAD & ADMIN
-function addFriendFromSearch(){const n=document.getElementById('friend-search').value.trim();if(n&&n!==profile.name&&!profile.friends.includes(n)){profile.friends.push(n);saveProfile();renderFriendsHub();showToast(`✅ ${n} toegevoegd!`);}document.getElementById('friend-search').value='';}
-function renderFriendsHub(){const l=document.getElementById('friend-list');l.innerHTML=profile.friends.length?profile.friends.map(f=>`<div class="friend-row"><span>🟢 <strong>${f}</strong></span><button type="button" class="secondary" style="padding:3px 7px;font-size:.66rem" onclick="openChatHub()">💬 Chat</button></div>`).join(''):'<div style="font-size:.74rem;color:var(--muted);padding:8px">Nog geen vrienden.</div>';}
+function addFriendFromSearch(){
+  const n=document.getElementById('friend-search').value.trim();
+  if(n&&n!==profile.name&&!profile.friends.includes(n)){
+    profile.friends.push(n);saveProfile();renderFriendsHub();showToast(`✅ ${n} toegevoegd!`);
+  }
+  document.getElementById('friend-search').value='';
+}
+function removeFriend(n){
+  profile.friends=profile.friends.filter(f=>f!==n);
+  saveProfile();renderFriendsHub();
+}
+function renderFriendsHub(){
+  document.getElementById('friend-count-lbl').innerText=`${profile.friends.length} Vrienden`;
+  const l=document.getElementById('friend-list');
+  l.innerHTML=profile.friends.length?profile.friends.map(f=>`<div class="friend-row"><span>🟢 <strong>${f}</strong></span><div style="display:flex;gap:4px"><button type="button" class="secondary" style="padding:3px 7px;font-size:.66rem" onclick="openChatHub()">💬 Chat</button><button type="button" class="secondary" style="padding:3px 6px;font-size:.62rem;color:#ff2a5f" onclick="removeFriend('${f.replace(/'/g,"\\'")}')">✕</button></div></div>`).join(''):'<div style="font-size:.74rem;color:var(--muted);padding:8px">Nog geen vrienden.</div>';
+}
 function openChatHub(){document.getElementById('chat-modal').style.display='flex';renderChatBox();}
 function sendChatMessage(){const i=document.getElementById('chat-msg-input'),t=i.value.trim();if(!t)return;i.value='';chatMessages.push({from:profile.name,text:t});renderChatBox();if(mqttClient&&mqttClient.connected)mqttClient.publish(TOPIC+'global',JSON.stringify({type:'CHAT',from:profile.name,text:t}));}
 function renderChatBox(){const b=document.getElementById('chat-messages-box');b.innerHTML=chatMessages.map(m=>`<div dir="ltr" style="font-size:.82rem;color:#fff;text-align:left;direction:ltr"><strong style="color:var(--gold)">${m.from}:</strong> ${m.text}</div>`).join('');b.scrollTop=b.scrollHeight;}
@@ -730,10 +881,28 @@ function openStarPath(){
   document.getElementById('star-path-modal').style.display='flex';
 }
 
-function openAdminLogin(){if(profile.name!==ADMIN_NAME)return showToast('Alleen Arnouts(ADMIN) heeft toegang!');document.getElementById('admin-err').style.display='none';document.getElementById('admin-login-modal').style.display='flex';}
-function loginAdmin(){if(profile.name!==ADMIN_NAME||document.getElementById('admin-pass').value!==ADMIN_PASS){document.getElementById('admin-err').style.display='block';return;}isAdmin=true;document.getElementById('admin-login-modal').style.display='none';openAdminPanel();}
-function openAdminPanel(){if(!isAdmin&&profile.name!==ADMIN_NAME)return;document.getElementById('admin-warrior-select').innerHTML=WARRIORS.map(w=>`<option value="${w.id}">${w.name}</option>`).join('');document.getElementById('admin-panel-modal').style.display='flex';}
-function adminGiftBitsToPlayer(){const t=document.getElementById('admin-bits-target').value.trim(),a=parseInt(document.getElementById('admin-bits-amount').value,10);if(!t||isNaN(a)||a<=0)return showToast('Vul naam en aantal Bits in!');const k='sb_v24_'+t.toLowerCase(),ex=localStorage.getItem(k);if(ex){const p=JSON.parse(ex);p.bits=(p.bits||0)+a;localStorage.setItem(k,JSON.stringify(p));}if(t.toLowerCase()===profile.name.toLowerCase()){profile.bits+=a;saveProfile();updateTopUI();}if(mqttClient&&mqttClient.connected)mqttClient.publish(TOPIC+'user/'+t.toLowerCase(),JSON.stringify({type:'GIFT_BITS',from:profile.name,to:t,amount:a}));showToast(`🎁 ${a} Bits gestuurd naar ${t}!`);}
+function openAdminLogin(){
+  document.getElementById('admin-err').style.display='none';
+  document.getElementById('admin-pass').value='';
+  document.getElementById('admin-login-modal').style.display='flex';
+}
+function loginAdmin(){
+  if(document.getElementById('admin-pass').value!==ADMIN_PASS){
+    document.getElementById('admin-err').style.display='block';
+    return;
+  }
+  closeModals();
+  loadProfileFor(ADMIN_NAME,ADMIN_PASS);
+  isAdmin=true;
+  document.getElementById('admin-btn').style.display='inline-block';
+  openAdminPanel();
+}
+function openAdminPanel(){
+  if(!isAdmin&&profile.name!==ADMIN_NAME)return openAdminLogin();
+  document.getElementById('admin-warrior-select').innerHTML=WARRIORS.map(w=>`<option value="${w.id}">${w.name}</option>`).join('');
+  document.getElementById('admin-panel-modal').style.display='flex';
+}
+function adminGiftBitsToPlayer(){const t=document.getElementById('admin-bits-target').value.trim(),a=parseInt(document.getElementById('admin-bits-amount').value,10);if(!t||isNaN(a)||a<=0)return showToast('Vul naam en aantal Bits in!');const k=STORE_PREFIX+t.toLowerCase(),ex=localStorage.getItem(k);if(ex){const p=JSON.parse(ex);p.bits=(p.bits||0)+a;localStorage.setItem(k,JSON.stringify(p));}if(t.toLowerCase()===profile.name.toLowerCase()){profile.bits+=a;saveProfile();updateTopUI();}if(mqttClient&&mqttClient.connected)mqttClient.publish(TOPIC+'user/'+t.toLowerCase(),JSON.stringify({type:'GIFT_BITS',from:profile.name,to:t,amount:a}));showToast(`🎁 ${a} Bits gestuurd naar ${t}!`);}
 function adminAddBitsToSelf(){const a=parseInt(document.getElementById('admin-bits-amount').value,10)||1000;profile.bits+=a;saveProfile();updateTopUI();showToast(`🪙 +${a} Bits!`);}
 function adminUnlockForSelf(){const w=document.getElementById('admin-warrior-select').value;if(!profile.unlocked.includes(w))profile.unlocked.push(w);saveProfile();renderWarriorGrid();showToast('✨ Ontgrendeld!');}
 function adminGiftToFriend(){const w=document.getElementById('admin-warrior-select').value,t=document.getElementById('admin-gift-target').value.trim();if(!t)return;if(mqttClient&&mqttClient.connected)mqttClient.publish(TOPIC+'user/'+t.toLowerCase(),JSON.stringify({type:'GIFT_WARRIOR',from:profile.name,to:t,warriorId:w}));showToast(`🎁 ${w.toUpperCase()} gestuurd naar ${t}!`);}
@@ -743,8 +912,9 @@ function stopSpectatorMode(){isSpectating=false;document.getElementById('spectat
 function closeModals(){document.querySelectorAll('.modal-bg').forEach(m=>m.style.display='none');}
 
 window.addEventListener('DOMContentLoaded',()=>{
+  scanAndRestoreAllAccounts();
   initCloud();
-  const last=localStorage.getItem('sb_v24_last')||'Krijger';
+  const last=localStorage.getItem('sb_master_last_user')||localStorage.getItem('sb_v24_last')||localStorage.getItem('sb_v23_last')||localStorage.getItem('sb_v21_last_user')||'Krijger';
   loadProfileFor(last);
   requestAnimationFrame(loop);
 });
