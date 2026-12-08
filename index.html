@@ -290,6 +290,24 @@
       box-shadow: none;
     }
 
+    .spectator-banner {
+      position: absolute;
+      top: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 18;
+      background: rgba(255, 190, 11, 0.92);
+      color: #000;
+      padding: 5px 14px;
+      border-radius: 20px;
+      font-size: 0.76rem;
+      font-weight: 900;
+      display: none;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.6);
+    }
+
     .active-buffs-bar {
       position: absolute;
       top: 10px;
@@ -299,15 +317,6 @@
       gap: 6px;
       flex-wrap: wrap;
       pointer-events: none;
-    }
-    .buff-pill {
-      background: rgba(10, 20, 15, 0.88);
-      border: 1.5px solid var(--gold);
-      color: #fff;
-      padding: 4px 9px;
-      border-radius: 8px;
-      font-size: 0.7rem;
-      font-weight: 900;
     }
 
     .overlay {
@@ -490,7 +499,7 @@
     }
 
     .inputs-row { display: flex; gap: 5px; margin-bottom: 6px; }
-    input {
+    input, select {
       width: 100%;
       padding: 8px;
       border-radius: 8px;
@@ -716,9 +725,9 @@
       background: var(--panel);
       border: 2px solid var(--border);
       border-radius: 14px;
-      padding: 20px;
+      padding: 18px;
       width: 100%;
-      max-width: 580px;
+      max-width: 620px;
       max-height: 88vh;
       overflow-y: auto;
     }
@@ -744,8 +753,21 @@
       background: rgba(6, 214, 160, 0.16);
     }
 
-    table { width: 100%; border-collapse: collapse; margin: 10px 0; font-size: 0.82rem; }
-    th, td { text-align: left; padding: 7px 6px; border-bottom: 1px solid #223b30; }
+    .admin-section {
+      background: var(--panel2);
+      border: 1px solid #325747;
+      border-radius: 10px;
+      padding: 10px;
+      margin-bottom: 10px;
+    }
+    .admin-section h3 {
+      font-size: 0.82rem;
+      color: var(--gold);
+      margin-bottom: 6px;
+    }
+
+    table { width: 100%; border-collapse: collapse; margin: 8px 0; font-size: 0.78rem; }
+    th, td { text-align: left; padding: 6px 5px; border-bottom: 1px solid #223b30; }
 
     .star-tier-grid {
       display: grid;
@@ -766,6 +788,16 @@
     .tier-card.unlocked { border-color: var(--gold); background: rgba(255, 190, 11, 0.12); }
     .tier-card.claimed { border-color: var(--green); opacity: 0.75; }
 
+    .rec-pulse {
+      background: #dc2626 !important;
+      animation: pulseRec 1s infinite;
+    }
+    @keyframes pulseRec {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.08); }
+      100% { transform: scale(1); }
+    }
+
     footer { padding: 4px; font-size: 0.72rem; color: var(--muted); text-align: center; flex-shrink: 0; }
     .lock-btn { cursor: pointer; opacity: 0.6; padding: 4px 10px; font-size: 0.95rem; }
   </style>
@@ -775,10 +807,9 @@
   <div class="toast" id="toast"></div>
 
   <header>
-    <div class="logo">SHADOW BRAWL 3D <span class="og-badge">8 MAPS • GEDETAILLEERDE SKINS • GROEPSCHAT</span></div>
+    <div class="logo">SHADOW BRAWL 3D <span class="og-badge">8 MAPS • FOTO & SPRAAK CHAT • MAKER ADMIN</span></div>
     <div class="top-bar">
       <button type="button" class="secondary" id="audio-toggle-btn" onclick="toggleAudio()">🔊 Muziek & SFX</button>
-      <span class="pill" id="gamepad-pill" style="display:none; border-color:#38bdf8; color:#38bdf8;">🎮 Controller</span>
       <span class="pill bits-pill" id="bits-display">🪙 150 Bits</span>
       <span class="pill dust-pill" onclick="openStarPath()" id="dust-display">
         ✨ 0 Sterrenstof
@@ -791,7 +822,7 @@
       <span class="pill" id="net-status">🟢 Cloud Sync</span>
       <button type="button" class="secondary" onclick="openLobby()">Lobby</button>
       <button type="button" class="secondary" onclick="logoutAccount()" title="Wissel van account of log uit">🚪 Uitloggen</button>
-      <button type="button" class="admin-btn" id="admin-btn" onclick="openAdminPanel()">Admin</button>
+      <button type="button" class="admin-btn" id="admin-btn" onclick="openAdminPanel()">👑 Maker Admin</button>
     </div>
   </header>
 
@@ -814,6 +845,10 @@
     </div>
 
     <div class="viewport-box" id="viewport-box">
+      <div class="spectator-banner" id="spectator-banner">
+        <span>👁️ TOESCHOUWER MODUS (ONZICHTBAAR)</span>
+        <button type="button" class="secondary" style="padding:2px 8px; font-size:0.68rem;" onclick="cycleSpectatorTarget()">🔄 Volgende Speler</button>
+      </div>
       <div class="active-buffs-bar" id="active-buffs-bar"></div>
       <button type="button" class="cam-rotate-btn" onclick="rotateCameraAngle()">🎥 Draai 3D (Q/E)</button>
       <canvas id="arena3d"></canvas>
@@ -825,7 +860,7 @@
       </div>
 
       <div class="overlay" id="join-overlay">
-        <div class="event-banner" id="event-banner">🩸 NIEUW: HIMIKO TOGA • STERRENPAD TOT STAP 50 • SLIMME BEWEGENDE AI'S • VRIENDEN CO-OP!</div>
+        <div class="event-banner" id="event-banner">🩸 NIEUW: HIMIKO TOGA • FOTO'S & SPRAAKBERICHTEN IN CHAT • EXCLUSIEF MAKER PANEEL!</div>
 
         <div class="lobby-columns">
           <div class="lobby-card">
@@ -906,7 +941,7 @@
             </div>
 
             <div style="display:flex; flex-direction:column; gap:6px; margin-top:8px;">
-              <button type="button" class="violet-btn" style="width:100%; padding:8px;" onclick="openChatHub()">💬 Open Vrienden Chat & Groepen</button>
+              <button type="button" class="violet-btn" style="width:100%; padding:8px;" onclick="openChatHub()">💬 Open Vrienden Chat & Groepen (📷/🎤)</button>
               <div style="background:linear-gradient(90deg, rgba(157,78,221,0.18), rgba(255,190,11,0.14)); border:1px solid #6d28d9; border-radius:9px; padding:8px; display:flex; justify-content:space-between; align-items:center;">
                 <div>
                   <div style="font-size:0.78rem; font-weight:900; color:#e0aaff;">✨ Sterrenpad (50 Stappen • Reset 09:00)</div>
@@ -930,19 +965,19 @@
   </div>
 
   <footer>
-    Shadow Brawl 3D • 8 Maps • Gedetailleerde 3D Skins • Vrienden & Groepschat
+    Shadow Brawl 3D • 8 Maps • Foto & Spraak Chat • Maker Admin
     <span class="lock-btn" onclick="openAdminLogin()">🔒</span>
   </footer>
 
-  <!-- CHAT & GROEPEN MODAL -->
+  <!-- CHAT & GROEPEN MODAL (MET FOTO'S & SPRAAKBERICHTEN) -->
   <div class="modal-bg" id="chat-modal" style="z-index:135;">
-    <div class="modal" style="max-width:650px; height:82vh; display:flex; flex-direction:column;">
+    <div class="modal" style="max-width:670px; height:84vh; display:flex; flex-direction:column;">
       <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--border); padding-bottom:8px; margin-bottom:8px;">
         <h2 style="color:var(--cyan);">💬 Vrienden Chat & Groepen</h2>
         <button type="button" class="secondary" onclick="closeModals()">Sluiten</button>
       </div>
 
-      <div style="display:grid; grid-template-columns: 205px 1fr; gap:10px; flex:1; min-height:0;">
+      <div style="display:grid; grid-template-columns: 195px 1fr; gap:10px; flex:1; min-height:0;">
         <div style="background:var(--panel2); border:1px solid var(--border); border-radius:10px; padding:8px; display:flex; flex-direction:column; gap:6px; overflow-y:auto;">
           <div style="font-size:0.72rem; font-weight:900; color:var(--gold);">VRIENDEN & GROEPEN</div>
           <button type="button" class="gold-btn" style="padding:6px; font-size:0.72rem;" onclick="openCreateGroupModal()">+ Nieuwe Groep Maken</button>
@@ -952,8 +987,13 @@
         <div style="background:var(--panel2); border:1px solid var(--border); border-radius:10px; padding:10px; display:flex; flex-direction:column; justify-content:space-between; min-height:0;">
           <div style="font-size:0.8rem; font-weight:900; color:var(--green); border-bottom:1px solid var(--border); padding-bottom:6px;" id="active-chat-title">Selecteer een vriend of groep</div>
           <div id="chat-messages-box" style="flex:1; overflow-y:auto; padding:6px; display:flex; flex-direction:column; gap:6px; margin:6px 0; background:rgba(7,14,11,0.55); border-radius:8px;"></div>
-          <div style="display:flex; gap:6px;">
-            <input type="text" id="chat-msg-input" placeholder="Typ een bericht aan je vriend(en)..." onkeydown="if(event.key==='Enter') sendChatMessage()" style="text-align:left; padding-left:10px;" />
+
+          <input type="file" id="chat-photo-input" accept="image/*" style="display:none;" onchange="handleChatPhotoUpload(event)" />
+
+          <div style="display:flex; gap:5px; align-items:center;">
+            <button type="button" class="secondary" style="padding:8px 9px; font-size:0.85rem;" title="Stuur Foto" onclick="triggerChatPhotoPicker()">📷</button>
+            <button type="button" class="secondary" id="chat-voice-btn" style="padding:8px 9px; font-size:0.85rem;" title="Spraakbericht opnemen" onclick="toggleVoiceRecording()">🎤</button>
+            <input type="text" id="chat-msg-input" placeholder="Bericht, foto 📷 of spraak 🎤..." onkeydown="if(event.key==='Enter') sendChatMessage()" style="text-align:left; padding-left:10px;" />
             <button type="button" class="gold-btn" onclick="sendChatMessage()">Verzend</button>
           </div>
         </div>
@@ -990,7 +1030,7 @@
       </div>
 
       <div style="display:flex; flex-direction:column; gap:8px; margin-bottom:12px;">
-        <input type="text" id="auth-username" placeholder="Kies of typ jouw krijgersnaam..." maxlength="15" style="font-size:14px; padding:10px;" />
+        <input type="text" id="auth-username" placeholder="Kies of typ jouw krijgersnaam..." maxlength="18" style="font-size:14px; padding:10px;" />
         <input type="password" id="auth-password" placeholder="Kies of typ jouw wachtwoord..." maxlength="24" style="font-size:14px; padding:10px;" />
       </div>
 
@@ -1048,12 +1088,13 @@
     </div>
   </div>
 
-  <!-- Admin Login Modal -->
+  <!-- Admin Login Modal (ALLEEN VOOR ARNOUTS(ADMIN)) -->
   <div class="modal-bg" id="admin-login-modal">
     <div class="modal" style="max-width:340px; text-align:center;">
-      <h2 style="color:var(--gold); margin-bottom:6px;">Maker Login</h2>
-      <input type="password" id="admin-pass" placeholder="Wachtwoord..." style="margin-bottom:10px;" />
-      <p id="admin-err" style="color:var(--crimson); font-size:0.8rem; margin-bottom:10px; display:none;">Verkeerd wachtwoord!</p>
+      <h2 style="color:var(--gold); margin-bottom:6px;">👑 Arnouts(ADMIN) Toegang</h2>
+      <p style="font-size:0.74rem; color:var(--muted); margin-bottom:8px;">Alleen toegankelijk voor maker Arnouts(ADMIN).</p>
+      <input type="password" id="admin-pass" placeholder="Maker Wachtwoord..." style="margin-bottom:10px;" />
+      <p id="admin-err" style="color:var(--crimson); font-size:0.8rem; margin-bottom:10px; display:none;">Geen toegang of verkeerd wachtwoord!</p>
       <div style="display:flex; gap:8px; justify-content:center;">
         <button type="button" class="gold-btn" onclick="loginAdmin()">Inloggen</button>
         <button type="button" class="secondary" onclick="closeModals()">Sluiten</button>
@@ -1061,17 +1102,61 @@
     </div>
   </div>
 
-  <!-- Admin Panel Modal -->
-  <div class="modal-bg" id="admin-panel-modal">
-    <div class="modal">
-      <div style="display:flex; justify-content:space-between; align-items:center;">
-        <h2 style="color:var(--gold);">Maker Admin</h2>
+  <!-- EXCLUSIEF MAKER ADMIN PANEEL -->
+  <div class="modal-bg" id="admin-panel-modal" style="z-index:150;">
+    <div class="modal" style="max-width:660px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+        <h2 style="color:var(--gold);">👑 Maker Paneel — Arnouts(ADMIN)</h2>
         <button type="button" class="secondary" onclick="closeModals()">Sluiten</button>
       </div>
-      <table>
-        <thead><tr><th>Speler / Bot</th><th>HP</th><th>Team</th></tr></thead>
-        <tbody id="admin-tbody"></tbody>
-      </table>
+
+      <!-- 1. TOESCHOUWER MODUS -->
+      <div class="admin-section">
+        <h3>👁️ Toekijken in Gevecht (Spectator Mode)</h3>
+        <p style="font-size:0.74rem; color:var(--muted); margin-bottom:8px;">
+          Kijk onzichtbaar mee in het potje zonder zelf geraakt te worden.
+        </p>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button type="button" class="gold-btn" onclick="startSpectatorMode()">👁️ Start Onzichtbaar Toekijken</button>
+          <button type="button" class="secondary" onclick="stopSpectatorMode()">Stop Toekijken</button>
+        </div>
+      </div>
+
+      <!-- 2. GRATIS KRIJGERS GEVEN AAN JEZELF OF VRIENDEN -->
+      <div class="admin-section">
+        <h3>🎁 Gratis Krijger Uitdelen (Jezelf of Vriend)</h3>
+        <div style="display:grid; grid-template-columns: 1.2fr 1fr; gap:6px; margin-bottom:8px;">
+          <select id="admin-warrior-select" style="text-align:left;"></select>
+          <input type="text" id="admin-gift-target" placeholder="Naam van vriend..." style="text-align:left;" />
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button type="button" class="equipped-btn" onclick="adminUnlockForSelf()">✨ Geef Mij Gratis</button>
+          <button type="button" class="gold-btn" onclick="adminGiftToFriend()">🎁 Geef Vriend Gratis</button>
+          <button type="button" class="violet-btn" onclick="adminUnlockAllForSelf()">👑 Ontgrendel Alles Voor Mij</button>
+        </div>
+      </div>
+
+      <!-- 3. SPELERS BANNEN / UNBANNEN & ONLINE OVERZICHT -->
+      <div class="admin-section">
+        <h3>🔨 Spelers Bannen & Online Overzicht</h3>
+        <div style="display:flex; gap:6px; margin-bottom:8px;">
+          <input type="text" id="admin-ban-input" placeholder="Exacte naam om te bannen..." style="text-align:left;" />
+          <button type="button" onclick="adminBanPlayer()">🔨 Ban Speler</button>
+        </div>
+        <div id="admin-banned-list" style="font-size:0.74rem; color:#ff2a5f; margin-bottom:8px;"></div>
+        <table>
+          <thead><tr><th>Speler / Bot</th><th>Status / HP</th><th>Acties</th></tr></thead>
+          <tbody id="admin-tbody"></tbody>
+        </table>
+      </div>
+
+      <!-- 4. MODERATOR LOG & MELDINGEN -->
+      <div class="admin-section" style="margin-bottom:0;">
+        <h3>🛡️ Moderator Log & Gerapporteerde Meldingen</h3>
+        <div id="admin-mod-logs" style="max-height:110px; overflow-y:auto; font-size:0.74rem; color:var(--muted); background:#070d0a; padding:8px; border-radius:8px; border:1px solid var(--border);">
+          Nog geen meldingen of moderatie-acties geregistreerd.
+        </div>
+      </div>
     </div>
   </div>
 
@@ -1121,8 +1206,6 @@
     if (!audioEnabled) return;
     unlockAudioContext();
     if (kind === 'SHOOT_LASER') playSynthTone(880, 'sawtooth', 0.14, 0.08, 220);
-    else if (kind === 'SHOOT_SLASH') playSynthTone(520, 'triangle', 0.12, 0.09, 140);
-    else if (kind === 'SHOOT_GUN') playSynthTone(360, 'square', 0.11, 0.07, 90);
     else if (kind === 'HIT') playSynthTone(180, 'sawtooth', 0.08, 0.06, 70);
     else if (kind === 'CHAT_PING') {
       playSynthTone(660, 'sine', 0.1, 0.11);
@@ -1131,17 +1214,9 @@
       playSynthTone(523.25, 'sine', 0.1, 0.08);
       setTimeout(() => playSynthTone(659.25, 'sine', 0.1, 0.08), 70);
       setTimeout(() => playSynthTone(783.99, 'sine', 0.18, 0.09), 140);
-    } else if (kind === 'SUPER_DOMAIN') {
-      playSynthTone(130, 'sawtooth', 0.55, 0.14, 65);
-      setTimeout(() => playSynthTone(784, 'sine', 0.45, 0.12, 1174), 100);
-    } else if (kind === 'SUPER_UNIBEAM') {
-      playSynthTone(220, 'sawtooth', 0.45, 0.14, 1200);
-      setTimeout(() => playSynthTone(980, 'square', 0.35, 0.11, 320), 120);
     } else if (kind === 'SUPER_NOVA') {
       playSynthTone(160, 'square', 0.4, 0.13, 45);
       setTimeout(() => playSynthTone(440, 'sawtooth', 0.3, 0.1, 110), 80);
-    } else if (kind === 'SUPER_DASH') {
-      playSynthTone(300, 'triangle', 0.25, 0.12, 1100);
     }
   }
 
@@ -1154,21 +1229,20 @@
     if (!inGame) {
       const note = LOBBY_MELODY[musicStep % LOBBY_MELODY.length];
       playSynthTone(note, 'sine', 0.36, 0.032);
-      if (musicStep % 2 === 0) playSynthTone(note * 0.5, 'triangle', 0.45, 0.025);
     } else {
       const bass = BATTLE_BASS[musicStep % BATTLE_BASS.length];
       const lead = BATTLE_LEAD[musicStep % BATTLE_LEAD.length];
       playSynthTone(bass, 'sawtooth', 0.18, 0.045);
       if (musicStep % 2 === 0) playSynthTone(lead, 'square', 0.15, 0.03);
-      else playSynthTone(lead * 1.25, 'triangle', 0.12, 0.025);
     }
     musicStep++;
   }, 240);
 
   // =========================================================================
-  // ⭐ ALLE 22 KRIJGERS (INCLUSIEF HIMIKO TOGA - 50.000 BITS) ⭐
+  // ⭐ ALLE 22 KRIJGERS & EXCLUSIEVE ADMIN CONFIGURATIE ⭐
   // =========================================================================
   const UPDATE_ZONE = {
+    exclusieveAdminNaam: "Arnouts(ADMIN)",
     adminWachtwoord: "MAKER2026",
     krijgers: {
       NIGHTSTALKER:     { naam: "NIGHTSTALKER",     prijs: 0,     rarity: "blue",   kleur: "#38bdf8", donker: "#0c4a6e", oogKleur: "#ffffff", hp: 180, snelheid: 9.0,  wapen: "ABYSS",          superId: "SHADOW_NOVA",    superNaam: "Shadow Nova (8-Richtingen)",      accessoire: "HAAR_BRIL",     sub: "Zeldzaam Starter" },
@@ -1196,10 +1270,40 @@
     }
   };
 
+  function isExclusiveAdmin() {
+    return !!(profile && profile.loggedIn && profile.name === UPDATE_ZONE.exclusieveAdminNaam);
+  }
+
   const SAVE_KEY = 'SB3D_CLOUD_SESSION_V10';
   const ACCOUNTS_VAULT_KEY = 'SB3D_LOCAL_ACCOUNTS_VAULT';
+  const BANNED_USERS_KEY = 'SB3D_BANNED_USERS_V1';
   const memFallback = {};
   const firstKey = Object.keys(UPDATE_ZONE.krijgers)[0];
+
+  let bannedUsersList = [];
+  let adminModLogs = [];
+  try {
+    bannedUsersList = JSON.parse(localStorage.getItem(BANNED_USERS_KEY) || '[]');
+  } catch (e) {}
+
+  function saveBannedUsers() {
+    try { localStorage.setItem(BANNED_USERS_KEY, JSON.stringify(bannedUsersList)); } catch (e) {}
+    if (client && client.connected) {
+      try {
+        client.publish('shadowbrawl3d_v16/admin/banlist', JSON.stringify(bannedUsersList), { retain: true, qos: 1 });
+      } catch (e) {}
+    }
+  }
+
+  function addAdminLog(entry) {
+    const timeStr = new Date().toLocaleTimeString('nl-NL', { hour: '2-digit', minute: '2-digit' });
+    adminModLogs.unshift(`[${timeStr}] ${entry}`);
+    if (adminModLogs.length > 40) adminModLogs.pop();
+    const logEl = document.getElementById('admin-mod-logs');
+    if (logEl) {
+      logEl.innerHTML = adminModLogs.map(l => `<div style="margin-bottom:4px; border-bottom:1px solid #182b22; padding-bottom:2px;">${l}</div>`).join('');
+    }
+  }
 
   function getNext9AMTimestamp(fromMs = Date.now()) {
     const d = new Date(fromMs);
@@ -1321,11 +1425,11 @@
     t.innerText = msg;
     t.style.display = 'block';
     clearTimeout(t._timer);
-    t._timer = setTimeout(() => { t.style.display = 'none'; }, 3400);
+    t._timer = setTimeout(() => { t.style.display = 'none'; }, 3500);
   }
 
   // ==========================================
-  // AUTHENTICATIE
+  // AUTHENTICATIE & BAN CHECK
   // ==========================================
   let authMode = 'register';
   let pendingCloudCheck = null;
@@ -1345,7 +1449,9 @@
   function logoutAccount() {
     saveProfileToCloudAndLocal();
     inGame = false;
+    isSpectating = false;
     document.body.classList.remove('in-battle');
+    document.getElementById('admin-btn').style.display = 'none';
     isReady = false;
     profile = createDefaultProfile();
     try { localStorage.removeItem(SAVE_KEY); } catch (e) {}
@@ -1353,6 +1459,15 @@
     document.getElementById('auth-password').value = '';
     openAuthScreen();
     showToast('🚪 Uitgelogd!');
+  }
+
+  function enforceBanIfNeeded() {
+    if (!profile || !profile.loggedIn || isExclusiveAdmin()) return;
+    const isBanned = bannedUsersList.some(b => b.toLowerCase() === profile.name.toLowerCase());
+    if (isBanned) {
+      alert('🔨 Jij bent geband door Arnouts(ADMIN) en kunt momenteel niet spelen.');
+      logoutAccount();
+    }
   }
 
   function submitAuthForm() {
@@ -1363,6 +1478,13 @@
 
     if (rawName.length < 2 || rawPass.length < 3) {
       statusEl.innerText = '⚠️ Naam (min. 2 tekens) & Wachtwoord (min. 3 tekens) nodig!';
+      statusEl.style.color = '#ff2a5f';
+      statusEl.style.display = 'block';
+      return;
+    }
+
+    if (rawName !== UPDATE_ZONE.exclusieveAdminNaam && bannedUsersList.some(b => b.toLowerCase() === rawName.toLowerCase())) {
+      statusEl.innerText = '🔨 Dit account is geband door Arnouts(ADMIN)!';
       statusEl.style.color = '#ff2a5f';
       statusEl.style.display = 'block';
       return;
@@ -1453,9 +1575,14 @@
   function enterLobbyAfterAuth() {
     document.getElementById('auth-modal').style.display = 'none';
     document.getElementById('name-input').value = profile.name;
+
+    // Alleen Arnouts(ADMIN) krijgt direct de gouden Maker Admin knop!
+    document.getElementById('admin-btn').style.display = isExclusiveAdmin() ? 'inline-block' : 'none';
+
     if (client && client.connected && profile.name) {
       client.subscribe(`shadowbrawl3d_v16/chat/${profile.name.toLowerCase()}`);
     }
+    enforceBanIfNeeded();
     checkAndApplyDailyStarReset();
     updateTopEconomyUI();
     renderWarriorCards();
@@ -1487,10 +1614,13 @@
     }
   }
 
-  // ==========================================
-  // VRIENDEN CHAT, GROEPSCHAT & GSM MELDINGEN
-  // ==========================================
+  // =========================================================================
+  // 💬 VRIENDEN CHAT & GROEPSCHAT MET FOTO'S (📷) EN SPRAAKBERICHTEN (🎤)
+  // =========================================================================
   let activeChatTarget = null;
+  let mediaRecorder = null;
+  let audioChunks = [];
+  let isRecordingVoice = false;
 
   function triggerMobileNotification(title, bodyText) {
     playSFX('CHAT_PING');
@@ -1498,15 +1628,9 @@
     if ('vibrate' in navigator) {
       try { navigator.vibrate([120, 60, 120]); } catch (e) {}
     }
-    if ('Notification' in window && Notification.permission === 'granted') {
-      try { new Notification(title, { body: bodyText }); } catch (e) {}
-    }
   }
 
   function openChatHub(directFriend = null) {
-    if ('Notification' in window && Notification.permission === 'default') {
-      try { Notification.requestPermission(); } catch (e) {}
-    }
     if (directFriend) activeChatTarget = directFriend;
     document.getElementById('chat-modal').style.display = 'flex';
     document.getElementById('chat-notif').style.display = 'none';
@@ -1564,31 +1688,41 @@
     }
 
     if (messages.length === 0) {
-      boxEl.innerHTML = '<div style="font-size:0.72rem; color:var(--muted); text-align:center; margin-top:20px;">Nog geen berichten. Typ hieronder je eerste bericht!</div>';
+      boxEl.innerHTML = '<div style="font-size:0.72rem; color:var(--muted); text-align:center; margin-top:20px;">Nog geen berichten. Typ tekst, stuur een foto 📷 of spreek iets in 🎤!</div>';
       return;
     }
 
     messages.forEach(m => {
       const div = document.createElement('div');
       const isMe = m.sender === profile.name;
-      div.style.cssText = `padding:6px 10px; border-radius:8px; font-size:0.78rem; max-width:82%; word-break:break-word; ${isMe ? 'background:rgba(6,214,160,0.22); align-self:flex-end; border:1px solid #059669;' : 'background:var(--panel); align-self:flex-start; border:1px solid var(--border);'}`;
-      div.innerHTML = `<strong style="font-size:0.64rem; color:var(--cyan); display:block;">${m.sender}</strong>${m.text}`;
+      div.style.cssText = `padding:7px 10px; border-radius:8px; font-size:0.78rem; max-width:84%; word-break:break-word; ${isMe ? 'background:rgba(6,214,160,0.22); align-self:flex-end; border:1px solid #059669;' : 'background:var(--panel); align-self:flex-start; border:1px solid var(--border);'}`;
+
+      let bodyHtml = '';
+      if (m.image) {
+        bodyHtml = `<img src="${m.image}" alt="Foto" style="max-width:190px; max-height:190px; border-radius:8px; margin-top:4px; display:block; border:1px solid var(--border);" />`;
+      } else if (m.audio) {
+        bodyHtml = `<div style="margin-top:4px;"><span style="font-size:0.68rem; color:var(--gold); display:block; margin-bottom:2px;">🎤 Spraakbericht</span><audio controls src="${m.audio}" style="height:28px; max-width:200px;"></audio></div>`;
+      } else {
+        bodyHtml = `<span>${m.text || ''}</span>`;
+      }
+
+      div.innerHTML = `<strong style="font-size:0.64rem; color:var(--cyan); display:block;">${m.sender}</strong>${bodyHtml}`;
       boxEl.appendChild(div);
     });
     boxEl.scrollTop = boxEl.scrollHeight;
   }
 
-  function sendChatMessage() {
-    const inputEl = document.getElementById('chat-msg-input');
-    const text = inputEl.value.trim();
-    if (!text || !activeChatTarget) return;
-
-    const msgObj = { sender: profile.name, text, time: Date.now() };
+  function dispatchChatPayload(msgObj) {
+    if (!activeChatTarget) {
+      showToast('⚠️ Kies eerst links een vriend of groep!');
+      return;
+    }
 
     if (activeChatTarget.startsWith('group_')) {
       const gObj = profile.groups[activeChatTarget];
       if (!gObj.messages) gObj.messages = [];
       gObj.messages.push(msgObj);
+      if (gObj.messages.length > 35) gObj.messages.shift();
 
       if (client && client.connected) {
         gObj.members.forEach(member => {
@@ -1610,6 +1744,7 @@
       }
       if (!profile.chats[activeChatTarget]) profile.chats[activeChatTarget] = [];
       profile.chats[activeChatTarget].push(msgObj);
+      if (profile.chats[activeChatTarget].length > 35) profile.chats[activeChatTarget].shift();
 
       if (client && client.connected) {
         client.publish(`shadowbrawl3d_v16/chat/${activeChatTarget.toLowerCase()}`, JSON.stringify({
@@ -1620,9 +1755,94 @@
       }
     }
 
-    inputEl.value = '';
     saveProfileToCloudAndLocal();
     renderActiveChatMessages();
+  }
+
+  function sendChatMessage() {
+    const inputEl = document.getElementById('chat-msg-input');
+    const text = inputEl.value.trim();
+    if (!text) return;
+    dispatchChatPayload({ sender: profile.name, text, time: Date.now() });
+    inputEl.value = '';
+  }
+
+  // FOTO STUREN (📷)
+  function triggerChatPhotoPicker() {
+    if (!activeChatTarget) {
+      showToast('⚠️ Kies eerst links een vriend of groep!');
+      return;
+    }
+    document.getElementById('chat-photo-input').click();
+  }
+
+  function handleChatPhotoUpload(event) {
+    const file = event.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = function(e) {
+      const img = new Image();
+      img.onload = function() {
+        const tmpCanvas = document.createElement('canvas');
+        const maxDim = 260;
+        let w = img.width;
+        let h = img.height;
+        if (w > h && w > maxDim) { h = Math.round(h * (maxDim / w)); w = maxDim; }
+        else if (h > maxDim) { w = Math.round(w * (maxDim / h)); h = maxDim; }
+        tmpCanvas.width = w;
+        tmpCanvas.height = h;
+        const tCtx = tmpCanvas.getContext('2d');
+        tCtx.drawImage(img, 0, 0, w, h);
+        const compressedDataUrl = tmpCanvas.toDataURL('image/jpeg', 0.65);
+        dispatchChatPayload({ sender: profile.name, image: compressedDataUrl, text: '📷 Foto', time: Date.now() });
+        showToast('📷 Foto verzonden!');
+      };
+      img.src = e.target.result;
+    };
+    reader.readAsDataURL(file);
+    event.target.value = '';
+  }
+
+  // SPRAAKBERICHT OPNEMEN (🎤)
+  async function toggleVoiceRecording() {
+    if (!activeChatTarget) {
+      showToast('⚠️ Kies eerst links een vriend of groep!');
+      return;
+    }
+    const voiceBtn = document.getElementById('chat-voice-btn');
+
+    if (!isRecordingVoice) {
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        mediaRecorder = new MediaRecorder(stream);
+        audioChunks = [];
+        mediaRecorder.ondataavailable = e => { if (e.data.size > 0) audioChunks.push(e.data); };
+        mediaRecorder.onstop = () => {
+          stream.getTracks().forEach(t => t.stop());
+          const blob = new Blob(audioChunks, { type: 'audio/webm' });
+          const reader = new FileReader();
+          reader.onloadend = () => {
+            dispatchChatPayload({ sender: profile.name, audio: reader.result, text: '🎤 Spraakbericht', time: Date.now() });
+            showToast('🎤 Spraakbericht verzonden!');
+          };
+          reader.readAsDataURL(blob);
+        };
+        mediaRecorder.start();
+        isRecordingVoice = true;
+        voiceBtn.classList.add('rec-pulse');
+        voiceBtn.innerText = '⏹️';
+        showToast('🎤 Aan het opnemen... Klik op ⏹️ om te sturen!');
+      } catch (err) {
+        showToast('⚠️ Microfoon niet beschikbaar of geweigerd.');
+      }
+    } else {
+      if (mediaRecorder && mediaRecorder.state !== 'inactive') {
+        mediaRecorder.stop();
+      }
+      isRecordingVoice = false;
+      voiceBtn.classList.remove('rec-pulse');
+      voiceBtn.innerText = '🎤';
+    }
   }
 
   function openCreateGroupModal() {
@@ -2106,18 +2326,12 @@
       ctx.fill();
       ctx.fillStyle = '#1e293b';
       ctx.beginPath();
-      ctx.moveTo(sx - 6, sy - 7 + bob);
-      ctx.lineTo(sx + 6, sy - 7 + bob);
-      ctx.lineTo(sx, sy + 2 + bob);
-      ctx.closePath();
-      ctx.fill();
+      ctx.moveTo(sx - 6, sy - 7 + bob); ctx.lineTo(sx + 6, sy - 7 + bob); ctx.lineTo(sx, sy + 2 + bob);
+      ctx.closePath(); ctx.fill();
       ctx.fillStyle = '#e11d48';
       ctx.beginPath();
-      ctx.moveTo(sx - 2, sy - 7 + bob);
-      ctx.lineTo(sx + 2, sy - 7 + bob);
-      ctx.lineTo(sx, sy + 4 + bob);
-      ctx.closePath();
-      ctx.fill();
+      ctx.moveTo(sx - 2, sy - 7 + bob); ctx.lineTo(sx + 2, sy - 7 + bob); ctx.lineTo(sx, sy + 4 + bob);
+      ctx.closePath(); ctx.fill();
       ctx.fillStyle = '#facc15';
       ctx.beginPath(); ctx.arc(sx - 12, sy - 23 + bob, 6.5, 0, Math.PI * 2); ctx.fill();
       ctx.beginPath(); ctx.arc(sx + 12, sy - 23 + bob, 6.5, 0, Math.PI * 2); ctx.fill();
@@ -2141,22 +2355,10 @@
       ctx.fill();
       ctx.fillStyle = '#fb7185';
       ctx.beginPath();
-      ctx.moveTo(sx - 12, sy - 20 + bob);
-      ctx.lineTo(sx - 7, sy - 30 + bob);
-      ctx.lineTo(sx - 2, sy - 22 + bob);
-      ctx.lineTo(sx + 2, sy - 32 + bob);
-      ctx.lineTo(sx + 7, sy - 22 + bob);
-      ctx.lineTo(sx + 12, sy - 29 + bob);
+      ctx.moveTo(sx - 12, sy - 20 + bob); ctx.lineTo(sx - 7, sy - 30 + bob); ctx.lineTo(sx - 2, sy - 22 + bob);
+      ctx.lineTo(sx + 2, sy - 32 + bob); ctx.lineTo(sx + 7, sy - 22 + bob); ctx.lineTo(sx + 12, sy - 29 + bob);
       ctx.lineTo(sx + 13, sy - 18 + bob);
-      ctx.closePath();
-      ctx.fill();
-      ctx.strokeStyle = '#18181b';
-      ctx.lineWidth = 2.2;
-      ctx.beginPath();
-      ctx.moveTo(sx - 8, sy - 8 + bob);
-      ctx.lineTo(sx, sy + 2 + bob);
-      ctx.lineTo(sx + 8, sy - 8 + bob);
-      ctx.stroke();
+      ctx.closePath(); ctx.fill();
       ctx.fillStyle = '#dc2626';
       ctx.fillRect(sx - 11, sy + 1 + bob, 22, 4);
     } else if (wData.accessoire === 'GOJO_JJK') {
@@ -2168,15 +2370,10 @@
       ctx.fillRect(sx - 11, sy - 19 + bob, 22, 6);
       ctx.fillStyle = '#ffffff';
       ctx.beginPath();
-      ctx.moveTo(sx - 12, sy - 19 + bob);
-      ctx.lineTo(sx - 8, sy - 32 + bob);
-      ctx.lineTo(sx - 3, sy - 22 + bob);
-      ctx.lineTo(sx, sy - 34 + bob);
-      ctx.lineTo(sx + 4, sy - 22 + bob);
-      ctx.lineTo(sx + 9, sy - 31 + bob);
+      ctx.moveTo(sx - 12, sy - 19 + bob); ctx.lineTo(sx - 8, sy - 32 + bob); ctx.lineTo(sx - 3, sy - 22 + bob);
+      ctx.lineTo(sx, sy - 34 + bob); ctx.lineTo(sx + 4, sy - 22 + bob); ctx.lineTo(sx + 9, sy - 31 + bob);
       ctx.lineTo(sx + 12, sy - 19 + bob);
-      ctx.closePath();
-      ctx.fill();
+      ctx.closePath(); ctx.fill();
     } else if (wData.accessoire === 'PANCAKE_HEAD') {
       ctx.fillStyle = '#b45309';
       ctx.beginPath(); ctx.ellipse(sx, sy - 13 + bob, radius * 0.85, 5, 0, 0, Math.PI * 2); ctx.fill();
@@ -2195,15 +2392,10 @@
       if (wData.accessoire === 'KROON_BRIL') {
         ctx.fillStyle = '#ffbe0b';
         ctx.beginPath();
-        ctx.moveTo(sx - 9, sy - 23 + bob);
-        ctx.lineTo(sx - 9, sy - 30 + bob);
-        ctx.lineTo(sx - 4, sy - 25 + bob);
-        ctx.lineTo(sx, sy - 32 + bob);
-        ctx.lineTo(sx + 4, sy - 25 + bob);
-        ctx.lineTo(sx + 9, sy - 30 + bob);
+        ctx.moveTo(sx - 9, sy - 23 + bob); ctx.lineTo(sx - 9, sy - 30 + bob); ctx.lineTo(sx - 4, sy - 25 + bob);
+        ctx.lineTo(sx, sy - 32 + bob); ctx.lineTo(sx + 4, sy - 25 + bob); ctx.lineTo(sx + 9, sy - 30 + bob);
         ctx.lineTo(sx + 9, sy - 23 + bob);
-        ctx.closePath();
-        ctx.fill();
+        ctx.closePath(); ctx.fill();
       } else if (wData.accessoire === 'DRAGON_HORNS') {
         ctx.fillStyle = '#fde047';
         ctx.beginPath();
@@ -2280,12 +2472,14 @@
   setInterval(drawSquadPodium, 45);
 
   // =========================================================================
-  // 🎮 3D ARENA ENGINE + SLIMME ACTIEF BEWEGENDE AI'S + 1V1 3-SEC TIMER 🎮
+  // 🎮 3D ARENA ENGINE + SLIMME AI + TOESCHOUWER MODUS (SPECTATOR) 🎮
   // =========================================================================
   const canvas = document.getElementById('arena3d');
   const ctx = canvas.getContext('2d');
 
   let inGame = false;
+  let isSpectating = false;
+  let spectatorTargetIdx = 0;
   let camAngle = 0;
   let worldSize = 1950;
   let entities = {};
@@ -2321,12 +2515,11 @@
     keys[e.code] = true;
     if (e.code === 'KeyQ') camAngle -= 0.25;
     if (e.code === 'KeyE') camAngle += 0.25;
-    if (e.code === 'Space' && inGame) firePrimaryWeapon(entities[MY_ID]);
-    if ((e.code === 'ShiftLeft' || e.code === 'KeyF') && inGame) triggerSuperAbility(entities[MY_ID]);
+    if (e.code === 'Space' && inGame && !isSpectating) firePrimaryWeapon(entities[MY_ID]);
+    if ((e.code === 'ShiftLeft' || e.code === 'KeyF') && inGame && !isSpectating) triggerSuperAbility(entities[MY_ID]);
   });
   window.addEventListener('keyup', e => { keys[e.code] = false; });
 
-  // Touch Joy-Con setup
   const joyBase = document.getElementById('joy-base');
   const joyKnob = document.getElementById('joy-knob');
   let joyTouchId = null;
@@ -2372,14 +2565,14 @@
   }
 
   const shootBtn = document.getElementById('shoot-btn');
-  shootBtn.addEventListener('touchstart', e => { e.preventDefault(); isShooting = true; if (inGame) firePrimaryWeapon(entities[MY_ID]); }, { passive: false });
+  shootBtn.addEventListener('touchstart', e => { e.preventDefault(); isShooting = true; if (inGame && !isSpectating) firePrimaryWeapon(entities[MY_ID]); }, { passive: false });
   shootBtn.addEventListener('touchend', () => { isShooting = false; });
-  shootBtn.addEventListener('mousedown', () => { isShooting = true; if (inGame) firePrimaryWeapon(entities[MY_ID]); });
+  shootBtn.addEventListener('mousedown', () => { isShooting = true; if (inGame && !isSpectating) firePrimaryWeapon(entities[MY_ID]); });
   shootBtn.addEventListener('mouseup', () => { isShooting = false; });
 
   const superBtn = document.getElementById('super-btn');
-  superBtn.addEventListener('touchstart', e => { e.preventDefault(); if (inGame) triggerSuperAbility(entities[MY_ID]); }, { passive: false });
-  superBtn.addEventListener('click', () => { if (inGame) triggerSuperAbility(entities[MY_ID]); });
+  superBtn.addEventListener('touchstart', e => { e.preventDefault(); if (inGame && !isSpectating) triggerSuperAbility(entities[MY_ID]); }, { passive: false });
+  superBtn.addEventListener('click', () => { if (inGame && !isSpectating) triggerSuperAbility(entities[MY_ID]); });
 
   function worldToIso(wx, wy, camX, camY) {
     const dx = wx - camX;
@@ -2456,7 +2649,7 @@
     };
   }
 
-  function startMatchNow(fromSquad = false) {
+  function startMatchNow(fromSquad = false, spectateOnly = false) {
     unlockAudioContext();
     closeModals();
     document.getElementById('join-overlay').style.display = 'none';
@@ -2464,6 +2657,10 @@
     resizeArenaCanvas();
 
     inGame = true;
+    isSpectating = spectateOnly;
+    spectatorTargetIdx = 0;
+    document.getElementById('spectator-banner').style.display = isSpectating ? 'flex' : 'none';
+
     bullets = [];
     floatingTexts = [];
     matchTimer = 90;
@@ -2475,10 +2672,11 @@
     entities = {};
 
     const members = getSquadMembers();
-    const myTeam = (selectedMode === '2V1' || selectedMode === '3V3') ? 1 : 0;
-    entities[MY_ID] = createFighterEntity(MY_ID, profile.name || 'Speler', profile.equippedWarrior, -220, 180, myTeam, false);
+    if (!isSpectating) {
+      const myTeam = (selectedMode === '2V1' || selectedMode === '3V3') ? 1 : 0;
+      entities[MY_ID] = createFighterEntity(MY_ID, profile.name || 'Speler', profile.equippedWarrior, -220, 180, myTeam, false);
+    }
 
-    // Voeg squad-vrienden direct toe aan de arena
     members.forEach((m, idx) => {
       if (m.id === MY_ID) return;
       const fTeam = (selectedMode === '2V1' || selectedMode === '3V3') ? 1 : (idx + 1);
@@ -2487,10 +2685,9 @@
       entities[m.id] = createFighterEntity(m.id, m.name, m.warrior || firstKey, sx, sy, fTeam, false);
     });
 
-    // Vul aan met slimme AI-tegenstanders
     const aiPool = ['GOJO', 'SUKUNA', 'IRON_MAN', 'HIMIKO_TOGA', 'SHADOW_KING', 'DRAGON_EMPEROR', 'CYBER_NINJA'];
     let neededBots = selectedMode === '1V1' ? 1 : (selectedMode === '1V1V1' ? 2 : (selectedMode === '2V1' ? 1 : 3));
-    if (Object.keys(entities).length > 1 && selectedMode === '1V1') neededBots = 0;
+    if (isSpectating && neededBots < 4) neededBots = 4;
 
     for (let i = 0; i < neededBots; i++) {
       const botW = aiPool[(i + Math.floor(Math.random() * aiPool.length)) % aiPool.length];
@@ -2504,12 +2701,21 @@
 
     crownPos = { x: 0, y: 0, holderId: null };
     eclipseZone = { x: 0, y: 0, r: 240 };
-    document.getElementById('mode-hud-tag').innerText = selectedMode;
+    document.getElementById('mode-hud-tag').innerText = isSpectating ? '👁️ TOESCHOUWER' : selectedMode;
     syncLobbyPresence();
+  }
+
+  function cycleSpectatorTarget() {
+    const aliveList = Object.values(entities).filter(e => e.alive);
+    if (aliveList.length === 0) return;
+    spectatorTargetIdx = (spectatorTargetIdx + 1) % aliveList.length;
+    showToast(`👁️ Volgt nu: ${aliveList[spectatorTargetIdx].name}`);
   }
 
   function openLobby() {
     inGame = false;
+    isSpectating = false;
+    document.getElementById('spectator-banner').style.display = 'none';
     document.body.classList.remove('in-battle');
     isReady = false;
     document.getElementById('join-overlay').style.display = 'flex';
@@ -2521,7 +2727,6 @@
   function firePrimaryWeapon(attacker) {
     if (!attacker || !attacker.alive || attacker.shootCd > 0 || attacker.stunTimer > 0 || roundPauseTimer > 0) return;
 
-    // Richt automatisch op dichtstbijzijnde levende vijand
     let nearest = null;
     let bestDist = 720;
     Object.values(entities).forEach(other => {
@@ -2586,9 +2791,6 @@
     }
   }
 
-  // =========================================================================
-  // 🧠 SLIMME AI DIE ACTIEF BEWEEGT, ONTWIJKT EN VECHT
-  // =========================================================================
   function updateSmartAI(bot) {
     if (!bot.alive || bot.stunTimer > 0) return;
 
@@ -2598,7 +2800,6 @@
       bot.aiChangeTimer = 35 + Math.floor(Math.random() * 55);
     }
 
-    // 1. Zoek dichtstbijzijnde tegenstander
     let target = null;
     let minDist = Infinity;
     Object.values(entities).forEach(other => {
@@ -2618,7 +2819,6 @@
       const angToTarget = Math.atan2(target.y - bot.y, target.x - bot.x);
       bot.angle = angToTarget;
 
-      // Loop dichterbij als hij ver weg is, of beweeg zijwaarts als hij op gevechtsafstand is
       if (minDist > 260) {
         moveX += Math.cos(angToTarget);
         moveY += Math.sin(angToTarget);
@@ -2627,25 +2827,18 @@
         moveY -= Math.sin(angToTarget) * 0.8;
       }
 
-      // Altijd zijwaarts strafen zodat bots nooit stilstaan!
       const strafeAng = angToTarget + (Math.PI / 2) * bot.aiStrafeDir;
       moveX += Math.cos(strafeAng) * 0.78;
       moveY += Math.sin(strafeAng) * 0.78;
 
-      if (minDist < 540 && bot.shootCd <= 0) {
-        firePrimaryWeapon(bot);
-      }
-      if (bot.superCharge >= 100 && minDist < 420) {
-        triggerSuperAbility(bot);
-      }
+      if (minDist < 540 && bot.shootCd <= 0) firePrimaryWeapon(bot);
+      if (bot.superCharge >= 100 && minDist < 420) triggerSuperAbility(bot);
     } else {
-      // Patrouilleer door de arena als er even geen doelwit is
       const patrolAng = (Date.now() * 0.001) + bot.aiStrafeDir;
       moveX = Math.cos(patrolAng);
       moveY = Math.sin(patrolAng);
     }
 
-    // 2. Ontwijk inkomende kogels
     for (let b of bullets) {
       if (b.ownerId === bot.id) continue;
       if (bot.team !== 0 && bot.team === b.team) continue;
@@ -2656,17 +2849,6 @@
         moveY += Math.sin(dodgeAng) * 1.3;
         break;
       }
-    }
-
-    // 3. Modus-doelen (Kroon / Eclipse)
-    if (selectedMode === 'KROON' && !crownPos.holderId) {
-      const ca = Math.atan2(crownPos.y - bot.y, crownPos.x - bot.x);
-      moveX += Math.cos(ca) * 0.9;
-      moveY += Math.sin(ca) * 0.9;
-    } else if (selectedMode === 'ECLIPSE') {
-      const ea = Math.atan2(eclipseZone.y - bot.y, eclipseZone.x - bot.x);
-      moveX += Math.cos(ea) * 0.7;
-      moveY += Math.sin(ea) * 0.7;
     }
 
     const mag = Math.hypot(moveX, moveY) || 1;
@@ -2681,7 +2863,6 @@
     ent.x = Math.max(-half, Math.min(half, ent.x + ent.vx));
     ent.y = Math.max(-half, Math.min(half, ent.y + ent.vy));
 
-    // Obstakel botsing
     for (let ob of obstacles) {
       const dx = ent.x - ob.x;
       const dy = ent.y - ob.y;
@@ -2693,9 +2874,7 @@
       }
     }
 
-    if (Math.hypot(ent.vx, ent.vy) > 0.3) {
-      ent.walkPhase += 0.24;
-    }
+    if (Math.hypot(ent.vx, ent.vy) > 0.3) ent.walkPhase += 0.24;
   }
 
   function start1v1NextRound(winnerTeam) {
@@ -2708,13 +2887,12 @@
     }
 
     roundScores.round++;
-    roundPauseTimer = 180; // 3 seconden (60fps * 3)
+    roundPauseTimer = 180;
     const ov = document.getElementById('round-countdown-overlay');
     ov.style.display = 'flex';
     document.getElementById('round-cd-title').innerText = `RONDE ${roundScores.round} START OVER...`;
     document.getElementById('round-cd-score').innerText = `Stand: ${roundScores.team1} - ${roundScores.team2}`;
 
-    // Reset posities & HP voor de nieuwe ronde
     bullets = [];
     const list = Object.values(entities);
     list.forEach((e, idx) => {
@@ -2727,8 +2905,18 @@
 
   function finishMatch(didWin) {
     if (!inGame) return;
+    const wasSpectating = isSpectating;
     inGame = false;
+    isSpectating = false;
+    document.getElementById('spectator-banner').style.display = 'none';
     document.body.classList.remove('in-battle');
+
+    if (wasSpectating) {
+      openLobby();
+      showToast('👁️ Toekijken beëindigd.');
+      return;
+    }
+
     const dustEarned = didWin ? 45 : 15;
     const bitsEarned = didWin ? 35 : 10;
     profile.starDust += dustEarned;
@@ -2745,7 +2933,6 @@
     document.getElementById('match-end-modal').style.display = 'flex';
   }
 
-  // Hoofd 60FPS Game Loop
   let frameCounter = 0;
   function gameLoop() {
     requestAnimationFrame(gameLoop);
@@ -2755,11 +2942,8 @@
 
     if (roundPauseTimer > 0) {
       roundPauseTimer--;
-      const secLeft = Math.ceil(roundPauseTimer / 60);
-      document.getElementById('round-cd-num').innerText = secLeft;
-      if (roundPauseTimer <= 0) {
-        document.getElementById('round-countdown-overlay').style.display = 'none';
-      }
+      document.getElementById('round-cd-num').innerText = Math.ceil(roundPauseTimer / 60);
+      if (roundPauseTimer <= 0) document.getElementById('round-countdown-overlay').style.display = 'none';
       renderArenaScene();
       return;
     }
@@ -2776,9 +2960,8 @@
       }
     }
 
-    // Speler besturing (Toetsenbord + Joy-Con)
     const me = entities[MY_ID];
-    if (me && me.alive) {
+    if (me && me.alive && !isSpectating) {
       let ix = joyVec.x;
       let iy = joyVec.y;
       if (keys['KeyW'] || keys['ArrowUp']) iy -= 1;
@@ -2799,28 +2982,20 @@
       if (isShooting && me.shootCd <= 0) firePrimaryWeapon(me);
     }
 
-    // Update alle entiteiten & AI's
     Object.values(entities).forEach(ent => {
       if (!ent.alive) return;
       if (ent.shootCd > 0) ent.shootCd--;
       if (ent.stunTimer > 0) ent.stunTimer--;
-
-      if (ent.isBot) {
-        updateSmartAI(ent);
-      }
+      if (ent.isBot) updateSmartAI(ent);
       moveEntityWithArenaBounds(ent);
     });
 
-    // Update kogels
     for (let i = bullets.length - 1; i >= 0; i--) {
       const b = bullets[i];
       b.x += b.vx;
       b.y += b.vy;
       b.life--;
-      if (b.life <= 0) {
-        bullets.splice(i, 1);
-        continue;
-      }
+      if (b.life <= 0) { bullets.splice(i, 1); continue; }
 
       let hit = false;
       for (let ent of Object.values(entities)) {
@@ -2833,9 +3008,7 @@
           if (b.ownerId === MY_ID) playSFX('HIT');
 
           const shooter = entities[b.ownerId];
-          if (shooter && !b.isSuper) {
-            shooter.superCharge = Math.min(100, shooter.superCharge + 22);
-          }
+          if (shooter && !b.isSuper) shooter.superCharge = Math.min(100, shooter.superCharge + 22);
 
           if (ent.hp <= 0) {
             ent.hp = 0;
@@ -2850,11 +3023,10 @@
       if (hit) bullets.splice(i, 1);
     }
 
-    // Check win/verlies condities
     const aliveList = Object.values(entities).filter(e => e.alive);
     document.getElementById('alive-tag').innerText = `👥 Over: ${aliveList.length}`;
 
-    if (me) {
+    if (me && !isSpectating) {
       document.getElementById('hp-fill').style.width = `${Math.max(0, (me.hp / me.maxHp) * 100)}%`;
       document.getElementById('hp-text').innerText = `${Math.ceil(me.hp)} HP`;
       document.getElementById('super-fill').style.width = `${me.superCharge}%`;
@@ -2863,31 +3035,33 @@
       document.getElementById('super-btn').classList.toggle('ready', me.superCharge >= 100);
     }
 
-    if (selectedMode === '1V1') {
+    if (isSpectating) {
+      if (aliveList.length <= 1) finishMatch(true);
+    } else if (selectedMode === '1V1') {
       if (aliveList.length <= 1) {
         const winner = aliveList[0];
         start1v1NextRound(winner && winner.id === MY_ID ? 1 : 2);
         return;
       }
     } else {
-      if (me && !me.alive) {
-        finishMatch(false);
-        return;
-      }
+      if (me && !me.alive) { finishMatch(false); return; }
       const enemiesLeft = aliveList.filter(e => e.id !== MY_ID && (me.team === 0 || e.team !== me.team));
-      if (enemiesLeft.length === 0) {
-        finishMatch(true);
-        return;
-      }
+      if (enemiesLeft.length === 0) { finishMatch(true); return; }
     }
 
     renderArenaScene();
   }
 
   function renderArenaScene() {
-    const me = entities[MY_ID] || Object.values(entities)[0];
-    const camX = me ? me.x : 0;
-    const camY = me ? me.y : 0;
+    let focusEnt = entities[MY_ID];
+    if (isSpectating || !focusEnt || !focusEnt.alive) {
+      const aliveList = Object.values(entities).filter(e => e.alive);
+      if (aliveList.length > 0) {
+        focusEnt = aliveList[spectatorTargetIdx % aliveList.length];
+      }
+    }
+    const camX = focusEnt ? focusEnt.x : 0;
+    const camY = focusEnt ? focusEnt.y : 0;
 
     const mapColors = {
       GRAS: ['#0d2418', '#143322'],
@@ -2904,7 +3078,6 @@
     ctx.fillStyle = c1;
     ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-    // Teken isometrisch vloerraster
     const step = 160;
     const half = worldSize / 2;
     for (let gx = -half; gx < half; gx += step) {
@@ -2916,49 +3089,33 @@
 
         ctx.fillStyle = ((Math.floor(gx / step) + Math.floor(gy / step)) % 2 === 0) ? c1 : c2;
         ctx.beginPath();
-        ctx.moveTo(p1.x, p1.y);
-        ctx.lineTo(p2.x, p2.y);
-        ctx.lineTo(p3.x, p3.y);
-        ctx.lineTo(p4.x, p4.y);
-        ctx.closePath();
-        ctx.fill();
+        ctx.moveTo(p1.x, p1.y); ctx.lineTo(p2.x, p2.y); ctx.lineTo(p3.x, p3.y); ctx.lineTo(p4.x, p4.y);
+        ctx.closePath(); ctx.fill();
       }
     }
 
-    // Teken obstakels (Bomen / Pilaren)
     obstacles.forEach(ob => {
       const sp = worldToIso(ob.x, ob.y, camX, camY);
       ctx.fillStyle = '#5c4033';
       ctx.fillRect(sp.x - 10, sp.y - 12, 20, 28);
       ctx.fillStyle = '#15803d';
-      ctx.beginPath();
-      ctx.arc(sp.x, sp.y - 24, 28, 0, Math.PI * 2);
-      ctx.fill();
+      ctx.beginPath(); ctx.arc(sp.x, sp.y - 24, 28, 0, Math.PI * 2); ctx.fill();
       ctx.fillStyle = '#22c55e';
-      ctx.beginPath();
-      ctx.arc(sp.x - 5, sp.y - 28, 18, 0, Math.PI * 2);
-      ctx.fill();
+      ctx.beginPath(); ctx.arc(sp.x - 5, sp.y - 28, 18, 0, Math.PI * 2); ctx.fill();
     });
 
-    // Teken verstop-bosjes
     bushes.forEach(b => {
       const sp = worldToIso(b.x, b.y, camX, camY);
       ctx.fillStyle = 'rgba(22, 163, 74, 0.72)';
-      ctx.beginPath();
-      ctx.ellipse(sp.x, sp.y, b.r * 0.75, b.r * 0.45, 0, 0, Math.PI * 2);
-      ctx.fill();
+      ctx.beginPath(); ctx.ellipse(sp.x, sp.y, b.r * 0.75, b.r * 0.45, 0, 0, Math.PI * 2); ctx.fill();
     });
 
-    // Teken kogels
     bullets.forEach(b => {
       const sp = worldToIso(b.x, b.y, camX, camY);
       ctx.fillStyle = b.color;
-      ctx.beginPath();
-      ctx.arc(sp.x, sp.y - 10, b.isSuper ? 8 : 5.5, 0, Math.PI * 2);
-      ctx.fill();
+      ctx.beginPath(); ctx.arc(sp.x, sp.y - 10, b.isSuper ? 8 : 5.5, 0, Math.PI * 2); ctx.fill();
     });
 
-    // Sorteer entiteiten op diepte en teken ze
     const sorted = Object.values(entities)
       .filter(e => e.alive)
       .map(e => ({ e, sp: worldToIso(e.x, e.y, camX, camY) }))
@@ -2969,7 +3126,6 @@
       drawDetailedCharacter3D(ctx, sp.x, sp.y, 18, e.stats, e.angle, e.walkPhase, e.name, e.hp, e.maxHp, inBush, e.stunTimer > 0);
     });
 
-    // Zwevende schade-teksten
     for (let i = floatingTexts.length - 1; i >= 0; i--) {
       const ft = floatingTexts[i];
       ft.y -= 0.7;
@@ -2985,6 +3141,169 @@
 
   requestAnimationFrame(gameLoop);
 
+  // =========================================================================
+  // 👑 EXCLUSIEF MAKER / ADMIN PANEEL (ALLEEN VOOR Arnouts(ADMIN)) 👑
+  // =========================================================================
+  function openAdminLogin() {
+    if (isExclusiveAdmin()) {
+      openAdminPanel();
+      return;
+    }
+    document.getElementById('admin-err').style.display = 'none';
+    document.getElementById('admin-login-modal').style.display = 'flex';
+  }
+
+  function loginAdmin() {
+    const pw = document.getElementById('admin-pass').value;
+    if (isExclusiveAdmin() && pw === UPDATE_ZONE.adminWachtwoord) {
+      closeModals();
+      document.getElementById('admin-btn').style.display = 'inline-block';
+      openAdminPanel();
+      showToast('👑 Welkom terug Arnouts(ADMIN)!');
+    } else {
+      document.getElementById('admin-err').style.display = 'block';
+    }
+  }
+
+  function openAdminPanel() {
+    if (!isExclusiveAdmin()) {
+      showToast('⛔ Alleen Arnouts(ADMIN) heeft toegang tot dit paneel!');
+      return;
+    }
+    document.getElementById('admin-panel-modal').style.display = 'flex';
+
+    // Vul krijgers-dropdown
+    const sel = document.getElementById('admin-warrior-select');
+    sel.innerHTML = '';
+    Object.entries(UPDATE_ZONE.krijgers).forEach(([k, w]) => {
+      const opt = document.createElement('option');
+      opt.value = k;
+      opt.innerText = `${w.naam} (${w.sub})`;
+      sel.appendChild(opt);
+    });
+
+    renderAdminBannedList();
+    renderAdminEntitiesTable();
+  }
+
+  function renderAdminBannedList() {
+    const el = document.getElementById('admin-banned-list');
+    if (bannedUsersList.length === 0) {
+      el.innerHTML = '<span style="color:var(--muted);">Geen gebande spelers.</span>';
+      return;
+    }
+    el.innerHTML = '<strong>Geband:</strong> ' + bannedUsersList.map(name =>
+      `<span style="background:rgba(255,42,95,0.2); padding:2px 6px; border-radius:6px; margin-right:4px;">${name} <button type="button" class="secondary" style="padding:1px 5px; font-size:0.62rem;" onclick="adminUnbanPlayer('${name}')">Unban</button></span>`
+    ).join('');
+  }
+
+  function renderAdminEntitiesTable() {
+    const tbody = document.getElementById('admin-tbody');
+    tbody.innerHTML = '';
+
+    // Online spelers uit cloud
+    Object.values(onlineUsers).forEach(u => {
+      const tr = document.createElement('tr');
+      tr.innerHTML = `
+        <td><strong>${u.name}</strong> ${u.id === MY_ID ? '(Jij)' : ''}</td>
+        <td>${u.inGame ? '⚔️ In potje' : '🟢 Lobby'}</td>
+        <td>
+          ${u.name !== UPDATE_ZONE.exclusieveAdminNaam ? `<button type="button" style="padding:2px 7px; font-size:0.65rem;" onclick="adminBanPlayer('${u.name}')">🔨 Ban</button>` : '👑 Maker'}
+        </td>
+      `;
+      tbody.appendChild(tr);
+    });
+
+    // Actieve bots in gevecht
+    Object.values(entities).filter(e => e.isBot).forEach(bot => {
+      const tr = document.createElement('tr');
+      tr.innerHTML = `
+        <td>${bot.name}</td>
+        <td>${Math.ceil(bot.hp)}/${bot.maxHp} HP</td>
+        <td><button type="button" class="secondary" style="padding:2px 7px; font-size:0.65rem;" onclick="entities['${bot.id}'].hp=0; entities['${bot.id}'].alive=false; renderAdminEntitiesTable();">💥 Elimineer</button></td>
+      `;
+      tbody.appendChild(tr);
+    });
+  }
+
+  function startSpectatorMode() {
+    if (!isExclusiveAdmin()) return;
+    addAdminLog('Arnouts(ADMIN) startte Toeschouwer Modus.');
+    startMatchNow(false, true);
+    showToast('👁️ Je kijkt nu onzichtbaar mee in het gevecht!');
+  }
+
+  function stopSpectatorMode() {
+    if (!isSpectating) return;
+    openLobby();
+    showToast('👁️ Toeschouwer modus gestopt.');
+  }
+
+  function adminUnlockForSelf() {
+    if (!isExclusiveAdmin()) return;
+    const wKey = document.getElementById('admin-warrior-select').value;
+    if (!profile.ownedWarriors.includes(wKey)) profile.ownedWarriors.push(wKey);
+    profile.equippedWarrior = wKey;
+    previewWarrior = wKey;
+    saveProfileToCloudAndLocal();
+    renderWarriorCards();
+    syncLobbyPresence();
+    addAdminLog(`Gratis krijger ${UPDATE_ZONE.krijgers[wKey].naam} aan jezelf gegeven.`);
+    showToast(`✨ ${UPDATE_ZONE.krijgers[wKey].naam} gratis vrijgespeeld & ge-equipped!`);
+  }
+
+  function adminUnlockAllForSelf() {
+    if (!isExclusiveAdmin()) return;
+    profile.ownedWarriors = Object.keys(UPDATE_ZONE.krijgers);
+    profile.bits += 99999;
+    saveProfileToCloudAndLocal();
+    renderWarriorCards();
+    addAdminLog('Alle krijgers + 99.999 Bits aan Arnouts(ADMIN) gegeven.');
+    showToast('👑 Alle 22 krijgers + 99.999 Bits toegevoegd!');
+  }
+
+  function adminGiftToFriend() {
+    if (!isExclusiveAdmin()) return;
+    const wKey = document.getElementById('admin-warrior-select').value;
+    const targetName = document.getElementById('admin-gift-target').value.trim();
+    if (!targetName) { showToast('⚠️ Typ eerst de naam van een vriend!'); return; }
+
+    if (client && client.connected) {
+      client.publish(`shadowbrawl3d_v16/admin_gift/${targetName.toLowerCase()}`, JSON.stringify({
+        fromAdmin: profile.name,
+        warriorKey: wKey,
+        warriorName: UPDATE_ZONE.krijgers[wKey].naam
+      }));
+    }
+    addAdminLog(`Gratis ${UPDATE_ZONE.krijgers[wKey].naam} gestuurd naar ${targetName}.`);
+    showToast(`🎁 ${UPDATE_ZONE.krijgers[wKey].naam} gratis verzonden naar ${targetName}!`);
+  }
+
+  function adminBanPlayer(directName = null) {
+    if (!isExclusiveAdmin()) return;
+    const nameToBan = (directName || document.getElementById('admin-ban-input').value.trim());
+    if (!nameToBan) { showToast('⚠️ Typ eerst een naam om te bannen!'); return; }
+    if (nameToBan === UPDATE_ZONE.exclusieveAdminNaam) { showToast('⛔ Je kunt jezelf niet bannen!'); return; }
+
+    if (!bannedUsersList.some(b => b.toLowerCase() === nameToBan.toLowerCase())) {
+      bannedUsersList.push(nameToBan);
+      saveBannedUsers();
+    }
+    document.getElementById('admin-ban-input').value = '';
+    renderAdminBannedList();
+    addAdminLog(`Speler "${nameToBan}" is geband.`);
+    showToast(`🔨 ${nameToBan} is geband!`);
+  }
+
+  function adminUnbanPlayer(nameToUnban) {
+    if (!isExclusiveAdmin()) return;
+    bannedUsersList = bannedUsersList.filter(b => b.toLowerCase() !== nameToUnban.toLowerCase());
+    saveBannedUsers();
+    renderAdminBannedList();
+    addAdminLog(`Ban opgeheven voor "${nameToUnban}".`);
+    showToast(`✅ ${nameToUnban} is ge-unband!`);
+  }
+
   // ==========================================
   // MQTT CLOUD SYNC & LOBBY PRESENCE
   // ==========================================
@@ -2998,9 +3317,11 @@
     client.on('connect', () => {
       document.getElementById('net-status').innerText = '🟢 Online Cloud';
       client.subscribe('shadowbrawl3d_v16/presence/#');
+      client.subscribe('shadowbrawl3d_v16/admin/banlist');
       client.subscribe(`shadowbrawl3d_v16/invite/${MY_ID}`);
       if (profile.loggedIn && profile.name) {
         client.subscribe(`shadowbrawl3d_v16/chat/${profile.name.toLowerCase()}`);
+        client.subscribe(`shadowbrawl3d_v16/admin_gift/${profile.name.toLowerCase()}`);
       }
       syncLobbyPresence();
     });
@@ -3010,6 +3331,22 @@
         const data = JSON.parse(message.toString());
         if (topic.startsWith('shadowbrawl3d_cloud_accounts/v1/') && pendingCloudCheck) {
           pendingCloudCheck(data);
+        } else if (topic === 'shadowbrawl3d_v16/admin/banlist' && Array.isArray(data)) {
+          bannedUsersList = data;
+          try { localStorage.setItem(BANNED_USERS_KEY, JSON.stringify(bannedUsersList)); } catch (e) {}
+          enforceBanIfNeeded();
+        } else if (profile.name && topic === `shadowbrawl3d_v16/admin_gift/${profile.name.toLowerCase()}`) {
+          if (data && data.warriorKey && UPDATE_ZONE.krijgers[data.warriorKey]) {
+            if (!profile.ownedWarriors.includes(data.warriorKey)) {
+              profile.ownedWarriors.push(data.warriorKey);
+            }
+            profile.equippedWarrior = data.warriorKey;
+            previewWarrior = data.warriorKey;
+            saveProfileToCloudAndLocal();
+            renderWarriorCards();
+            playSFX('POWERUP');
+            showToast(`🎁 Arnouts(ADMIN) gaf jou ${data.warriorName} helemaal GRATIS!`);
+          }
         } else if (topic.startsWith('shadowbrawl3d_v16/presence/')) {
           if (data && data.id) {
             onlineUsers[data.id] = { ...data, lastSeen: Date.now() };
@@ -3028,7 +3365,7 @@
             profile.chats[data.sender].push(data.msg);
             saveProfileToCloudAndLocal();
             document.getElementById('chat-notif').style.display = 'block';
-            triggerMobileNotification(`💬 ${data.sender}`, data.msg.text);
+            triggerMobileNotification(`💬 ${data.sender}`, data.msg.text || 'Media bericht');
             if (document.getElementById('chat-modal').style.display === 'flex') renderActiveChatMessages();
           } else if (data.type === 'GROUP_CREATED') {
             if (!profile.groups) profile.groups = {};
@@ -3044,7 +3381,7 @@
             profile.groups[data.groupId].messages.push(data.msg);
             saveProfileToCloudAndLocal();
             document.getElementById('chat-notif').style.display = 'block';
-            triggerMobileNotification(`👥 ${data.groupName}`, `${data.msg.sender}: ${data.msg.text}`);
+            triggerMobileNotification(`👥 ${data.groupName}`, `${data.msg.sender}: ${data.msg.text || 'Media'}`);
             if (document.getElementById('chat-modal').style.display === 'flex') renderActiveChatMessages();
           }
         }
@@ -3072,36 +3409,13 @@
   }
   setInterval(syncLobbyPresence, 4000);
 
-  // Admin & Modals
   function closeModals() {
     ['chat-modal', 'create-group-modal', 'invite-modal', 'star-path-modal', 'match-end-modal', 'admin-login-modal', 'admin-panel-modal'].forEach(id => {
       const el = document.getElementById(id);
       if (el) el.style.display = 'none';
     });
   }
-  function openAdminLogin() { document.getElementById('admin-login-modal').style.display = 'flex'; }
-  function loginAdmin() {
-    const pw = document.getElementById('admin-pass').value;
-    if (pw === UPDATE_ZONE.adminWachtwoord) {
-      closeModals();
-      document.getElementById('admin-btn').style.display = 'inline-block';
-      showToast('👑 Maker Admin ontgrendeld!');
-    } else {
-      document.getElementById('admin-err').style.display = 'block';
-    }
-  }
-  function openAdminPanel() {
-    const tbody = document.getElementById('admin-tbody');
-    tbody.innerHTML = '';
-    Object.values(entities).forEach(e => {
-      const tr = document.createElement('tr');
-      tr.innerHTML = `<td>${e.name}</td><td>${Math.ceil(e.hp)}/${e.maxHp}</td><td>${e.team}</td>`;
-      tbody.appendChild(tr);
-    });
-    document.getElementById('admin-panel-modal').style.display = 'flex';
-  }
 
-  // Opstarten
   window.addEventListener('DOMContentLoaded', () => {
     resizeArenaCanvas();
     if (profile.loggedIn && profile.name) {
