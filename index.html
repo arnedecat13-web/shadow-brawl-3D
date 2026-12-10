@@ -113,6 +113,7 @@
       box-shadow: 0 3px 0 #6b0820;
     }
     button:active { transform: translateY(2px); box-shadow: 0 1px 0 #6b0820; }
+    button:disabled { opacity: 0.6; cursor: not-allowed; }
     button.secondary {
       background: var(--panel2);
       color: var(--text);
@@ -1113,7 +1114,7 @@
   }, 240);
 
   // =========================================================================
-  // ⭐ ALLE 22 KRIJGERS (INCLUSIEF HIMIKO TOGA) & ADMIN CONFIG ⭐
+  // ⭐ ALLE 22 KRIJGERS (SUKUNA UITERLIJK HERSTELD) & ADMIN CONFIG ⭐
   // =========================================================================
   const UPDATE_ZONE = {
     exclusieveAdminNaam: "Arnouts(ADMIN)",
@@ -1137,7 +1138,7 @@
       DRAGON_EMPEROR:   { naam: "DRAGON EMPEROR",   prijs: 2100,  rarity: "red",    kleur: "#ef4444", donker: "#7f1d1d", oogKleur: "#fde047", hp: 275, snelheid: 9.6,  wapen: "DRAGON_BREATH",  superId: "DRAGON_METEOR",   superNaam: "Dragon Meteor (14 Vuurballen)",   accessoire: "DRAGON_HORNS",  sub: "Mythisch Draak", badge: "DRAAK", isOG: true },
       HIMIKO_TOGA:      { naam: "HIMIKO TOGA",      prijs: 1850,  rarity: "red",    kleur: "#e11d48", donker: "#881337", oogKleur: "#fde047", hp: 265, snelheid: 9.8,  wapen: "BLOOD_KNIVES",   superId: "TRANSFORM_FRENZY",superNaam: "Transform Frenzy (10 Messen + Heal)",accessoire: "TOGA_MHA",     sub: "League of Villains (MHA)", badge: "MHA", isOG: true },
       IRON_MAN:         { naam: "IRON MAN",         prijs: 2200,  rarity: "red",    kleur: "#dc2626", donker: "#991b1b", oogKleur: "#38bdf8", hp: 270, snelheid: 9.7,  wapen: "REPULSOR",       superId: "UNIBEAM",         superNaam: "Unibeam Overdrive Laser",           accessoire: "IRON_MAN",      sub: "Genius Avenger (Mark 85)", badge: "STARK", isOG: true },
-      SUKUNA:           { naam: "SUKUNA",           prijs: 2500,  rarity: "red",    kleur: "#f8fafc", donker: "#18181b", oogKleur: "#ef4444", hp: 270, snelheid: 9.6,  wapen: "DISMANTLE",      superId: "MALEVOLENT",      superNaam: "Malevolent Shrine (12 Sneden)",   accessoire: "SUKUNA_JJK",    sub: "King of Curses (JJK)", badge: "JJK", isOG: true },
+      SUKUNA:           { naam: "SUKUNA",           prijs: 2500,  rarity: "red",    kleur: "#18181b", donker: "#09090b", oogKleur: "#ef4444", hp: 270, snelheid: 9.6,  wapen: "DISMANTLE",      superId: "MALEVOLENT",      superNaam: "Malevolent Shrine (12 Sneden)",   accessoire: "SUKUNA_JJK",    sub: "King of Curses (JJK)", badge: "JJK", isOG: true },
       GOJO:             { naam: "GOJO",             prijs: 2800,  rarity: "red",    kleur: "#0f172a", donker: "#020617", oogKleur: "#38bdf8", hp: 285, snelheid: 9.9,  wapen: "HOLLOW_PURPLE",  superId: "INFINITE_VOID",   superNaam: "Infinite Void (Stun + Dmg)",        accessoire: "GOJO_JJK",      sub: "The Honored One (JJK)", badge: "JJK", isOG: true },
       DARK_SANTA:       { naam: "DARK SANTA",       prijs: 9999,  rarity: "red",    kleur: "#dc2626", donker: "#450a0a", oogKleur: "#fef08a", hp: 260, snelheid: 9.2,  wapen: "SNOW_CANNON",    superId: "GIFT_BOMB",       superNaam: "Cadeaubom Explosie",              accessoire: "KERST",         sub: "Limited Geheime Code", badge: "LIMITED", isOG: true, promoOnly: true },
       THE_PANCAKE:      { naam: "THE PANCAKE",      prijs: 9999,  rarity: "red",    kleur: "#d97706", donker: "#78350f", oogKleur: "#fde047", hp: 275, snelheid: 9.5,  wapen: "SYRUP_BLASTER",  superId: "BUTTER_SPLASH",   superNaam: "Butter Splash (12 Stroop-Golven)", accessoire: "PANCAKE_HEAD", sub: "Geheim Pannenkoeken Hoofd", badge: "SECRET", isOG: true, promoOnly: true }
@@ -1857,7 +1858,7 @@
   }
 
   // ==========================================
-  // VRIENDEN, LOBBY SQUAD & MODUS-CHECK
+  // VRIENDEN (ALLEEN BESTAANDE ACCOUNTS), LOBBY SQUAD & MODUS-CHECK
   // ==========================================
   const MY_ID = 'p_' + Math.random().toString(36).substr(2, 7);
   let onlineUsers = {};
@@ -1946,16 +1947,83 @@
   function addFriendFromSearch() {
     if (!profile.loggedIn) { openAuthScreen(); return; }
     const input = document.getElementById('friend-search');
+    const btn = document.getElementById('add-friend-btn');
     const targetName = input.value.trim();
-    if (!targetName) { showToast('⚠️ Typ eerst een accountnaam!'); return; }
+
+    if (!targetName) { showToast('⚠️ Typ eerst een exacte accountnaam!'); return; }
     if (targetName.toLowerCase() === profile.name.toLowerCase()) { showToast('⚠️ Je kunt jezelf niet als vriend toevoegen!'); return; }
     if (profile.friends.some(f => f.toLowerCase() === targetName.toLowerCase())) { showToast(`ℹ️ ${targetName} staat al in je vriendenlijst.`); return; }
 
-    profile.friends.push(targetName);
-    input.value = '';
-    saveProfileToCloudAndLocal();
+    // 1. Check of deze speler op dit moment online is
+    const onlineMatch = Object.values(onlineUsers).find(u => u.name && u.name.toLowerCase() === targetName.toLowerCase());
+    if (onlineMatch) {
+      finalizeVerifiedFriendAdd(onlineMatch.name);
+      return;
+    }
+
+    // 2. Check in lokale kluis van geregistreerde accounts
+    let localFound = null;
+    try {
+      const vault = JSON.parse(localStorage.getItem(ACCOUNTS_VAULT_KEY) || '{}');
+      const entry = vault[targetName.toLowerCase()];
+      if (entry && entry.name && entry.passHash) localFound = entry.name;
+    } catch (e) {}
+
+    if (localFound) {
+      finalizeVerifiedFriendAdd(localFound);
+      return;
+    }
+
+    // 3. Controleer live in de MQTT Cloud of dit account echt geregistreerd is
+    if (!client || !client.connected) {
+      showToast('❌ Geen cloudverbinding om te controleren of dit account bestaat.');
+      return;
+    }
+
+    const cleanUser = targetName.toLowerCase().replace(/[^a-z0-9_-]/g, '_');
+    const topic = `shadowbrawl3d_cloud_accounts/v1/${cleanUser}`;
+    let resolved = false;
+
+    if (btn) { btn.disabled = true; btn.innerText = '⏳...'; }
+
+    const onVerifyMessage = (t, msg) => {
+      if (t !== topic || resolved) return;
+      try {
+        const data = JSON.parse(msg.toString());
+        if (data && data.name && data.passHash && data.name.toLowerCase() === targetName.toLowerCase()) {
+          resolved = true;
+          cleanup();
+          finalizeVerifiedFriendAdd(data.name);
+        }
+      } catch (e) {}
+    };
+
+    const cleanup = () => {
+      client.removeListener('message', onVerifyMessage);
+      client.unsubscribe(topic);
+      if (btn) { btn.disabled = false; btn.innerText = '+ Vriend'; }
+    };
+
+    client.on('message', onVerifyMessage);
+    client.subscribe(topic);
+
+    setTimeout(() => {
+      if (!resolved) {
+        resolved = true;
+        cleanup();
+        showToast(`❌ Account "${targetName}" bestaat niet! Alleen bestaande accounts kunnen toegevoegd worden.`);
+      }
+    }, 1600);
+  }
+
+  function finalizeVerifiedFriendAdd(exactAccountName) {
+    if (!profile.friends.some(f => f.toLowerCase() === exactAccountName.toLowerCase())) {
+      profile.friends.push(exactAccountName);
+      saveProfileToCloudAndLocal();
+    }
+    document.getElementById('friend-search').value = '';
     renderFriendsHub();
-    showToast(`✅ ${targetName} is toegevoegd aan jouw vrienden!`);
+    showToast(`✅ Bestaand account "${exactAccountName}" toegevoegd aan je vrienden!`);
   }
 
   function removeFriend(nameToRemove) {
@@ -1974,7 +2042,7 @@
     document.getElementById('online-total').innerText = `${activeUsers.length + 1} online`;
 
     if (profile.friends.length === 0) {
-      list.innerHTML = `<div style="font-size:0.72rem; color:var(--muted); text-align:center; padding:12px;">Nog geen vrienden toegevoegd.<br>Typ een accountnaam hierboven en klik op <strong>+ Vriend</strong>!</div>`;
+      list.innerHTML = `<div style="font-size:0.72rem; color:var(--muted); text-align:center; padding:12px;">Nog geen vrienden toegevoegd.<br>Typ een bestaande accountnaam hierboven en klik op <strong>+ Vriend</strong>!</div>`;
       return;
     }
 
@@ -2126,7 +2194,7 @@
     const isEq = profile.equippedWarrior === previewWarrior;
 
     document.getElementById('sc-name').innerText = w.naam;
-    document.getElementById('sc-name').style.color = w.kleur;
+    document.getElementById('sc-name').style.color = w.kleur === '#18181b' ? '#f87171' : w.kleur;
     document.getElementById('sc-weapon').innerText = `Wapen: ${w.wapen} • HP: ${w.maxHp} • Lvl ${w.lvl}`;
     document.getElementById('sc-super').innerText = `⚡ Super: ${w.superNaam}`;
 
@@ -2174,7 +2242,7 @@
   }
 
   // ==========================================
-  // GEDETAILLEERDE 3D SKINS & GEZICHTEN
+  // GEDETAILLEERDE 3D SKINS & GEZICHTEN (SUKUNA TERUGGEZET)
   // ==========================================
   function drawDetailedCharacter3D(ctx, sx, sy, radius, wData, angle, walkPhase, nameTag, hp, maxHp, isInBush, isStunned = false) {
     ctx.save();
@@ -2187,14 +2255,14 @@
     ctx.ellipse(sx, sy + 10, radius * 1.1, radius * 0.65, 0, 0, Math.PI * 2);
     ctx.fill();
 
-    ctx.strokeStyle = isStunned ? '#a855f7' : wData.kleur;
+    ctx.strokeStyle = isStunned ? '#a855f7' : (wData.accessoire === 'SUKUNA_JJK' ? '#ef4444' : wData.kleur);
     ctx.lineWidth = 2.5;
     ctx.beginPath();
     ctx.ellipse(sx, sy + 8, radius * 1.25, radius * 0.72, 0, 0, Math.PI * 2);
     ctx.stroke();
 
-    if (wData.accessoire === 'THUNDER_CAPE' || wData.accessoire === 'SUKUNA_JJK' || wData.accessoire === 'GOJO_JJK' || wData.accessoire === 'TOGA_MHA') {
-      ctx.fillStyle = wData.accessoire === 'THUNDER_CAPE' ? '#dc2626' : (wData.accessoire === 'SUKUNA_JJK' ? '#f8fafc' : (wData.accessoire === 'TOGA_MHA' ? '#d4a373' : '#0f172a'));
+    if (wData.accessoire === 'THUNDER_CAPE' || wData.accessoire === 'GOJO_JJK' || wData.accessoire === 'TOGA_MHA') {
+      ctx.fillStyle = wData.accessoire === 'THUNDER_CAPE' ? '#dc2626' : (wData.accessoire === 'TOGA_MHA' ? '#d4a373' : '#0f172a');
       ctx.beginPath();
       ctx.moveTo(sx - radius * 0.9, sy - 6 + bob);
       ctx.lineTo(sx + radius * 0.9, sy - 6 + bob);
@@ -2204,13 +2272,32 @@
       ctx.fill();
     }
 
-    const bodyGrad = ctx.createRadialGradient(sx - 5, sy - 10 + bob, 2, sx, sy - 4 + bob, radius * 1.25);
-    bodyGrad.addColorStop(0, wData.kleur);
-    bodyGrad.addColorStop(1, wData.donker);
-    ctx.fillStyle = bodyGrad;
-    ctx.beginPath();
-    ctx.arc(sx, sy - 4 + bob, radius, 0, Math.PI * 2);
-    ctx.fill();
+    if (wData.accessoire === 'SUKUNA_JJK') {
+      // Sukuna's originele lichte kimono-mantel met zwarte kraag & sjerp
+      ctx.fillStyle = '#f8fafc';
+      ctx.beginPath();
+      ctx.arc(sx, sy - 4 + bob, radius, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.strokeStyle = '#09090b';
+      ctx.lineWidth = 3.5;
+      ctx.beginPath();
+      ctx.moveTo(sx - 7, sy - 11 + bob);
+      ctx.lineTo(sx, sy - 1 + bob);
+      ctx.lineTo(sx + 7, sy - 11 + bob);
+      ctx.stroke();
+
+      ctx.fillStyle = '#18181b';
+      ctx.fillRect(sx - radius + 1, sy + 1 + bob, (radius - 1) * 2, 5);
+    } else {
+      const bodyGrad = ctx.createRadialGradient(sx - 5, sy - 10 + bob, 2, sx, sy - 4 + bob, radius * 1.25);
+      bodyGrad.addColorStop(0, wData.kleur);
+      bodyGrad.addColorStop(1, wData.donker);
+      ctx.fillStyle = bodyGrad;
+      ctx.beginPath();
+      ctx.arc(sx, sy - 4 + bob, radius, 0, Math.PI * 2);
+      ctx.fill();
+    }
 
     if (wData.accessoire === 'TOGA_MHA') {
       ctx.fillStyle = '#fef3c7';
@@ -2242,18 +2329,26 @@
       ctx.arc(sx, sy - 2 + bob, 4.5, 0, Math.PI * 2);
       ctx.fill();
     } else if (wData.accessoire === 'SUKUNA_JJK') {
+      // Sukuna hoofd, zwarte gezichtsmarkeringen en stekelig roze-rood haar
       ctx.fillStyle = '#fde68a';
       ctx.beginPath();
       ctx.arc(sx, sy - 16 + bob, radius * 0.64, 0, Math.PI * 2);
       ctx.fill();
-      ctx.fillStyle = '#fb7185';
+
+      ctx.strokeStyle = '#09090b';
+      ctx.lineWidth = 1.6;
+      ctx.beginPath();
+      ctx.moveTo(sx - 9, sy - 14 + bob); ctx.lineTo(sx - 5, sy - 14 + bob);
+      ctx.moveTo(sx + 5, sy - 14 + bob); ctx.lineTo(sx + 9, sy - 14 + bob);
+      ctx.moveTo(sx - 3, sy - 20 + bob); ctx.lineTo(sx + 3, sy - 20 + bob);
+      ctx.stroke();
+
+      ctx.fillStyle = '#f43f5e';
       ctx.beginPath();
       ctx.moveTo(sx - 12, sy - 20 + bob); ctx.lineTo(sx - 7, sy - 30 + bob); ctx.lineTo(sx - 2, sy - 22 + bob);
       ctx.lineTo(sx + 2, sy - 32 + bob); ctx.lineTo(sx + 7, sy - 22 + bob); ctx.lineTo(sx + 12, sy - 29 + bob);
       ctx.lineTo(sx + 13, sy - 18 + bob);
       ctx.closePath(); ctx.fill();
-      ctx.fillStyle = '#dc2626';
-      ctx.fillRect(sx - 11, sy + 1 + bob, 22, 4);
     } else if (wData.accessoire === 'GOJO_JJK') {
       ctx.fillStyle = '#fef3c7';
       ctx.beginPath();
@@ -2701,6 +2796,7 @@
 
     if (attacker.id === MY_ID) playSFX('SHOOT_LASER');
 
+    const bulletColor = w.accessoire === 'SUKUNA_JJK' ? '#ef4444' : w.kleur;
     const spreadCount = (w.wapen === 'SHOTGUN' || w.wapen === 'BLOOD_KNIVES') ? 3 : 1;
     for (let i = 0; i < spreadCount; i++) {
       const offsetAng = (i - (spreadCount - 1) / 2) * 0.16;
@@ -2713,7 +2809,7 @@
         vx: Math.cos(ang) * 14.5,
         vy: Math.sin(ang) * 14.5,
         dmg: spreadCount > 1 ? Math.round(dmg * 0.68) : dmg,
-        color: w.kleur,
+        color: bulletColor,
         life: 50
       });
     }
@@ -2746,7 +2842,7 @@
         vx: Math.cos(ang) * 15.5,
         vy: Math.sin(ang) * 15.5,
         dmg,
-        color: attacker.stats.superId === 'TRANSFORM_FRENZY' ? '#e11d48' : '#ffbe0b',
+        color: attacker.stats.superId === 'MALEVOLENT' ? '#ef4444' : (attacker.stats.superId === 'TRANSFORM_FRENZY' ? '#e11d48' : '#ffbe0b'),
         life: 56,
         isSuper: true
       });
